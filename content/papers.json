@@ -1,0 +1,2056 @@
+{
+  "P01": {
+    "id": "P01",
+    "one_line_zh": "本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。",
+    "one_line_en": "The paper identifies and estimates heterogeneous, staggered, endogenous treatment effects without untreated units or instruments by combining a common proximal variable, conditional mean symmetry, and long-range-dependence-robust inference.",
+    "sections": {
+      "problem": {
+        "zh": "政策评估常依赖未处理单位与平稳性假设，但在全民政策、处理变量内生且交错采纳的情形下，双重固定效应、双重差分与合成控制均难以适用。现有文献或只处理异质性，或依赖可疑对照，尚不能同时应对无对照、无工具变量、双向异质、非平稳结果与长程依赖等难题；中国2003年单方离婚改革覆盖全部省级地区，正是此类评估困境的典型场景。",
+        "en": "Policy evaluation typically relies on untreated units and stationarity, yet nationwide reforms often leave no valid comparison group, while treatments are endogenous, staggered, and heterogeneous across units and time. Existing methods address heterogeneity or select comparison units but do not jointly handle absent controls, unavailable instruments, two-way heterogeneity, nonstationary outcomes, and long-range dependence. China's 2003 unilateral divorce reform, implemented across all provinces, illustrates this identification dilemma and motivates a method that separates treatment effects from pre-existing structural changes without untreated controls."
+      },
+      "methods": {
+        "zh": "识别层面，文章在Neyman–Rubin潜在结果框架下提出共同代理变量（CP）与条件均值对称性（CMS）：CP与不可观测混杂高度相关且独立于误差，CMS要求投影后的处理前、后子区间条件均值相等，并与弱指数限制及匹配条件相联系。估计上采用二阶Bernstein展开和两阶段辅助回归，再以前向逐点步骤分离两个处理；推断用随机子区间自助法与频率变换估计Hurst参数。实证使用1990—2010年30个省级地区离婚数据、人均GDP和Chow检验识别的结构变化。",
+        "en": "Identification uses the Neyman–Rubin potential-outcome framework. A common proximal variable, correlated with unobserved confounders and independent of the error, underpins a conditional mean symmetry (CMS) condition that equates projected pre- and post-treatment subinterval means and links to weak index restrictions and matching. Estimation combines second-order Bernstein expansions with a two-step auxiliary regression and forward pointwise recursion; inference uses random-subinterval bootstrap and a change-of-frequency Hurst estimator. Simulations set H=0.70 with T=100, 300, 500 and N=5. The application uses annual divorce data for 30 Chinese provinces from 1990 to 2010, GDP per capita, and Chow-test-detected structural breaks."
+      },
+      "model": {
+        "zh": "基准面板模型为 y_it=S_itβ_it+W_itη_it+D_itξ_it+X_itα_it+Z_itν_it+μ_i+μ_t+ε_it，处理项与误差相关且S、D交错进入。识别时先利用共同代理变量与条件均值对称性，把结果与处理对共同代理变量作二阶Bernstein展开，如 y(t)=ρ_y2ψ_t^2+ρ_y1ψ_t+ρ_y0，再借辅助回归拟合值差分消去混杂项，逐步分离β与ξ。逐点估计的渐近分布为分数布朗运动；自助子区间序列保留长记忆，经Hermite秩与Hurst参数归一化后构造置信区间。",
+        "en": "The panel model expresses outcome y_it as additive contributions of treatments S_it and D_it, their unobserved confounders W_it and X_it, exogenous controls Z_it, unit and time fixed effects, and an error correlated with the treatments. Outcomes and treatments are projected on a common proximal variable through second-order Bernstein polynomials, y(t)=ρ_y2 ψ_t^2+ρ_y1 ψ_t+ρ_y0. An auxiliary OLS fit plus two-step subtraction recovers β and ξ, extended by forward pointwise recursion for time-varying effects. Pointwise estimators converge to fractional Brownian motion; a subinterval bootstrap with Hermite-rank normalization and a change-of-frequency Hurst estimator provides inference."
+      },
+      "results": {
+        "zh": "模拟中，H=0.70、N=5、T=500时，所提θ_ATT,1与θ_ATT,2的平均偏误分别为0.142和0.140，均方误差为0.021和0.018，明显低于TWFE的0.843与0.710；95%置信区间覆盖率多在0.842—0.962之间，短面板与弱CP下估计仍较稳健，无效CP则使偏误上升。上述比较显示所提方法在偏误上优势明显。中国实证中，Chow检验显示1996—1999年存在结构变化，使离婚对数平均减少约3.32万对，2003年改革使其增加约4.48万对；忽略结构变化会污染政策效应判断。",
+        "en": "In simulations with H=0.70, N=5, and T=500, the proposed θ_ATT,1 and θ_ATT,2 estimators have average biases of 0.142 and 0.140 and MSEs of 0.021 and 0.018, well below TWFE's 0.843 bias and 0.710 MSE; 95% coverage mostly ranges from 0.842 to 0.962. Estimates remain robust to weak proximal variables, whereas invalid ones increase bias. In China, Chow-detected structural changes around 1996–1999 reduce divorces by about 33,240 couples on average, while the 2003 reform raises divorces by about 44,780 couples; ignoring structural changes contaminates policy-effect conclusions."
+      },
+      "significance": {
+        "zh": "文章的贡献在于把无未处理单位、多个内生且交错采纳的处理、双向异质性与长程依赖纳入同一识别和估计框架，将CMS与弱指数限制、匹配条件及结构变化区分联系起来，给出分数布朗运动渐近理论与可用的开源R包endoLTE。局限是CMS仍需经济情境判断、CP为单变量且选择带有主观性、无效CP会带来偏误，短样本覆盖率可能偏低；实证中的结构变化识别也影响政策效应解释。",
+        "en": "The main contribution is a unified identification and estimation framework for multiple endogenous, staggered, heterogeneous treatments when untreated units and instruments are unavailable, allowing nonstationary outcomes with long-range dependence. It connects CMS to weak index restrictions and matching, distinguishes treatment effects from structural changes, derives fractional-Brownian-motion asymptotics, and releases the open-source R package endoLTE. Caveats remain: CMS requires contextual justification, the proximal variable is univariate and somewhat subjective, invalid proximal variables bias estimates, small-sample coverage can fall short, and empirical structural-break detection shapes interpretation."
+      }
+    },
+    "figure_sketch": "Line chart of simulation average bias under long-range dependence (H=0.70, N=5), based on Table 2 (p. 25). X-axis: sample length T with three equally spaced ticks 100, 300, 500. Y-axis: average bias from 0 to 2.0. Solid curves with markers: proposed θ_ATT,1 = 0.428, 0.291, 0.142; proposed θ_ATT,2 = 0.585, 0.361, 0.140; TWFE = 1.874, 0.914, 0.843; staggered DID (OR) = 0.552, 0.494, 0.598. Add a dashed horizontal reference at bias = 0. Show all values as point labels and annotate 'bias falls with T for proposed estimators; TWFE and staggered DID remain biased.' Use a linear y-axis; omit the before-after estimator (values 15.020–5.506) or place it in a separate inset because it would compress the other curves. Source: Table 2, p. 25.",
+    "table": {
+      "title_zh": "长程依赖模拟中主要估计量的平均偏误与均方误差",
+      "title_en": "Average bias and MSE of main estimators under long-range dependence",
+      "cols_zh": [
+        "估计量",
+        "T=100：平均偏误（MSE）",
+        "T=300：平均偏误（MSE）",
+        "T=500：平均偏误（MSE）"
+      ],
+      "cols_en": [
+        "Estimator",
+        "T=100: Avg. bias (MSE)",
+        "T=300: Avg. bias (MSE)",
+        "T=500: Avg. bias (MSE)"
+      ],
+      "rows_zh": [
+        [
+          "所提 θ_ATT,1（无未处理单位）",
+          "0.428（0.211）",
+          "0.291（0.094）",
+          "0.142（0.021）"
+        ],
+        [
+          "所提 θ_ATT,2（无未处理单位）",
+          "0.585（0.429）",
+          "0.361（0.165）",
+          "0.140（0.018）"
+        ],
+        [
+          "TWFE（双向固定效应）",
+          "1.874（3.838）",
+          "0.914（1.306）",
+          "0.843（0.710）"
+        ],
+        [
+          "交错DID（结局回归估计量）",
+          "0.552（0.341）",
+          "0.494（0.260）",
+          "0.598（0.371）"
+        ],
+        [
+          "处理前后均值比较",
+          "15.020（22.632）",
+          "13.020（16.423）",
+          "5.506（30.35）"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Proposed θ_ATT,1 (no untreated units)",
+          "0.428 (0.211)",
+          "0.291 (0.094)",
+          "0.142 (0.021)"
+        ],
+        [
+          "Proposed θ_ATT,2 (no untreated units)",
+          "0.585 (0.429)",
+          "0.361 (0.165)",
+          "0.140 (0.018)"
+        ],
+        [
+          "TWFE (two-way fixed effects)",
+          "1.874 (3.838)",
+          "0.914 (1.306)",
+          "0.843 (0.710)"
+        ],
+        [
+          "Staggered DID (outcome-regression estimator)",
+          "0.552 (0.341)",
+          "0.494 (0.260)",
+          "0.598 (0.371)"
+        ],
+        [
+          "Before-after mean comparison",
+          "15.020 (22.632)",
+          "13.020 (16.423)",
+          "5.506 (30.35)"
+        ]
+      ],
+      "note_zh": "来源：论文表2（第25页）。基于1000次模拟，N=5、H=0.70；单元格为平均偏误（MSE）。交错DID的结局回归、逆概率加权和双重稳健版本在此设定下报告相同数值。",
+      "note_en": "Source: Table 2 (p. 25). Based on 1,000 simulations with N=5 and H=0.70; cells report average bias (MSE). The outcome-regression, inverse-probability-weighting, and doubly robust staggered-DID versions report identical values in this setting."
+    },
+    "slug": "p01-endogenous-treatment-effects",
+    "kind": "en",
+    "year": 2026,
+    "indexes": [
+      "JCR Q2"
+    ],
+    "title_zh": "Estimating endogenous treatments effects under long-range dependency without untreated controls",
+    "title_en": "Estimating endogenous treatments effects under long-range dependency without untreated controls",
+    "authors_zh": "Hao, Shiming",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "PLOS ONE 21(6): e0347847",
+    "venue_en": "PLOS ONE 21(6): e0347847",
+    "venue_short": "PLOS ONE 21(6): e0347847",
+    "topic_zh": "因果推断",
+    "topic_en": "Causal inference",
+    "doi": "https://doi.org/10.1371/journal.pone.0347847",
+    "pages": 34,
+    "pdf_src": "journal.pone.0347847.pdf",
+    "pdf": "assets/papers/p01-hao-2026-endogenous-treatment-effects.pdf",
+    "no": "P.01",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P02": {
+    "id": "P02",
+    "one_line_zh": "论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。",
+    "one_line_en": "Using AI-shifted random geometric graphs and graphon limits, the paper formalizes geometric polarisation and proves a double-percolation transition and a critical shift of social mobility from a fluid to a frozen phase.",
+    "sections": {
+      "problem": {
+        "zh": "人工智能扩散被视为加重不平等，但现有研究多停留在技能差距、数字鸿沟或个体劳动市场效应的统计描述，忽略技术冲击会改变社交连接的生成规则与潜在社会空间的几何结构。若高AI个体有效连接半径扩张、低AI个体局部收缩，连通性如何重组、整体网络是否分裂、社会流动性何时骤降，以及政策干预为何失效，都缺少可检验、可计算的网络层面理论；这正是本文要回答的问题。",
+        "en": "AI diffusion is widely linked to inequality, but existing work mainly documents skill gaps, digital divides, or individual labour-market effects while treating the network as fixed. It leaves unmodelled how technology changes the connection rule itself: if high-AI individuals gain longer effective reach while low-AI individuals remain locally confined, how connectivity reorganizes, whether the network fragments, when social mobility collapses, and why interventions fail all lack a testable, computable network-level theory. The paper addresses this gap."
+      },
+      "methods": {
+        "zh": "文章先构造AI随机几何图：个体位于潜在空间，AI能力α∈[0,1]经单调位移h(α)与放大系数κ改变有效半径，连线概率取决于双方AI能力的几何平均；据此推导双群体渗流判据，并过渡到AI graphon及其谱。随后用图子平均场动力学、弗雷德林–温策尔势垒与网络博弈分析流动性和干预。经验部分用GHArchive单小时数据（完整小时153619条事件用于统计，前10万条用于图示）构建148节点、88条边的GitHub协作网，并以2019—2025年月度面板、广义合成控制、倾向得分匹配和双重差分考察Copilot冲击。",
+        "en": "The paper builds an AI random geometric graph in which individuals occupy a latent space and AI ability α∈[0,1] scales effective radius through a monotone shift h(α) and amplification κ; tie probability depends on the geometric mean of both partners' AI shifts. It derives group-specific percolation criteria, passes to an AI-graphon, and analyses mobility and games using graphon mean-field dynamics, Freidlin–Wentzell barriers, and network games. Empirically, it builds a 148-node, 88-edge GitHub graph from one GHArchive hour (153,619 events for statistics; first 100,000 for figures), then applies a 2019–2025 monthly panel, generalized synthetic control, matching, and difference-in-differences around Copilot."
+      },
+      "model": {
+        "zh": "模型把每个个体置于潜在社会空间，AI能力越高，其有效连接半径越大，并以概率 P(i∼j)=1{‖X_i−X_j‖≤r·exp[κ(h(α_i)+h(α_j))/2]} 连边，得到渗流参数 λ̃=n r^d E[e^{dκh(α)}]。转到graphon 极限，核为 W_A(x,y)=E[G(‖x−y‖/r·e^{κ(h_i+h_j)/2})]，并用极化指数 Π(W)=∬|W−W̄|/{2W̄(1−W̄)} 度量分布不平等，其中Π越大表示连接概率分布越不均匀。均值场方程 ∂_tm(θ)=−δm+η+β(θ)∫W_A m 线性化后，均匀态失稳当且仅当加权谱半径达到δ，对应临界Π_c；临界点附近势垒按(Π−Π_c)^{3/2}缩放，流动性按t^{-1/2}衰减。",
+        "en": "The AI random geometric graph links any two individuals i and j when ‖X_i−X_j‖≤r exp[κ(h(α_i)+h(α_j))/2], yielding percolation parameter λ̃=n r^d E[e^{dκh(α)}]. Its graphon limit is W_A(x,y)=E[G(‖x−y‖/r·exp(κ(h_i+h_j)/2))], where G is a bounded, nonincreasing connection-probability function, and polarisation is Π(W)=∬|W−W̄|/[2W̄(1−W̄)]. Linear-quadratic graphon mean-field dynamics ∂_t m(θ)=−δm(θ)+η(α(θ))+β(θ)∫W_A(θ,φ)m(φ)dφ linearize to an operator whose top eigenvalue reaches δ at a critical Π_c; near it, the escape barrier scales as (Π−Π_c)^{3/2} and critical mobility decays as t^{−1/2}."
+      },
+      "results": {
+        "zh": "理论上有 Λ=Λ_H+Λ_L，当Λ_H>λ_c>Λ_L时高AI群体内部渗流而低AI群体内部崩塌，但低AI并未完全断开；半连通状态下归一化流动性上界为3K log n/n^{1/2}→0，而混合态趋近1/3。当Π明显超过Π_c，系统失稳并出现双稳冻结。硬阈值核在无AI异质性时即可出现负特征值。Copilot准实验中，对数度中心性ATT为0.337（SE=0.123，p=0.006，约增40%），跨群体边比例ATT仅0.002（p=0.791）；控制组流动性下降3.000，处理组交互项为2.717，净效应−0.283。",
+        "en": "Λ=Λ_H+Λ_L. When Λ_H>λ_c>Λ_L, high-AI nodes percolate internally while low-AI internal connectivity collapses, though low-AI vertices stay attached; semiconnected normalized mobility is bounded by 3K log n/n^{1/2}→0 versus 1/3 under mixing. Above Π_c, the system becomes bistable/frozen. Hard-threshold kernels already have negative eigenvalues without AI heterogeneity. Around Copilot, the log-degree ATT is 0.337 (SE 0.123, p=0.006, about 40%), and the cross-group edge-ratio ATT is 0.002 (p=0.791). Control mobility falls by 3.000, the treated×post interaction is 2.717, and the net treated effect is −0.283."
+      },
+      "significance": {
+        "zh": "文章提出几何极化概念，把AI能力内生化于连接半径，连接随机几何图、graphon 极限与谱理论，证明双重渗流、AI不平等冻结定理、干预低效的二次下界及个体理性偏离社会最优的条件，并提供O(N log N)的FFT谱算法与早期预警指标。局限是潜在空间静态、博弈为完全信息、经验部分仅为关键词代理和小时窗示意；四小时校准只是一致性检验，硬阈值核的半正定性破缺也不能归因于AI本身。",
+        "en": "The paper coins geometric polarisation, endogenises AI ability in connection radii, and links random geometric graphs, graphon limits, and spectral theory. It proves double percolation, the AI inequality freezing theorem, a quadratic lower bound on intervention inefficiency, and conditions under which Nash and social optima diverge, plus an O(N log N) FFT spectral scheme and early-warning indicators. Limitations include a static latent space, complete-information games, and merely illustrative empirical proxies over short windows; four-hour calibration is a consistency check, and hard-threshold indefiniteness is not caused by AI itself."
+      }
+    },
+    "figure_sketch": "Log–log scaling chart based on Table 4 (p. 24): x-axis = operator dimension N=m² with ticks at 256, 1024, 2304, 9216, 16384; y-axis = milliseconds per operator application on a logarithmic scale from 0.001 to 10. Solid blue line with circles: structured FFT matrix–vector product = 0.020, 0.026, 0.042, 0.113, 0.261 ms at N=256, 1024, 2304, 9216, 16384. Dashed orange line with squares: explicit dense matrix–vector product = 0.003, 0.074, 0.764 ms at N=256, 1024, 2304 only, stopping there with the annotation 'dense infeasible for N≥4096'. Annotate '18× faster at N=2304 (0.764 vs 0.042 ms)', 'dense eigensolver: 0.678 s at N=2304', and 'explicit matrix at N=16384: 2.1 GB; structured application 0.261 ms'. Add a right-side strip listing memory 1 MB, 8 MB, 42 MB, 679 MB, 2.1 GB at the five N values. Source: Table 4, p. 24.",
+    "table": {
+      "title_zh": "FFT结构算子与显式稠密矩阵的计算可扩展性",
+      "title_en": "Computational scalability of the structured FFT operator versus the explicit dense matrix",
+      "cols_zh": [
+        "网格尺寸 m；算子维度 N=m²",
+        "结构FFT矩阵向量积（毫秒）",
+        "显式稠密矩阵向量积（毫秒）",
+        "稠密特征求解器（秒）",
+        "显式矩阵内存"
+      ],
+      "cols_en": [
+        "Grid m; operator dimension N=m²",
+        "Structured FFT mat-vec (ms)",
+        "Explicit dense mat-vec (ms)",
+        "Dense eigensolver (s)",
+        "Explicit matrix memory"
+      ],
+      "rows_zh": [
+        [
+          "m=16；N=256",
+          "0.020",
+          "0.003",
+          "0.003",
+          "1 MB"
+        ],
+        [
+          "m=32；N=1024",
+          "0.026",
+          "0.074",
+          "0.071",
+          "8 MB"
+        ],
+        [
+          "m=48；N=2304",
+          "0.042",
+          "0.764",
+          "0.678",
+          "42 MB"
+        ],
+        [
+          "m=96；N=9216",
+          "0.113",
+          "不可行",
+          "不可行",
+          "679 MB"
+        ],
+        [
+          "m=128；N=16384",
+          "0.261",
+          "不可行",
+          "不可行",
+          "2.1 GB"
+        ]
+      ],
+      "rows_en": [
+        [
+          "m=16; N=256",
+          "0.020",
+          "0.003",
+          "0.003",
+          "1 MB"
+        ],
+        [
+          "m=32; N=1024",
+          "0.026",
+          "0.074",
+          "0.071",
+          "8 MB"
+        ],
+        [
+          "m=48; N=2304",
+          "0.042",
+          "0.764",
+          "0.678",
+          "42 MB"
+        ],
+        [
+          "m=96; N=9216",
+          "0.113",
+          "Infeasible",
+          "Infeasible",
+          "679 MB"
+        ],
+        [
+          "m=128; N=16384",
+          "0.261",
+          "Infeasible",
+          "Infeasible",
+          "2.1 GB"
+        ]
+      ],
+      "note_zh": "来源：论文表4（第24页）。“不可行”指显式矩阵超出可用内存；N=256时稠密矩阵向量积略快，但随维度增大，一次结构FFT应用在N=2304时比显式稠密应用快约18倍，且在N=16384时仍仅需0.261毫秒。",
+      "note_en": "Source: Table 4 (p. 24). 'Infeasible' means the explicit matrix exceeds available memory. At N=256 the dense matrix–vector product is marginally faster, but as dimension grows, the structured FFT application is about 18 times faster at N=2304 and still takes only 0.261 ms at N=16384."
+    },
+    "slug": "p02-geometric-polarisation",
+    "kind": "en",
+    "year": 2026,
+    "indexes": [
+      "JCR Q3"
+    ],
+    "title_zh": "Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition",
+    "title_en": "Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition",
+    "authors_zh": "Peng, Jiahui<sup class=\"mk\">†</sup>, Hao, Shiming<sup class=\"mk\">*</sup>, Lu, Yijun<sup class=\"mk\">‡</sup>, Yang, Yuxiao<sup class=\"mk\">‡</sup>",
+    "authors_en": "Peng, Jiahui<sup class=\"mk\">†</sup>, Hao, Shiming<sup class=\"mk\">*</sup>, Lu, Yijun<sup class=\"mk\">‡</sup>, Yang, Yuxiao<sup class=\"mk\">‡</sup>",
+    "venue_zh": "Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp.",
+    "venue_en": "Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp.",
+    "venue_short": "Discrete Dynamics in Nature and Society (2026)",
+    "topic_zh": "计算社会科学",
+    "topic_en": "Computational social science",
+    "doi": "https://doi.org/10.1155/ddns/6734211",
+    "pages": 29,
+    "pdf_src": "Discrete Dynamics in Nature and Society - 2026 - Peng - Geometric Polarisation  How AI Erodes Social Mobility Through a.pdf",
+    "pdf": "assets/papers/p02-peng-2026-geometric-polarisation.pdf",
+    "no": "P.02",
+    "author_list": [
+      "Peng, Jiahui",
+      "Hao, Shiming",
+      "Lu, Yijun",
+      "Yang, Yuxiao"
+    ]
+  },
+  "P03": {
+    "id": "P03",
+    "one_line_zh": "基于湖南2085名初中生，本文用广义结构方程模型发现非传统家庭结构通过削弱社会联结而非欺凌同伴关联间接提高欺凌实施风险。",
+    "one_line_en": "Using generalized structural equation modeling on 2,085 Chinese junior high students, the study finds that nontraditional family structures are linked to bullying perpetration indirectly through weaker social bonds, not through bullying peer associations.",
+    "sections": {
+      "problem": {
+        "zh": "家庭结构与青少年欺凌实施的关系在既有研究中并不一致：有的报告非传统家庭风险更高，有的发现关联微弱。多数研究把家庭结构简化为双亲与非双亲二分，忽视中国劳动迁移造成的留守安排，也未系统检验社会控制与社会学习机制。由此，非传统家庭究竟通过削弱社会联结、增加欺凌同伴接触，还是经两者序列路径影响欺凌，仍缺乏中国情境下的机制证据。",
+        "en": "Prior findings on family structure and adolescent bullying perpetration are inconsistent: some report elevated risk in nontraditional families, whereas others find weak or null associations. Most studies use a simple two-parent versus non-two-parent dichotomy, overlook Chinese left-behind arrangements created by labour migration, and rarely test social-control and social-learning mechanisms. Consequently, whether nontraditional family structures operate through weaker social bonds, greater exposure to bullying peers, or a sequential pathway remains unclear in the Chinese context."
+      },
+      "methods": {
+        "zh": "研究使用2020年湖南四地市10所初中的在线问卷调查，涵盖七至九年级53个班；按每班50人估算合格样本2650人，获有效问卷2085份，估计参与率78.68%。欺凌实施为2019年是否实施身体、言语、关系欺凌或勒索的二分变量；家庭结构分为与双亲同住、单亲留守、祖辈/其他照护者留守、单亲破损、祖辈/其他照护者破损五类。社会联结为父母依恋、承诺、参与、规则信念四个有序指标构成的潜变量，另测欺凌同伴关联及性别、年龄、父母职业、城乡等控制变量。",
+        "en": "The 2020 online school survey covered 53 classes in 10 junior high schools across four prefectures in Hunan, China. Using a conservative 50-student class benchmark gave 2,650 eligible students; 2,085 valid questionnaires yielded an estimated 78.68% participation rate. Bullying perpetration was binary (physical, verbal, relational bullying, or extortion in 2019). Family structure had five categories: both parents, one-parent left-behind, grandparent/other-caregiver left-behind, one-parent broken, and grandparent/other-caregiver broken. Social Bonds was a latent construct from four ordinal indicators—parental attachment, commitment, involvement, and belief in rules—alongside bullying peer associations and controls for sex, age, parental occupation, and urban/rural residence."
+      },
+      "model": {
+        "zh": "分析使用Stata 18的广义结构方程模型：社会联结为潜变量，四个有序指标用有序logit连接；欺凌同伴关联与欺凌实施为二值变量，用probit连接，并同时估计直接、并行与序列路径。间接效应按系数乘积的非线性组合计算，标准误和置信区间来自普通自助法及校内分层自助法；所有分解位于潜变量指数尺度，而非概率尺度。由于数据为横断面且社会联结先于同伴关联，序列路径存在暴露诱导混杂，结果只作模型依赖的结构分解。",
+        "en": "Analyses use generalized structural equation modeling in Stata 18. Social Bonds is a latent factor with four ordinal indicators linked by ordered logits; bullying peer associations and perpetration are binary outcomes with probit links. Direct, parallel, and sequential pathways are estimated simultaneously. Indirect effects use nonlinear products of coefficients, with ordinary and school-stratified bootstrap standard errors and confidence intervals. Decompositions are on the latent-index scale, not the probability scale. Because data are cross-sectional and Social Bonds precedes peer associations, the sequential pathway raises an exposure-induced confounding concern, so estimates are model-dependent structural decompositions rather than causal mediation effects."
+      },
+      "results": {
+        "zh": "样本中39.33%与双亲同住，25.85%和25.90%分别为单亲、祖辈/其他照护者留守，10.79%实施过欺凌，12.33%有欺凌同伴。GSEM显示，四类非传统家庭均报告更弱社会联结（系数−0.307至−1.299），社会联结与欺凌负相关（−0.714），欺凌同伴关联与欺凌正相关（0.800）；家庭结构及社会联结对同伴关联均不显著。经社会联结的间接效应分别为0.219、0.532、0.387、0.928且均显著，同伴与序列间接效应均不显著；仅祖辈/其他照护者破损家庭总效应显著（0.607）。",
+        "en": "Descriptively, 39.33% lived with both parents, 25.85% and 25.90% were one-parent and grandparent/other-caregiver left-behind groups, 10.79% perpetrated bullying, and 12.33% had bullying peers. GSEM shows all nontraditional categories had weaker Social Bonds (−0.307 to −1.299); Social Bonds predicted lower perpetration (−0.714) and bullying peers higher perpetration (0.800), while neither family structure nor Social Bonds significantly predicted peer associations. Indirect effects via Social Bonds were 0.219, 0.532, 0.387, and 0.928, all significant; peer and sequential pathways were nonsignificant. Only the grandparent/other-caregiver broken-family group had a significant total effect (0.607)."
+      },
+      "significance": {
+        "zh": "本文把社会控制与社会学习理论整合到中国青少年欺凌研究，采用区分留守与家庭破损的五类家庭结构、潜变量社会联结和多路径分解，揭示“社会联结受损的间接风险”与“部分家庭结构负向直接关联”并存的不一致中介模式。政策含义是减少对留守身份的标签化干预，转而强化学校归属、师生支持与稳定照护。局限包括横断面设计、单一省份、自我报告与社会赞许偏差、每个联结维度仅一个指标，且无法区分同伴影响与同伴选择。",
+        "en": "The study integrates social-control and social-learning theories in Chinese adolescent bullying research by using a five-category family-structure measure distinguishing left-behind from broken families, a latent Social Bonds construct, and multi-pathway decomposition. It reveals inconsistent mediation: positive indirect risk through weaker bonds coexists with negative direct associations for some arrangements. Policy should avoid stigmatizing left-behind status and instead strengthen school attachment, teacher support, and stable caregiving. Limitations include cross-sectional data from one province, self-reported online responses, one indicator per bond dimension, and inability to separate peer influence from peer selection."
+      }
+    },
+    "figure_sketch": "Forest plot of the bootstrap indirect effect via Social Bonds from Table 3 (p. 11), with living with both parents as the reference. Y-axis lists four family-structure categories from top to bottom: one parent, left-behind; grandparent/other caregiver, left-behind; one parent, broken; grandparent/other caregiver, broken. X-axis: coefficient on the latent-index scale from −0.1 to 1.6, with a dashed vertical null line at 0. Plot squares with horizontal 95% confidence intervals: 0.219 [0.043, 0.395] labeled *; 0.532 [0.225, 0.840] labeled **; 0.387 [0.048, 0.726] labeled *; 0.928 [0.335, 1.521] labeled **. All four intervals lie to the right of zero. Add a footnote: 'Ordinary bootstrap; *p<.05, **p<.01. Estimates are latent-index structural decompositions, not probability-scale causal effects.' Source: Table 3, p. 11.",
+    "table": {
+      "title_zh": "家庭结构影响欺凌实施的直接、间接与总效应分解",
+      "title_en": "Decomposition of direct, indirect, and total effects of family structure on bullying perpetration",
+      "cols_zh": [
+        "家庭结构（参照：与双亲同住）",
+        "经社会联结的间接效应",
+        "经欺凌同伴的间接效应",
+        "直接效应",
+        "总效应"
+      ],
+      "cols_en": [
+        "Family structure (ref.: living with both parents)",
+        "Indirect via Social Bonds",
+        "Indirect via Bullying Peers",
+        "Direct effect",
+        "Total effect"
+      ],
+      "rows_zh": [
+        [
+          "单亲留守家庭",
+          "0.219*",
+          "−0.030",
+          "−0.339*",
+          "−0.109"
+        ],
+        [
+          "祖辈/其他照护者留守家庭",
+          "0.532**",
+          "−0.086",
+          "−0.355",
+          "0.189"
+        ],
+        [
+          "单亲破损家庭",
+          "0.387*",
+          "0.012",
+          "−0.085",
+          "0.385"
+        ],
+        [
+          "祖辈/其他照护者破损家庭",
+          "0.928**",
+          "−0.158",
+          "−0.333",
+          "0.607*"
+        ]
+      ],
+      "rows_en": [
+        [
+          "One parent, left-behind family",
+          "0.219*",
+          "−0.030",
+          "−0.339*",
+          "−0.109"
+        ],
+        [
+          "Grandparent/other caregiver, left-behind family",
+          "0.532**",
+          "−0.086",
+          "−0.355",
+          "0.189"
+        ],
+        [
+          "One parent, broken family",
+          "0.387*",
+          "0.012",
+          "−0.085",
+          "0.385"
+        ],
+        [
+          "Grandparent/other caregiver, broken family",
+          "0.928**",
+          "−0.158",
+          "−0.333",
+          "0.607*"
+        ]
+      ],
+      "note_zh": "来源：论文表3（第11页），普通自助法估计。经社会联结的间接效应95%置信区间依次为[0.043,0.395]、[0.225,0.840]、[0.048,0.726]、[0.335,1.521]；直接效应依次为[−0.623,−0.054]、[−0.732,0.022]、[−0.568,0.398]、[−0.939,0.272]；总效应仅最后一类显著。上述分解位于潜变量指数尺度。序列间接效应均不显著（0.040、0.098、0.071、0.171）。*p<.05，**p<.01；校内分层自助法结果实质一致。",
+      "note_en": "Source: Table 3 (p. 11), ordinary bootstrap estimates. For the Social Bonds indirect effect, 95% CIs are [0.043, 0.395], [0.225, 0.840], [0.048, 0.726], and [0.335, 1.521]; for the direct effect, [−0.623, −0.054], [−0.732, 0.022], [−0.568, 0.398], and [−0.939, 0.272]; only the last total effect is significant. Estimates are on the latent-index scale. Sequential indirect effects are all nonsignificant (0.040, 0.098, 0.071, 0.171). *p<.05, **p<.01; school-stratified bootstrap results are substantively consistent."
+    },
+    "slug": "p03-family-structure-bullying",
+    "kind": "en",
+    "year": 2026,
+    "indexes": [
+      "JCR Q2"
+    ],
+    "title_zh": "Family Structure and Bullying Perpetration Among Adolescents: Direct and Indirect Pathways",
+    "title_en": "Family Structure and Bullying Perpetration Among Adolescents: Direct and Indirect Pathways",
+    "authors_zh": "Wang, Z., Hao, S., & Zhang, Y.<sup class=\"mk\">*</sup>",
+    "authors_en": "Wang, Z., Hao, S., & Zhang, Y.<sup class=\"mk\">*</sup>",
+    "venue_zh": "Criminal Justice and Behavior 53(11): 1568–1587",
+    "venue_en": "Criminal Justice and Behavior 53(11): 1568–1587",
+    "venue_short": "Criminal Justice and Behavior 53(11)",
+    "topic_zh": "青少年犯罪",
+    "topic_en": "Juvenile offending",
+    "doi": "https://doi.org/10.1177/00938548261478300",
+    "pages": 20,
+    "pdf_src": "wang-et-al-2026-family-structure-and-bullying-perpetration-among-adolescents-direct-and-indirect-pathways.pdf",
+    "pdf": "assets/papers/p03-wang-2026-family-structure-bullying.pdf",
+    "no": "P.03",
+    "author_list": [
+      "Wang, Z.",
+      "Hao, S.",
+      "Zhang, Y."
+    ]
+  },
+  "P04": {
+    "id": "P04",
+    "one_line_zh": "基于1315份裁判文书的蒙特卡罗模拟与因果分析表明，我国残疾赔偿金“等额量定模式”准确性低且主观任意，应以奥格登“差额量定模式”重构为因人而异的收入标准与赔偿年限。",
+    "one_line_en": "Using 1,315 judgments, Monte Carlo simulation and causal analysis, the paper argues that China's equal-amount disability compensation model is inaccurate and arbitrary, and should be reconstructed through Ogden's difference model with individualized income and duration standards.",
+    "sections": {
+      "problem": {
+        "zh": "残疾赔偿金量定是侵权纠纷中约八成争议的核心，却长期未获学界足够重视。我国现行标准以受诉法院所在地上一年度城镇居民人均可支配收入、二十年赔偿年限和伤残系数相乘，形成“等额量定模式”。该模式忽视受害人收入、职业、年龄与受教育程度的个体差异，伤残系数设置杂乱、主观任意性强，难以落实完全赔偿原则，也容易造成严重伤残救济不足与裁判偏差。",
+        "en": "Disability compensation calculation is central to about 80% of tort disputes, yet Chinese legal scholarship has largely neglected it. The current standard multiplies the preceding year's per capita disposable income of urban residents at the forum court's seat by a 20-year payment period and a disability coefficient. This equal-amount model ignores individual differences in income, occupation, age and education, relies on irregular and subjective disability coefficients, and fails to implement full compensation, producing undercompensation for severe disability and inconsistent judgments."
+      },
+      "methods": {
+        "zh": "本文先梳理“等额量定”与蒙森“差额量定”两种模式，再收集1315份家庭暴力型离婚损害赔偿裁判文书，提取原告性别与年龄。因收入比不可观测，作者令伤残系数服从U(0,1)、收入比服从U(1,100)、损害后收入服从U(100,200)，进行1000次蒙特卡罗模拟，并采用非线性相关、非参数拟合、无工具变量KLS推断及模型误设检验比较两种量定法。",
+        "en": "The paper first contrasts the doctrinal structures of the equal-amount and Mommsen-inspired difference models, then collects 1,315 judgments in domestic-violence divorce-damage cases to extract plaintiffs' sex and age. Because the income ratio is unobservable, it simulates 1,000 draws with disability coefficient α∼U(0,1), income ratio β∼U(1,100) and post-injury income X1∼U(100,200). Nonlinear correlation, nonparametric fit, no-instrument KLS inference under weak and strong endogeneity, and a Jn specification test compare the two methods."
+      },
+      "model": {
+        "zh": "现行法以无损害应有收入乘二十年赔偿年限与伤残系数，即基准收入、年限与伤残比例三者相乘，并以损害后收入乘收入比替换应有收入。奥格登法先按被乘数乘乘数计算，被乘数为有无损害时的收入差，乘数即赔偿年限，由两状态就业马尔可夫模型、生存概率及利率、死亡率、职业流动和失业风险估算。模拟取利率百分之二点五。",
+        "en": "The current formula is C0=X0·20·α=β·X1·20·α, while the Ogden formula is CO=X0·ratio−X1·ratio=(β−1)·X1·ratio. Here X0 is counterfactual income without injury, X1 actual post-injury income, β=X0/X1>1, and ratio is the Ogden multiplier derived from a two-state employment Markov model, survival probabilities, interest rates, mortality, occupational mobility and unemployment risk. The simulation sets r=2.5% and values losses as multiplicand times multiplier."
+      },
+      "results": {
+        "zh": "模拟显示，两种赔偿均随伤残系数上升，但奥格登法在所有取值下均高于现行法；二者差额呈倒U型，并在伤残系数0.73处最大。奥格登法的非线性相关为0.95、拟合系数0.99，均高于现行法的0.91和0.97。线性回归中，现行法下伤残系数不显著，奥格登法下至少平均增加4万元；模型误设检验Jn分别为2.34（显著）与0.53（不显著），表明现行公式设定有误。",
+        "en": "Simulations show both awards rising with disability severity, but Ogden awards exceed current awards at every coefficient, with their gap following an inverted U that peaks at α=0.73. Ogden's nonlinear correlation is 0.95 and fit 0.99, above 0.91 and 0.97 for the current method. In linear regressions, the disability coefficient is insignificant under the current formula but raises Ogden awards by at least RMB 40,000 on average. The Jn misspecification test is 2.34 (significant) versus 0.53 (insignificant), rejecting the current formula."
+      },
+      "significance": {
+        "zh": "文章将“有损害”与“无损害”的反事实比较引入残疾赔偿金量定，把金融精算、保险统计与因果推断连接起来，推动我国从统一基准的“等额量定”转向“标准统一、数额因人而异”的“差额量定”。政策上主张建立公开的在线人身损害赔偿手册，由各省级高院联合统计部门制定34个省级行政区各28张子表，共952张量定表，并约每三年动态更新，以兼顾形式正义与实质正义。",
+        "en": "By translating the counterfactual comparison between damaged and undamaged states into actuarial and causal-inference methods, the article urges China to move from uniform equal-amount awards toward unified standards with individualized amounts. It proposes an open online personal-injury compensation manual containing 28 tables for each of 34 provincial-level jurisdictions—952 tables in total—prepared by high courts with statistics bureaus and updated roughly every three years, balancing formal and substantive justice."
+      }
+    },
+    "figure_sketch": "Inverted-U gap chart based on Figure 1 (p. 73). Draw a line chart titled 'Current Method vs Ogden Method: Simulated Disability Compensation'. The x-axis is disability coefficient α from 0 to 1; the y-axis is average disability compensation in yuan (label it as a schematic index because the paper reports curves rather than a full data table). Plot two smooth monotone increasing curves from 1,000 Monte Carlo draws with α∼U(0,1), β∼U(1,100), X1∼U(100,200) and r=2.5%: the lower 'Current: X0·20·α = β·X1·20·α' curve and the upper 'Ogden: X0·ratio − X1·ratio = (β−1)·X1·ratio' curve. The Ogden curve stays above the current curve at every α. Shade the vertical gap between them, which widens then narrows in an inverted U, and add a vertical dashed line at α=0.73 labelled 'maximum difference'. Add callouts 'Ogden > current for all α' and 'gap peaks at 0.73'. No additional data points should be invented.",
+    "table": {
+      "title_zh": "等额量定法与奥格登差额量定法的实证比较",
+      "title_en": "Empirical Comparison of the Equal-Amount and Ogden Difference Methods",
+      "cols_zh": [
+        "评价维度",
+        "我国现行等额量定法",
+        "奥格登差额量定法",
+        "证据来源"
+      ],
+      "cols_en": [
+        "Criterion",
+        "China's current equal-amount method",
+        "Ogden difference method",
+        "Source"
+      ],
+      "rows_zh": [
+        [
+          "计算基准",
+          "人均可支配收入×20年×伤残系数",
+          "被乘数（有损害与无损害的收入差）×损害乘数",
+          "公式与表6"
+        ],
+        [
+          "与伤残系数的形态",
+          "随伤残系数近似线性上升",
+          "随伤残系数上升；两类赔偿差额呈倒U型，0.73处最大",
+          "图1，第73页"
+        ],
+        [
+          "非线性相关系数Rho",
+          "0.91***",
+          "0.95***（各利率水平）",
+          "表4，第74页"
+        ],
+        [
+          "非参数拟合adj-R²",
+          "0.97",
+          "0.99（各利率水平）",
+          "表4，第74页"
+        ],
+        [
+          "线性回归中伤残系数",
+          "34,721（SE 24,643.7，不显著）",
+          "42,362**（SE 13,962.75）",
+          "表5，第74–75页"
+        ],
+        [
+          "模型误设检验Jn",
+          "2.34***，拒绝模型正确设定",
+          "0.53，不拒绝模型正确设定",
+          "表5，第75页"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Calculation basis",
+          "Per capita disposable income × 20 years × disability coefficient",
+          "Multiplicand (income without injury minus income with injury) × damages multiplier",
+          "Formulas and Table 6"
+        ],
+        [
+          "Shape against disability coefficient",
+          "Rises approximately linearly with the coefficient",
+          "Rises with the coefficient; the gap between awards is inverted-U shaped and peaks at 0.73",
+          "Figure 1, p. 73"
+        ],
+        [
+          "Nonlinear correlation Rho",
+          "0.91***",
+          "0.95*** (across interest rates)",
+          "Table 4, p. 74"
+        ],
+        [
+          "Nonparametric fit adj-R²",
+          "0.97",
+          "0.99 (across interest rates)",
+          "Table 4, p. 74"
+        ],
+        [
+          "Disability coefficient in linear regression",
+          "34,721 (SE 24,643.7, insignificant)",
+          "42,362** (SE 13,962.75)",
+          "Table 5, pp. 74–75"
+        ],
+        [
+          "Specification-error test Jn",
+          "2.34***, rejects correct specification",
+          "0.53, does not reject correct specification",
+          "Table 5, p. 75"
+        ]
+      ],
+      "note_zh": "注：***、**分别表示1%、5%水平显著；Rho为非线性相关系数，adj-R²为非参数拟合系数，Jn原假设为模型正确设定；无工具变量KLS结果见原文表5。资料来源：图1、表4、表5及表6（第73–77页）。",
+      "note_en": "Notes: *** and ** denote significance at 1% and 5%; Rho is the nonlinear correlation coefficient, adj-R² is the nonparametric fit coefficient, and the null of Jn is correct model specification; see Table 5 for no-instrument KLS results. Source: Figure 1, Tables 4–6, pp. 73–77."
+    },
+    "slug": "p04-disability-compensation",
+    "kind": "zh",
+    "year": 2024,
+    "indexes": [],
+    "title_zh": "论我国人身损害残疾赔偿金量定标准的重构——基于裁判文书实证分析的比较与反思",
+    "title_en": "On the Reconstruction of the Quantification Standards for Disability Compensation in Personal Injury Cases in China: A Comparison and Reflection Based on an Empirical Analysis of Judicial Documents",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《湖湘法学评论》4(1): 64–80",
+    "venue_en": "Huxiang Law Review 4(1): 64–80",
+    "venue_short": "Huxiang Law Review 4(1)",
+    "topic_zh": "司法实证",
+    "topic_en": "Empirical adjudication",
+    "doi": "https://doi.org/10.20034/j.cnki.hxfxpl.2024.01.006",
+    "pages": 17,
+    "pdf_src": "论我国人身损害残疾赔偿金量定标准的重构——基于裁判文书实证分析的比较与反思_郝士铭-2.pdf",
+    "pdf": "assets/papers/p04-hao-2024-disability-compensation.pdf",
+    "no": "P.04",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P05": {
+    "id": "P05",
+    "one_line_zh": "本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。",
+    "one_line_en": "The paper builds a unified framework to identify and compare asymptotic biases of multivariate nonparametric kernel estimators under omitted variables, showing that Gasser–Müller and local-linear estimators share the same bias and outperform Nadaraya–Watson, as confirmed by Monte Carlo simulation.",
+    "sections": {
+      "problem": {
+        "zh": "经济学、社会学与医学等实证研究常因数据获取困难、实验条件受限或研究经验不足而在回归中遗漏关键解释变量。此时误差项与入模变量相关，非参数估计有偏且不一致，常规统计推断失效。现有文献给出了遗漏变量下一元线性回归的偏误，却缺少对多元参数与非参数回归中不同核估计量精确渐近偏误的统一识别、估计与比较框架。",
+        "en": "Empirical research in economics, sociology, medicine and biology often omits key explanatory variables because of data constraints, limited experiments or specification errors. Once the omitted variables correlate with included regressors, conventional estimators become biased and inconsistent and standard inference fails. Prior work derived omitted-variable bias for univariate linear regression, but no unified framework identifies, estimates and compares the exact asymptotic bias of multivariate parametric and nonparametric kernel estimators."
+      },
+      "methods": {
+        "zh": "设真实模型由入模变量、遗漏变量与外生随机冲击共同决定，仅将入模部分纳入回归时，遗漏变量便与误差项混合。作者在条件独立、单调性与核函数可导等假设下，先证明模型可加可分与反事实分布识别，再对Nadaraya–Watson、Gasser–Müller、局部线性及最小二乘估计量作泰勒展开，分离遗漏变量项与核光滑偏误，并用一千次蒙特卡罗模拟比较。",
+        "en": "Let the true model be yi=g(xi,x̃i,εi), observed as yi=g(xi,ui) when only the q1-dimensional xi is included and x̃i is omitted. Under conditional-independence, monotonicity, separability and kernel-smoothness assumptions, the authors first establish additive separability and identification, then Taylor-expand the Nadaraya–Watson, Gasser–Müller, local-linear and least-squares estimators to separate omitted-variable bias from smoothing bias. A Monte Carlo study with 1,000 replications compares their finite-sample performance."
+      },
+      "model": {
+        "zh": "假设要求存在连续可导的有界函数、条件分布单调、给定对方时遗漏变量与外生冲击条件独立，且核函数对称可导。定理一证明真实模型可写成入模函数与遗漏变量及冲击函数之和；定理二用条件分位函数识别回归函数、联合分布与遗漏偏误。定理三给出核估计与最小二乘估计的极限，定理四、五分别给出Gasser–Müller与局部线性的显式偏误。",
+        "en": "Conditions C1–C4 require a smooth Borel function U, monotone conditional distributions, conditional independence of the omitted variables and the exogenous shock given each other, and a symmetric differentiable kernel. Theorem 1 yields the separable form y=g1(x)+g2(x̃,ε); Theorem 2 identifies g1, the joint distribution and omitted bias through conditional quantiles. Theorem 3 gives the NW limit g(x)+Ω(x̃)+Φ(x̃) and the OLS limit β+C·E[xΦ(x̃)], while Theorems 4–5 give explicit GM and LL biases."
+      },
+      "results": {
+        "zh": "当窗宽趋近于零且样本量与各维窗宽乘积趋于无穷时，GM核估计与局部线性估计的主偏误相同，即遗漏变量残差加曲率与窗宽平方，且几乎必然同阶小于NW；后者还多出两个正偏误项。无遗漏时偏误归零，估计一致。模拟中遗漏两个变量后，样本量为50至150时，局部线性熵偏误由0.105降至0.047，GM由0.107降至0.059，远低于NW的0.367以上。",
+        "en": "When bandwidths vanish and n times their product diverges, GM and local-linear estimators share the leading bias ε(x̃)+½K2ε_ss(x̃) and are almost surely no larger than NW; NW carries two extra positive terms χ1 and χ2. With no omission, Ω=Φ=0, restoring consistency. Omitting z and q in the simulation, entropy bias for LL at N=50, 100 and 150 is 0.105, 0.074 and 0.047; GM gives 0.107, 0.079 and 0.059; NW remains far higher at 0.403, 0.423 and 0.367."
+      },
+      "significance": {
+        "zh": "文章把遗漏变量偏误从一元线性情形推广到多元非参数核回归，建立可同时处理识别、估计与比较的统一渐近展开框架。其贡献在于证明GM与局部线性核估计在遗漏变量下具有相同的一阶偏误并优于NW，揭示局部线性的稳健性，为经济学、社会学和医学实证中选择核估计量、诊断遗漏变量偏误提供了理论依据与可操作基准。",
+        "en": "The paper extends omitted-variable bias analysis from univariate linear regression to multivariate nonparametric kernel regression, creating a unified asymptotic framework for identification, estimation and comparison. Its main contribution is showing that GM and local-linear estimators share the same leading bias and dominate NW under omitted variables, clarifying the robustness of local linearity. This provides applied researchers in economics, sociology and medicine with a theoretical criterion for estimator choice and bias diagnosis."
+      }
+    },
+    "figure_sketch": "Bias-comparison line chart from Table 2 and Figure 1 (p. 248). The x-axis shows sample size N with three equally spaced ticks: 50, 100, 150. The y-axis is the entropy-based bias measure Sρ from 0 to 0.45, with ticks at 0, 0.10, 0.20, 0.30, 0.40. Plot three lines with labelled points using the exact values: Local Linear (LL) at 0.10505432, 0.07417212, 0.04670486; Gasser–Müller (GM) at 0.10695637, 0.07899649, 0.05918871; Nadaraya–Watson (NW) at 0.40266359, 0.42263291, 0.36729123. LL and GM nearly overlap and decline as N grows; NW lies far above and rises then falls but stays near 0.37–0.42. Caption: DGP y=cos(x⁴)+z⁴+q³+ε, with z and q omitted, 1,000 replications.",
+    "table": {
+      "title_zh": "遗漏变量下四类估计量的渐近偏误与假设对照",
+      "title_en": "Asymptotic Bias and Assumptions of Four Estimators under Omitted Variables",
+      "cols_zh": [
+        "估计量",
+        "渐近偏误或极限",
+        "关键假设或条件",
+        "相对偏误"
+      ],
+      "cols_en": [
+        "Estimator",
+        "Asymptotic bias or limit",
+        "Key assumptions or conditions",
+        "Relative bias"
+      ],
+      "rows_zh": [
+        [
+          "Nadaraya–Watson (NW)",
+          "g_NW(x)→p g(x)+Ω(x̃)+Φ(x̃)，含额外正偏误χ₁+χ₂",
+          "C1–C4；核对称连续可导；nh₁…h_q→∞",
+          "最大"
+        ],
+        [
+          "Gasser–Müller (GM)",
+          "U_GM(t)→p U(t)+ε(x̃)+½K₂ε_ss(x̃)+O(Σ失配h_s²)+o_p(1)",
+          "C1–C4；U的ϑ阶导数Lipschitz连续；nh₁…h_q→∞",
+          "与LL相同，小于NW"
+        ],
+        [
+          "局部线性 (LL)",
+          "g_LL(x)=g(x)+u(x̃)+½K₂u_ss(x̃)+O(Σ失配h_s²)+o_p(1)",
+          "C1–C3、C5；h_k→0，n∏h_k→∞",
+          "与GM同阶"
+        ],
+        [
+          "多元线性OLS",
+          "β̂→p β+C·E[xΦ(x̃)]",
+          "C1–C4；C=Plim(x′x/n)⁻¹",
+          "参数偏误由同一框架导出"
+        ],
+        [
+          "无遗漏基准",
+          "Ω=Φ=0，g_NW(x)→p g(x)",
+          "遗漏变量为空，模型正确设定",
+          "一致"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Nadaraya–Watson (NW)",
+          "g_NW(x)→p g(x)+Ω(x̃)+Φ(x̃), including extra positive terms χ1+χ2",
+          "C1–C4; symmetric, continuously differentiable kernel; nh1…hq→∞",
+          "Largest"
+        ],
+        [
+          "Gasser–Müller (GM)",
+          "U_GM(t)→p U(t)+ε(x̃)+½K2ε_ss(x̃)+O(Σ h_s² for omitted dimensions)+o_p(1)",
+          "C1–C4; U's ϑ-th derivative is Lipschitz; nh1…hq→∞",
+          "Same as LL, smaller than NW"
+        ],
+        [
+          "Local linear (LL)",
+          "g_LL(x)=g(x)+u(x̃)+½K2u_ss(x̃)+O(Σ h_s² for omitted dimensions)+o_p(1)",
+          "C1–C3 and C5; hk→0, n∏hk→∞",
+          "Same order as GM"
+        ],
+        [
+          "Multivariate linear OLS",
+          "βhat→p β+C·E[xΦ(x̃)]",
+          "C1–C4; C=Plim(x′x/n)⁻¹",
+          "Parametric bias follows from the same framework"
+        ],
+        [
+          "No-omission benchmark",
+          "Ω=Φ=0, g_NW(x)→p g(x)",
+          "No omitted variables; model correctly specified",
+          "Consistent"
+        ]
+      ],
+      "note_zh": "注：x为入模变量，x̃为遗漏变量，u(x̃)=g₂(x̃,ε)为模型残差；K₂=∫K(μ)μ²dμ，ε_ss与u_ss为遗漏维度二阶导数和；χ₁、χ₂>0；h_s²项仅对遗漏维度求和。资料来源：第233–247页定理1–5与推论1。",
+      "note_en": "Notes: x denotes included regressors, x̃ omitted variables, and u(x̃)=g2(x̃,ε) the model residual; K2=∫K(μ)μ²dμ, ε_ss and u_ss are sums of second derivatives over omitted dimensions; χ1, χ2>0; the h_s² terms sum over omitted dimensions only. Source: Theorems 1–5 and Corollary 1, pp. 233–247."
+    },
+    "slug": "p05-omitted-variable-kernel",
+    "kind": "zh",
+    "year": 2023,
+    "indexes": [
+      "CSCD"
+    ],
+    "title_zh": "遗漏变量下多元非参数核估计渐近偏误的一致估计框架",
+    "title_en": "A Unified Consistent Estimation Framework for the Asymptotic Biases of the Non-parametric Kernel Regressions with Omitted Variables",
+    "authors_zh": "郝士铭<sup class=\"mk\">*</sup>，罗汉",
+    "authors_en": "Hao, Shiming<sup class=\"mk\">*</sup>, Luo, Han",
+    "venue_zh": "《工程数学学报》40(2): 231–250",
+    "venue_en": "Chinese Journal of Engineering Mathematics 40(2): 231–250",
+    "venue_short": "Chinese Journal of Engineering Mathematics 40(2)",
+    "topic_zh": "非参数估计",
+    "topic_en": "Nonparametric estimation",
+    "doi": null,
+    "pages": 20,
+    "pdf_src": "遗漏变量下多元非参数核估计渐近偏误的一致估计框架_郝士铭.pdf",
+    "pdf": "assets/papers/p05-hao-2023-omitted-variable-kernel.pdf",
+    "no": "P.05",
+    "author_list": [
+      "Hao, Shiming",
+      "Luo, Han"
+    ]
+  },
+  "P06": {
+    "id": "P06",
+    "one_line_zh": "本文提出婚姻门槛摩擦模型，证明婚姻稳定取决于入婚与出婚门槛摩擦是否平衡，并用跨国面板广义合成控制验证婚姻法司法解释通过改变夫妻人身与财产制度匹配而降低结婚、推高离婚。",
+    "one_line_en": "The paper proposes a marriage-threshold friction model showing that marital stability requires balanced entry and exit threshold frictions, and uses generalized synthetic control on cross-national panel data to show that China's judicial interpretations lowered marriages and raised divorces by recombining marital personal and property regimes.",
+    "sections": {
+      "problem": {
+        "zh": "近十年我国结婚率持续下降、离婚率不断攀升，初婚年龄明显推迟。已有研究多从择偶匹配、搜寻摩擦、性别比和婚备竞赛等微观因素解释，却难以回答宏观层面的波动性拐点：登记结婚量约2001年由减转增、2012年由增转减，登记离婚量约2002年由缓增转为快增。这些同步转折提示存在共同的制度性因素，而现有文献尚未从婚姻法变迁视角作出系统解释。",
+        "en": "China's marriage rate has fallen while divorce has risen for a decade, and first marriage has been delayed. Micro-level explanations such as assortative matching, search frictions, sex ratios and marriage-market competition cannot explain the aggregate turning points: registered marriages shifted from decline to growth around 2001 and back around 2012, while divorces accelerated around 2002. These synchronized reversals suggest a common institutional driver, yet prior studies have not systematically examined changes in marriage law."
+      },
+      "methods": {
+        "zh": "本文以婚姻门槛摩擦为理论工具，区分夫妻人身关系制度与财产关系制度的不同组合，推出稳定婚姻的充要条件。实证上，利用1994—2016年中国与30个控制国的年度面板，以三个《婚姻法司法解释》实施为外生冲击，在交互固定效应面板因子模型下采用广义合成控制法、序列外生性识别与前向选择推断，并以贝叶斯结构断点、季度数据、置换检验及控制他国婚姻法改革作稳健性检验。",
+        "en": "The paper develops a marriage-threshold friction model that classifies combinations of marital personal-relationship and property regimes and derives the condition for stable marriage. Empirically, it uses annual 1994–2016 data for China and 30 control countries, treating the three judicial interpretations as shocks in an interactive fixed-effects factor model estimated by generalized synthetic control and forward-selected panel inference under sequential exogeneity. Bayesian structural breaks, quarterly data, permutation tests and controls for foreign marriage-law reforms test robustness."
+      },
+      "model": {
+        "zh": "实证模型为交互固定效应面板因子模型，结果变量由异质性处理效应、处理变量、政策前所有结果变量滞后项、共同因子与因子荷载、个体及时间固定效应和随机冲击构成。识别依赖给定前定结果、因子荷载与共同因子后的序列外生性；处理组平均处理效应等于政策实施后各期异质性效应之均值。理论上，入婚与出婚门槛在人身和财产制度反向抵消时趋于平衡，同向叠加时失衡。",
+        "en": "The empirical model is an interactive fixed-effects panel factor model in which outcomes depend on heterogeneous treatment effects, treatment status, all pre-treatment outcome lags, common factors and their loadings, unit and time fixed effects, and random shocks. Identification rests on sequential exogeneity conditional on pre-treatment outcomes, factor loadings and common factors; ATT equals the mean of post-treatment heterogeneous effects. Theoretically, entry and exit thresholds balance when personal and property regimes offset each other, and destabilize marriage when they reinforce each other."
+      },
+      "results": {
+        "zh": "广义合成控制法显示，司法解释一使结婚数量增加约196万对，解释二不显著、下降约5万对，解释三使结婚数量减少约57万对。协议离婚分别增加约54、76和59万对；离婚一审立案分别变动约27、减少18和增加13万件，二审变动约11、7和14万件。婚姻法变迁合计解释结离婚变动的38.41%，其余61.59%归因于习俗、经济与人口等因素，安慰剂检验概率约三十分之一。",
+        "en": "Generalized synthetic control finds that Interpretation I raised marriages by 1.963 million couples, Interpretation II had no significant effect (−45,600), and Interpretation III reduced marriages by 572,800. Registered divorces rose by 540,500, 764,000 and 589,500; first-instance divorce filings changed by 274,000, −175,000 and 134,600, and second-instance filings by 110,200, 69,700 and 138,700. Marriage-law changes explain 38.41% of variation, leaving 61.59% to customs, economy and demography; the placebo probability is about 1/30."
+      },
+      "significance": {
+        "zh": "文章将婚姻法视为调节入婚与出婚门槛的宏观制度装置，提出并验证“门槛摩擦平衡”命题，为结婚率与离婚率的波动性拐点提供了统一解释。政策上主张人身关系制度与财产关系制度应反向匹配：或强化共同财产制以配合宽松人身关系，或强化人身责任以配合明晰个人财产制；反对“双宽”或“双严”失衡组合，并强调在第二次人口转型中加强对妇女儿童等弱势群体的保障。",
+        "en": "Conceptualizing marriage law as a macro-institution shaping entry and exit thresholds, the article proposes and tests the threshold-friction balance proposition and explains the synchronized turning points in marriage and divorce. It argues that personal and property regimes must offset each other—either stronger common property with looser personal rules, or stronger personal duties with clearer separate property—rather than combining two loose or two strict regimes, and calls for stronger protection of women and children during the second demographic transition."
+      }
+    },
+    "figure_sketch": "Two-by-two mechanism matrix based on Table 2 (p. 91). Columns are the marital personal-relationship regime: 'Loose: weak duties, free divorce' and 'Strict: strong duties, restricted divorce and damages'. Rows are the property regime: 'Common/mixed property' and 'Separate/clear property'. In each cell write the regime numbers from Table 1, threshold arrows for advantaged/disadvantaged spouses' entry and exit thresholds, and the stability result. Top-left: (1)+(3), arrows for advantaged '↑ entry, ↑ exit' and disadvantaged '↓ entry, ↓ exit', labelled 'opposite effects offset → friction balanced → stable'. Top-right: (1)+(4), advantaged '↑ entry, ↑ exit', disadvantaged '↓ entry, ↓ exit', labelled 'same-direction accumulation → friction imbalanced → unstable'. Bottom-left: (2)+(3), advantaged '↓ entry, ↓ exit', disadvantaged '↑ entry, ↑ exit', labelled 'same-direction accumulation → imbalanced → unstable', highlighted 'China's three judicial interpretations'. Bottom-right: (2)+(4), advantaged '↓ entry, ↓ exit', disadvantaged '↑ entry, ↑ exit', labelled 'opposite effects offset → balanced → stable'. Add a footnote: 'Civil Code Marriage and Family Part follows (1)+(4).' Use red shading for the two unstable cells and green for the two stable cells.",
+    "table": {
+      "title_zh": "婚姻法司法解释对结婚与离婚数量的处理效应",
+      "title_en": "Treatment Effects of the Marriage Law Judicial Interpretations on Marriages and Divorces",
+      "cols_zh": [
+        "结果变量",
+        "司法解释一 ATT（SE）",
+        "司法解释二 ATT（SE）",
+        "司法解释三 ATT（SE）"
+      ],
+      "cols_en": [
+        "Outcome",
+        "Interpretation I ATT (SE)",
+        "Interpretation II ATT (SE)",
+        "Interpretation III ATT (SE)"
+      ],
+      "rows_zh": [
+        [
+          "结婚数量（万对）",
+          "196.30***（12.51）",
+          "−4.56（17.39）",
+          "−57.28***（20.43）"
+        ],
+        [
+          "协议离婚数量（万对）",
+          "54.05***（9.70）",
+          "76.40***（13.55）",
+          "58.95***（7.52）"
+        ],
+        [
+          "离婚一审立案数（万件）",
+          "27.40***（1.06）",
+          "−17.50***（0.26）",
+          "13.46***（1.16）"
+        ],
+        [
+          "离婚二审立案数（万件）",
+          "11.02***（0.56）",
+          "6.97***（0.28）",
+          "13.87***（1.07）"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Registered marriages (10,000 couples)",
+          "196.30*** (12.51)",
+          "−4.56 (17.39)",
+          "−57.28*** (20.43)"
+        ],
+        [
+          "Registered divorces (10,000 couples)",
+          "54.05*** (9.70)",
+          "76.40*** (13.55)",
+          "58.95*** (7.52)"
+        ],
+        [
+          "First-instance divorce filings (10,000 cases)",
+          "27.40*** (1.06)",
+          "−17.50*** (0.26)",
+          "13.46*** (1.16)"
+        ],
+        [
+          "Second-instance divorce filings (10,000 cases)",
+          "11.02*** (0.56)",
+          "6.97*** (0.28)",
+          "13.87*** (1.07)"
+        ]
+      ],
+      "note_zh": "注：***表示1%水平显著；ATT来自广义合成控制法，括号内为标准误；处理组1个、控制组30个，控制双向固定效应与前定结果变量，N=713。结婚与协议离婚单位为万对，诉讼离婚为万件。资料来源：表4（第100页）。",
+      "note_en": "Notes: *** denotes significance at 1%; ATT estimates come from generalized synthetic control with standard errors in parentheses; there is one treated unit and 30 controls, with two-way fixed effects and pre-treatment outcomes controlled, N=713. Marriages and registered divorces are in 10,000 couples; litigation divorces in 10,000 cases. Source: Table 4, p. 100."
+    },
+    "slug": "p06-marriage-thresholds",
+    "kind": "zh",
+    "year": 2022,
+    "indexes": [
+      "CSSCI"
+    ],
+    "title_zh": "身份与财产的双重门槛：婚姻制度对出入婚的影响机制探析",
+    "title_en": "Marital Relationship and Marital Property Threshold: the Influential Mechanism of Marriage Institution on Marriage and Divorce in China",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《社会发展研究》9(4): 84–107+243–244",
+    "venue_en": "Journal of Social Development 9(4): 84–107+243–244",
+    "venue_short": "Journal of Social Development 9(4)",
+    "topic_zh": "婚姻制度",
+    "topic_en": "Marriage institutions",
+    "doi": null,
+    "pages": 26,
+    "pdf_src": "身份与财产的双重门槛：婚姻制度对出入婚的影响机制探析_郝士铭-2.pdf",
+    "pdf": "assets/papers/p06-hao-2022-marriage-thresholds.pdf",
+    "no": "P.06",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P07": {
+    "id": "P07",
+    "one_line_zh": "基于5.4万余份裁判文书与宏观统计数据，本文发现婚姻法司法解释三在个人财产制强化与身份关系弱化下扭曲彩礼、加重司法负担并推高青少年犯罪，主张重构夫妻人身与财产制度的匹配。",
+    "one_line_en": "Using more than 54,000 judgments and macro statistics, the paper finds that Judicial Interpretation III, by strengthening separate property while weakening marital status duties, distorted bride price, increased judicial burdens and raised juvenile delinquency, and argues for rebalancing personal and property regimes.",
+    "sections": {
+      "problem": {
+        "zh": "婚姻法司法解释是最高人民法院能动介入婚姻家庭的重要工具，但其实际效果长期缺乏定量评估。既有研究多作规范分析，较少考察“书本上的法”如何经法院调解、财产分割与婚约协商转化为社会后果。司法解释三强化夫妻个人财产制并放宽离婚，可能改变婚约中的彩礼与嫁妆议价、削弱家庭抚养功能，进而影响司法运行与青少年行为，亟需基于裁判文书和宏观数据的因果识别。",
+        "en": "China's judicial interpretations of the Marriage Law exemplify activist judicial intervention in family life, yet their real-world effects have rarely been quantified. Normative scholarship rarely traces how 'law on the books' becomes social outcomes through court mediation, property division and engagement bargaining. Interpretation III strengthened separate marital property and eased divorce, potentially altering bride-price and dowry bargaining, weakening parental functions, and affecting court workloads and juvenile behavior, calling for causal evidence from judgments and macro data."
+      },
+      "methods": {
+        "zh": "以1994—2016年宏观统计与2005—2016年裁判文书网文书为基础，构造54147份裁判文书混合截面数据，并从24754份婚约财产纠纷及29393份离婚、同居关系纠纷中提取彩礼嫁妆额。针对司法解释“一刀切”且异质连续的特征，文章在交互固定效应面板因子模型中采用广义预测合成控制法估计局部处理效应，以贝叶斯结构断点检验稳健性，并按罪名与年龄组作异质性分析。",
+        "en": "Using 1994–2016 macro statistics and online judgments from 2005–2016, the study assembles a mixed cross-sectional dataset of 54,147 judgments, extracting bride-price and dowry payments from 24,754 engagement-property disputes and 29,393 divorce, cohabitation and related property cases. Because the interpretations were nationwide, continuous and heterogeneous shocks, it applies generalized predictive synthetic control in an interactive fixed-effects factor model to estimate local average treatment effects, checks robustness with Bayesian structural breaks, and disaggregates crimes and age groups."
+      },
+      "model": {
+        "zh": "实证模型为交互固定效应面板因子模型：司法解释实施结果=异质性处理效应×处理变量+共同因子×因子荷载+个体固定效应+时间固定效应+随机冲击。处理变量在解释颁布前取0、实施后取1；结果分三类：司法社会效果（离婚一审、二审立案数与调解结案比）、家庭经济效果（彩礼与嫁妆）和行为效果（青少年犯罪）。理论机制包括结构破裂与功能丧失，并预期3—10年的时滞效应。",
+        "en": "The empirical specification is an interactive fixed-effects panel factor model: outcome equals heterogeneous treatment effect times treatment status, plus common factors times loadings, unit and time fixed effects, and random shocks. Treatment equals zero before each interpretation and one afterward. Outcomes cover judicial-social effects (first- and second-instance divorce filings and mediation ratios), household economic effects (bride price and dowry) and behavioral effects (juvenile crime), with structural-disruption and functional-loss mechanisms and an expected 3–10 year lag."
+      },
+      "results": {
+        "zh": "司法解释三使离婚一审立案增14.5万、二审增加14.0万件，调解结案比下降 64.52 个百分点，表明能动司法数量与质量目标均落空。彩礼均值增1.7万元，彩礼嫁妆差额扩大1.1万元、差额变异扩大4.2万元；高收入层扩大11.4万元，低收入层仅0.3万元。青少年犯罪总数在解释二、三下各增加8.9万和9.7万名；未满18岁增5.1万，十八至二十五岁增5.8万名，滞后明显。",
+        "en": "Interpretation III raised first-instance divorce filings by 145,109 and second-instance filings by 140,160 while lowering the mediation-to-judgment ratio by 64.52 percentage points, defeating both quantitative and qualitative goals of judicial activism. Mean bride price rose by 17,054 yuan, the bride-price–dowry gap by 11,380 yuan, and gap variation by 42,176 yuan—114,329 yuan in high-income strata versus 2,901 yuan in low-income strata. Juvenile offences rose by 89,059 under Interpretation II and 97,400 under III; under III, offences rose by 50,713 among under-18s and 57,610 among ages 18–25, confirming delayed effects."
+      },
+      "significance": {
+        "zh": "文章把婚姻法实施效果落到司法负担、婚约财产转移和青少年犯罪三类可观测后果，揭示个人财产制强化与身份关系弱化并存所造成的门槛摩擦失衡，并指出高额彩礼是女性对离婚后缺乏补偿的“事前平衡”。政策上主张避免在个人自由与家庭稳定之间“跷跷板”式立法，建立以沟通协商为基础的家事调解审判制度，并明确父母对18—25周岁尚不能独立生活子女的抚养、教育与监督责任。",
+        "en": "The study links marriage-law implementation to court workloads, premarital property transfers and juvenile delinquency, showing that stronger separate property combined with weaker marital status duties creates threshold-friction imbalance, while high bride prices serve as ex ante insurance against inadequate post-divorce remedies. It urges legislators to avoid 'seesaw' swings between individual freedom and family stability, build family mediation around communication and negotiation, and define parental support, education and supervision duties toward dependent children aged 18–25."
+      }
+    },
+    "figure_sketch": "Causal-mechanism diagram based on the abstract (p. 61), Table 1 (p. 70) and Table 2 (p. 73). At left, a box 'Judicial Interpretation III: stronger separate marital property + weaker status duties + freer divorce'. One arrow leads to a central box 'Marriage-threshold friction imbalance → higher divorce and family instability'. From the centre, draw three labelled branches. Top branch 'Judicial activism fails': 'first-instance divorce filings +145,109', 'second-instance filings +140,160', 'mediation-to-judgment ratio −64.52'. Middle branch 'Bride price distorted': 'mean bride price +17,054 yuan', 'bride-price–dowry gap +11,380 yuan', 'gap variation +42,176 yuan', with sub-box 'high-income +114,329 yuan vs low-income +2,901 yuan'. Bottom branch 'Juvenile delinquency': 'total +97,400 under JIII; +89,059 under JII', split into 'under 18: +50,713' and 'ages 18–25: +57,610', plus a clock icon '3–10 year lag'. Use an arrow from JII to the bottom branch. Add a thin footer strip: 'LATT estimates; 1 treated unit, 50 controls, N=1,530; source: Table 1 (p. 70) and Table 2 (p. 73)'.",
+    "table": {
+      "title_zh": "婚姻法司法解释对司法运行、彩礼与青少年犯罪的处理效应",
+      "title_en": "Treatment Effects of the Marriage Law Judicial Interpretations on Courts, Bride Price and Juvenile Delinquency",
+      "cols_zh": [
+        "结果变量",
+        "司法解释一 LATT",
+        "司法解释二 LATT",
+        "司法解释三 LATT"
+      ],
+      "cols_en": [
+        "Outcome",
+        "Interpretation I LATT",
+        "Interpretation II LATT",
+        "Interpretation III LATT"
+      ],
+      "rows_zh": [
+        [
+          "离婚一审受理立案数（件）",
+          "194,332***",
+          "−221,665***",
+          "145,109***"
+        ],
+        [
+          "离婚二审立案数（件）",
+          "74,856***",
+          "39,640***",
+          "140,160***"
+        ],
+        [
+          "离婚纠纷调解结案比（百分点）",
+          "26.28***",
+          "−91.57***",
+          "−64.52***"
+        ],
+        [
+          "彩礼数额均值（元）",
+          "—",
+          "—",
+          "17,054***"
+        ],
+        [
+          "彩礼嫁妆差额均值（元）",
+          "—",
+          "—",
+          "11,380***"
+        ],
+        [
+          "青少年犯罪总数（名）",
+          "—",
+          "89,059***",
+          "97,400***"
+        ]
+      ],
+      "rows_en": [
+        [
+          "First-instance divorce filings (cases)",
+          "194,332***",
+          "−221,665***",
+          "145,109***"
+        ],
+        [
+          "Second-instance divorce filings (cases)",
+          "74,856***",
+          "39,640***",
+          "140,160***"
+        ],
+        [
+          "Mediation-to-judgment ratio in divorce disputes (pp.)",
+          "26.28***",
+          "−91.57***",
+          "−64.52***"
+        ],
+        [
+          "Mean bride price (yuan)",
+          "—",
+          "—",
+          "17,054***"
+        ],
+        [
+          "Mean bride-price–dowry gap (yuan)",
+          "—",
+          "—",
+          "11,380***"
+        ],
+        [
+          "Total juvenile offences (persons)",
+          "—",
+          "89,059***",
+          "97,400***"
+        ]
+      ],
+      "note_zh": "注：***表示1%水平显著；LATT为局部平均处理效应，稳健标准误见原文；处理组1个、控制组50个，N=1,530；“—”表示未估计或未报告；彩礼嫁妆差额均值取自表2。资料来源：表1（第70页）、表2（第73页）及第71—74页正文；调解结案比原文按百分数报告，即 0.6452 写作 64.52。",
+      "note_en": "Notes: *** denotes significance at 1%; LATT is the local average treatment effect, with robust standard errors reported in the original; there is one treated unit and 50 controls, N=1,530; '—' means not estimated or not reported; the mean bride-price–dowry gap is from Table 2. Source: Table 1 (p. 70), Table 2 (p. 73) and text on pp. 71–74."
+    },
+    "slug": "p07-marriage-law-juvenile-delinquency",
+    "kind": "zh",
+    "year": 2021,
+    "indexes": [
+      "CSSCI 集刊"
+    ],
+    "title_zh": "婚姻法变迁、婚姻门槛摩擦失衡与青少年犯罪",
+    "title_en": "Marriage Law, Imbalance of Marriage Threshold Friction and Juvenile Delinquency",
+    "authors_zh": "郝士铭<sup class=\"mk\">*</sup>，张乐宁，刘冠宇",
+    "authors_en": "Hao, Shiming<sup class=\"mk\">*</sup>, Zhang, Lening, Liu, Guanyu",
+    "venue_zh": "《制度经济学研究》2021(1): 61–84",
+    "venue_en": "Research of Institutional Economics 2021(1): 61–84",
+    "venue_short": "Research of Institutional Economics 2021(1)",
+    "topic_zh": "婚姻与犯罪",
+    "topic_en": "Marriage & crime",
+    "doi": null,
+    "pages": 24,
+    "pdf_src": "婚姻法变迁、婚姻门槛摩擦失衡与青少年犯罪_郝士铭.pdf",
+    "pdf": "assets/papers/p07-hao-2021-marriage-law-juvenile-delinquency.pdf",
+    "no": "P.07",
+    "author_list": [
+      "Hao, Shiming",
+      "Zhang, Lening",
+      "Liu, Guanyu"
+    ]
+  },
+  "P08": {
+    "id": "P08",
+    "one_line_zh": "从 28,444 份医疗损害判决书中分层随机抽样，考察法官如何采信鉴定意见并据参与度划分责任，主张设技术法官与统一鉴定标准。",
+    "one_line_en": "Drawing a stratified random sample from 28,444 medical-damage judgments, the study asks how judges adopt appraisal opinions and allocate liability, and urges technical judges and unified appraisal standards.",
+    "evidence_note": {
+      "zh": "据公开摘要、期刊目录与院方报道核实，摘要与样本量可确认；全文变量表、回归系数、稳健性检验与效应量待补，相关段落不作数值推断。",
+      "en": "Verified against the published abstract, the journal's issue contents and the law school's report. Abstract and sample sizes are confirmed; variable tables, regression coefficients, robustness checks and effect sizes await the full text and are not inferred."
+    },
+    "sections": {
+      "problem": {
+        "zh": "医疗损害责任纠纷是鉴定意见适用最频繁的案件类型之一，鉴定意见与司法裁判的关系争议激烈，但既有讨论多依赖典型个案或典型案例，缺少反映“法官集体经验”的大样本实证研究。本文据此追问：法官在医疗损害侵权责任认定中实际如何采信与运用鉴定意见，其中存在哪些系统性问题，又应如何规范。",
+        "en": "Medical damage disputes are among the case types in which appraisal opinions are used most often, and the relationship between appraisal and adjudication is fiercely debated. Yet prior work relies on typical individual cases and lacks empirical evidence of judges' collective experience. The paper therefore asks how judges actually adopt and apply appraisal opinions in such cases, what systematic problems arise and how they should be addressed."
+      },
+      "methods": {
+        "zh": "样本为中国裁判文书网截至2017年12月19日全部“医疗损害侵权责任纠纷”生效判决书28444份，按省级行政区域分层并按年度案件比重抽取约五分之一即5689份，筛选后得有效判决书2883份。作者以“法官集体经验”为视角作统计分析，强调只有随机抽样的大样本才能反映总体；筛选规则、变量编码与模型设定待原文核实。",
+        "en": "The population is all 28,444 effective judgments on medical damage tort liability on China Judgments Online as of 19 December 2017. Stratified random sampling, first by province and then by yearly caseload, drew about one fifth, 5,689 judgments; screening yielded 2,883 valid ones. The analysis is statistical and framed around judges' collective experience, which the authors say only a large random sample can capture; screening rules, coding and model specifications await the full text."
+      },
+      "model": {
+        "zh": "摘要显示分析围绕法官采信鉴定意见并据以认定责任的过程展开，涉及鉴定意见类型、质证效果、医疗损害参与度及其表述方式、责任比例等环节。文章关注的不是个案对错，而是群体层面的决策模式。具体因变量、自变量、函数形式与回归设定均未见于摘要，故此处只描述其问题结构，不推断系数、显著性或拟合优度。",
+        "en": "The abstract indicates an analysis of how judges admit appraisal opinions and ground liability findings on them, touching the type of appraisal, the effectiveness of cross-examination, the wording of medical-damage participation degrees and liability shares. It targets group-level decision patterns rather than the correctness of individual cases. Because the dependent and independent variables, functional form and regression setup are not in the abstract, only this problem structure is described; no coefficients, significance or fit are inferred."
+      },
+      "results": {
+        "zh": "可核实的结果仅为摘要层面的定性结论：法官更多采用司法鉴定意见认定责任；鉴定意见质证缺乏实质效果；参与度表述方式不同会造成法官决策差异；法官倾向于直接依参与度划分责任比例；深层后果是降低事实认定权威性并削弱裁判权的价值评判功能。上述各项均有待全文核对，效应量与显著性亦待原文核实。",
+        "en": "Only qualitative findings at abstract level can be verified: judges rely more on judicial appraisal institutions than on medical association appraisals; cross-examination lacks substantive effect; different wording of participation degrees produces different decisions; judges tend to allocate liability directly by participation degree; and deeper costs are weakened factual authority and a diminished evaluative role for adjudication. Each of these awaits verification against the full text, as do effect sizes and significance."
+      },
+      "significance": {
+        "zh": "对策上，作者主张设技术法官提升审判人员对专业性事实的认定能力，并制定统一的医疗损害鉴定技术标准。其价值在于以28444份判决书的分层随机样本替代个案举例，为“法官集体经验”提供可核查的描述；但回归证据、稳健性与对策的因果依据尚待全文核对，仅凭摘要不足以判断效应大小，该文亦属数理—计量法学路径的司法实证研究。",
+        "en": "The authors propose technical judges to strengthen adjudicators' handling of specialised facts and unified technical standards for medical-damage appraisal. The value lies in replacing anecdote with a stratified random sample drawn from 28,444 judgments, giving checkable description of judges' collective experience. Regression evidence, robustness and the causal basis of the proposals await the full text; the abstract alone cannot establish effect sizes. The paper belongs to the quantitative socio-legal tradition of the authors' research centre."
+      }
+    },
+    "figure_sketch": "Editorial schematic, not an empirical finding or an estimate from the paper. A left-to-right chain: (1) diagnosis and treatment conduct -> (2) patient damage -> (3) medical records and appraisal materials -> (4) appraisal opinion covering fault, causation and reason-force/participation degree -> (5) cross-examination and appraiser's reply to objections -> (6) judge's admission and factual finding -> (7) liability share and compensation. Branch markers show where the abstract locates problems: weak substantive cross-examination at step 5; participation-degree wording producing divergent decisions between steps 4 and 6; direct allocation of liability by participation degree between steps 6 and 7. A side box labels 'judges' collective experience' as the authors' analytical lens, and dashed arrows from steps 6-7 to steps 3-4 indicate possible feedback into later appraisal requests. Caption: 'Editorial schematic only; positions of problems are drawn from the published abstract; no coefficients, sample shares or causal effects are shown.'",
+    "table": {
+      "title_zh": "题录与摘要可核实信息及待原文核实事项",
+      "title_en": "Table P08. Items verifiable from the bibliographic record and abstract, and items awaiting the full text",
+      "cols_zh": [
+        "维度",
+        "题录或摘要可核实的内容",
+        "待原文核实"
+      ],
+      "cols_en": [
+        "Dimension",
+        "Verifiable from record or abstract",
+        "Awaiting full text"
+      ],
+      "rows_zh": [
+        [
+          "研究问题",
+          "鉴定意见在医疗损害侵权责任认定中的适用现状与问题",
+          "具体研究假设及与既有文献的对话"
+        ],
+        [
+          "材料与样本",
+          "中国裁判文书网28444份生效判决；截至2017年12月19日；分层随机抽取约5689份；筛选后2883份有效",
+          "筛选排除规则、省份与年度分布、抽样误差"
+        ],
+        [
+          "方法与变量",
+          "以“法官集体经验”为视角的统计分析",
+          "变量定义、模型形式、回归表、系数与显著性"
+        ],
+        [
+          "主要发现",
+          "更多采用司法鉴定意见；质证缺乏实质效果；参与度表述致决策差异；直接依参与度划分责任比例",
+          "各项发现的占比、分组差异与检验结果"
+        ],
+        [
+          "对策建议",
+          "设技术法官制度；制定统一医疗损害鉴定技术标准",
+          "制度设计的论证、成本与可行性"
+        ],
+        [
+          "研究限度",
+          "公开摘要未报告任何数值或效应量",
+          "稳健性检验、外推边界、作者自述局限"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Research question",
+          "Current use and problems of appraisal opinions in medical damage liability",
+          "Specific hypotheses and positioning against prior literature"
+        ],
+        [
+          "Data and sample",
+          "28,444 effective judgments; as of 19 December 2017; about 5,689 drawn by stratified random sampling; 2,883 valid after screening",
+          "Exclusion rules, provincial and yearly distribution, sampling error"
+        ],
+        [
+          "Method and variables",
+          "Statistical analysis framed around judges' collective experience",
+          "Variable definitions, model form, regression tables, coefficients, significance"
+        ],
+        [
+          "Main findings",
+          "Greater reliance on judicial appraisal; hollow cross-examination; participation wording shifts decisions; liability allocated directly by participation degree",
+          "Shares, subgroup differences and test statistics behind each finding"
+        ],
+        [
+          "Recommendations",
+          "Technical judge system; unified technical standards for medical-damage appraisal",
+          "Argumentation, cost and feasibility of the institutional design"
+        ],
+        [
+          "Limits",
+          "The public abstract reports no figures or effect sizes",
+          "Robustness checks, scope of extrapolation, authors' stated limitations"
+        ]
+      ],
+      "note_zh": "注：本表仅据期刊目录、院方报道与公开摘要整理；“待原文核实”事项未获取全文，不作推断。",
+      "note_en": "Note: compiled only from the journal's contents page, the law school's report and the published abstract; items marked as awaiting the full text are not inferred."
+    },
+    "sources": [
+      "https://xbbjb.sdupsl.edu.cn/info/1012/1027.htm",
+      "https://mp.weixin.qq.com/s?__biz=MzAxNDE2NTI2Nw==&mid=2654263276&idx=1&sn=7b3cf9ff44e56b1b85e5f3246aa6c600&chksm=814166406c3d6cc6d70d5f6e135b164d88ee20d5eb90889ab616d2ef5cf6a99bd0c606b0b9f5#rd",
+      "https://wenku.baidu.com/view/830b8bfb0a75f46527d3240c844769eae009a3e7.html"
+    ],
+    "slug": "p08-medical-damage-appraisal",
+    "kind": "zh",
+    "year": 2019,
+    "indexes": [
+      "CSSCI"
+    ],
+    "title_zh": "医疗损害侵权责任认定中鉴定意见适用研究",
+    "title_en": "An Empirical Study on the Application of Appraisal Opinions in the Determination of Medical Damage Tort Liability",
+    "authors_zh": "屈茂辉<sup class=\"mk\">*</sup>，王中，郝士铭",
+    "authors_en": "Qu, Maohui<sup class=\"mk\">*</sup>, Wang, Zhong, Hao, Shiming",
+    "venue_zh": "《政法论丛》2019(4): 147–160",
+    "venue_en": "Journal of Political Science and Law 2019(4): 147–160",
+    "venue_short": "Journal of Political Science and Law 2019(4)",
+    "topic_zh": "医疗侵权",
+    "topic_en": "Medical tort",
+    "doi": null,
+    "pages": null,
+    "pdf_src": null,
+    "pdf": null,
+    "no": "P.08",
+    "author_list": [
+      "Qu, Maohui",
+      "Wang, Zhong",
+      "Hao, Shiming"
+    ]
+  },
+  "P09": {
+    "id": "P09",
+    "one_line_zh": "基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。",
+    "one_line_en": "Using a general-equilibrium supply-demand model and simulations, the paper shows that social welfare rises then falls with patent duration, derives a finite optimal term where marginal welfare equals marginal net loss, and finds that optimal duration is inversely related to demand price elasticity.",
+    "sections": {
+      "problem": {
+        "zh": "专利保护期限过长或过短都难以兼顾创新激励与社会福利。我国1992年专利法修改将发明专利保护期延长至20年、实用新型和外观设计延长至10年，但保护加强并未带来预期效果。已有研究多围绕专利宽度、高度或期限展开，对最优期限的论证或仅依赖有限算例，或缺少严谨推导与参数模拟。本文因此把保护期限作为变量纳入供求一般均衡框架，考察其对社会福利、生产者剩余和消费者剩余的影响，为专利立法与反垄断实践提供依据。",
+        "en": "Both excessively long and excessively short patent terms fail to balance innovation incentives and social welfare. China's 1992 Patent Law revision extended invention patents to 20 years and utility models and designs to 10 years, yet stronger protection did not deliver the expected results. Prior studies focused on patent breadth, height, or length, but their optimal-term arguments often rested on a few numerical examples or lacked rigorous derivation and parameter simulations. This paper treats patent duration as a variable in a supply-demand general equilibrium framework and examines its effects on social welfare, producer surplus, and consumer surplus, aiming to inform patent legislation and antitrust practice."
+      },
+      "methods": {
+        "zh": "论文以一般福利理论为基础，把专利保护期限ℓ引入消费者剩余、生产者剩余和社会福利的贴现值表达，先证明需求曲线不变、供给曲线不变以及供求同时移动三种情形下社会福利随期限先升后降的命题，再以社会净利润最大化条件给出最优期限，并用拉格朗日乘子说明其与Kaplow比率检验法的等价关系。随后利用隐函数定理推出最优期限与需求价格弹性反向变动，最后在线性供求系统下取P1=24、P0=4、β1=β2=1等参数进行数值模拟和一元回归。",
+        "en": "Grounded in welfare economics, it introduces patent duration ℓ into discounted consumer surplus, producer surplus, and social welfare. It first proves that welfare rises then falls with duration when demand alone, supply alone, or both curves shift, then derives the optimal term from maximum social net profit and uses a Lagrange multiplier to show its link with Kaplow's ratio test. The implicit function theorem yields an inverse relation between optimal duration and demand price elasticity. Finally, a linear supply-demand system with P1=24, P0=4, β1=β2=1 and related parameters is simulated and subjected to univariate regressions."
+      },
+      "model": {
+        "zh": "设需求函数PD(Q,ℓ)=−α1Q+P1−β1ℓ，供给函数PS(Q,ℓ)=α2Q+P0+β2ℓ，均衡产量q*=(P1−P0−(β1+β2)ℓ)/(α1+α2)，垄断产量q1=(P1−β1ℓ)/α1。消费者剩余为需求曲线以下、垄断价格以上的面积，生产者剩余为垄断收益与供给成本之差，两者之和为社会福利；社会净利润等于社会福利减去专利垄断造成的净损失。最优期限满足边际社会福利等于边际净损失，亦即使PV_SOC−PV_L最大化的ℓ*，等价于约束PV_L≤k下社会福利最大化的拉格朗日乘子条件φ=1；α1、α2、β1、β2分别刻画需求与供给对数量和期限的敏感度。",
+        "en": "Demand is PD(Q,ℓ)=−α1Q+P1−β1ℓ and supply is PS(Q,ℓ)=α2Q+P0+β2ℓ; equilibrium quantity is q*=(P1−P0−(β1+β2)ℓ)/(α1+α2), while monopoly output is q1=(P1−β1ℓ)/α1. Consumer surplus is the area below demand and above the monopoly price; producer surplus is monopoly revenue minus supply cost; their sum is social welfare. Social net profit equals welfare minus the loss from patent monopoly. The optimal term equates marginal social welfare with marginal net loss, maximizing PV_SOC−PV_L, and corresponds to Lagrange multiplier φ=1 in the ratio test with constraint PV_L≤k. Parameters α1, α2, β1, β2 capture quantity and duration sensitivities."
+      },
+      "results": {
+        "zh": "命题表明，社会福利随期限延长先增后减，最优期限有限；最优期限与需求价格弹性成反比。数值模拟显示，X1组最优期限为13.6025至23.6206年，Y1组为17.8474至30.9591年；提高α1后最优期限上升。三组一元回归的斜率分别为1.314012、1.235862、1.137255，R²为0.9991、0.9956、0.9567，方程与斜率均在1%水平显著。由此，技术更新快、生命周期短的专利宜短保护，反之宜长保护，并可通过期限和垄断价格遏制专利滥用。",
+        "en": "The propositions show that welfare first rises then falls with duration and that the optimal term is finite; it is inversely related to demand price elasticity. Simulations give optimal terms from 13.6025 to 23.6206 years for group X1 and from 17.8474 to 30.9591 years for Y1, with higher α1 raising the optimum. The three regression slopes are 1.314012, 1.235862, and 1.137255, with R² of 0.9991, 0.9956, and 0.9567, all significant at 1%. Patents with fast technology turnover and short life cycles warrant shorter terms, and duration plus monopoly-price control can curb patent abuse."
+      },
+      "significance": {
+        "zh": "研究将专利期限纳入一般均衡福利分析，给出可计算的最优期限条件，并与比率检验法相联系，为专利立法科学化提供了数理依据。政策上主张避免盲目延长保护期，按专利类型与需求弹性实行差别期限，对更新快、替代多的技术缩短保护，并以最优期限和垄断价格作为规制专利独占与反垄断的量化参考。局限在于假设信息完全、市场竞争充分且供求为线性，参数未经计量估计，后续可用微观数据识别。",
+        "en": "The paper embeds patent duration in general-equilibrium welfare analysis, provides a computable optimality condition, and links it to the ratio test, supplying a quantitative basis for patent legislation. It argues against blind extension, favors differentiated terms by patent type and demand elasticity, shorter protection for rapidly obsolescing technologies, and uses the optimal term and monopoly price as benchmarks for antitrust and unfair-competition enforcement. Limitations include perfect information, competitive markets, linear supply and demand, and parameters not econometrically estimated; future work can use micro data."
+      }
+    },
+    "figure_sketch": "Scatter-and-fit plot redrawing Fig. 3 and Table 2 (p.27), using the nine (Xi, Yi) points per group from Table 1 (p.26): x-axis = optimal patent term before raising α1, Xi, 0–25 years; y-axis = optimal term after raising α1, Yi, 0–33 years. Group 1 (circles): X1=[13.6025,14.3063,15.9314,16.2263,18.2575,18.7475,20.5817,21.0658,23.6206], Y1=[17.8474,18.9124,20.9411,21.5816,24.0320,24.8755,27.1270,27.9589,30.9591]; OLS line Y1=1.314012X1+0.12084, R²=0.9991, F=7783.288. Group 2 (triangles): X2=[11.7485,11.5009,14.5338,11.5169,16.1719,16.7345,19.1745,20.6545,23.2706], Y2=[15.9280,16.0507,19.4889,16.8623,21.8743,22.8079,25.6593,27.5324,30.5918]; line Y2=1.235862X2+1.913028, R²=0.9956, F=1578.864. Group 3 (squares): X3=[1.1020,11.6639,12.2724,9.8019,13.2130,15.9669,18.4999,21.6497,23.0896], Y3=[6.2507,12.6115,17.2025,15.2310,18.9155,22.0332,24.9664,28.5673,30.4023]; line Y3=1.137255X3+3.494892, R²=0.9567, F=154.5038. Draw a 45-degree reference line, annotate slopes/R², and note all F tests have p<0.00001. Source: Table 1 p.26, Table 2 p.27, Fig. 3 p.27.",
+    "table": {
+      "title_zh": "不同参数下的最优专利保护期限（表1节选）",
+      "title_en": "Optimal Patent Terms under Alternative Parameters (Excerpt of Table 1)",
+      "cols_zh": [
+        "P1（需求截距）",
+        "P0（供给截距）",
+        "X1最优期限（年）",
+        "Y1最优期限（年）"
+      ],
+      "cols_en": [
+        "P1 (demand intercept)",
+        "P0 (supply intercept)",
+        "Optimal term X1 (years)",
+        "Optimal term Y1 (years)"
+      ],
+      "rows_zh": [
+        [
+          "56",
+          "1",
+          "13.6025",
+          "17.8474"
+        ],
+        [
+          "64",
+          "4",
+          "14.3063",
+          "18.9124"
+        ],
+        [
+          "67",
+          "2",
+          "15.9314",
+          "20.9411"
+        ],
+        [
+          "77",
+          "7",
+          "16.2263",
+          "21.5816"
+        ],
+        [
+          "78",
+          "3",
+          "18.2575",
+          "24.0320"
+        ],
+        [
+          "96",
+          "1",
+          "23.6206",
+          "30.9591"
+        ]
+      ],
+      "rows_en": [
+        [
+          "56",
+          "1",
+          "13.6025",
+          "17.8474"
+        ],
+        [
+          "64",
+          "4",
+          "14.3063",
+          "18.9124"
+        ],
+        [
+          "67",
+          "2",
+          "15.9314",
+          "20.9411"
+        ],
+        [
+          "77",
+          "7",
+          "16.2263",
+          "21.5816"
+        ],
+        [
+          "78",
+          "3",
+          "18.2575",
+          "24.0320"
+        ],
+        [
+          "96",
+          "1",
+          "23.6206",
+          "30.9591"
+        ]
+      ],
+      "note_zh": "数据取自表1（第26页），β1=β2=1；X1组为α1=1、α2=1，Y1组为将α1提高至2、α2=1；原表每组各9对(P1,P0)，此处摘录6对。",
+      "note_en": "Adapted from Table 1 (p. 26), with β1=β2=1; X1 uses α1=1, α2=1, while Y1 raises α1 to 2 with α2=1. Each group has nine (P1,P0) pairs in the original; six are shown here."
+    },
+    "slug": "p09-optimal-patent-term",
+    "kind": "zh",
+    "year": 2017,
+    "indexes": [
+      "CSSCI",
+      "CSCD"
+    ],
+    "title_zh": "基于一般均衡模型的最优专利保护期限分析与模拟",
+    "title_en": "General Equilibrium Analysis and Simulations of the Optimal Duration of Patents",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《科学学与科学技术管理》38(2): 20–30",
+    "venue_en": "Science of Science and Management of S.&.T. 38(2): 20–30",
+    "venue_short": "Science of Science and Management of S.&.T. 38(2)",
+    "topic_zh": "专利经济学",
+    "topic_en": "Patent economics",
+    "doi": "https://doi.org/10.20201/j.cnki.ssstm.2017.02.003",
+    "pages": 11,
+    "pdf_src": "基于一般均衡模型的最优专利保护期限分析与模拟_郝士铭-2.pdf",
+    "pdf": "assets/papers/p09-hao-2017-optimal-patent-term.pdf",
+    "no": "P.09",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P10": {
+    "id": "P10",
+    "one_line_zh": "基于广义期望效用理论证明惩罚型法律调控可降低违法概率、提高合法收益与降低违法收益效用等价，并以2002—2012年省级收入差距与犯罪数据检验收入差距扩大的正向影响。",
+    "one_line_en": "Using generalized expected utility theory, the paper proves that penalty-type legal regulation lowers the probability of offending and that raising lawful gains is equivalent to cutting unlawful gains, then tests the positive effect of income gaps with 2002–2012 Chinese provincial income and crime data.",
+    "sections": {
+      "problem": {
+        "zh": "法律对主体行为的调控可分为激励型与惩罚型。惩罚型调控通过否定违法行为并课以责任，使行为人承受痛苦或利益剥夺，从而抑制其再犯并威慑潜在主体。但既有研究多以文字阐释其作用，尚缺数理表达；同时，收入差距与犯罪的实证文献虽发现正向关联，如陈硕发现劳动收入占比每提高1%可使犯罪率下降约2.4%，却少有数理推导。本文因此用广义期望效用理论刻画惩罚型调控，并检验收入差距扩大是否提高理性主体的违法概率。",
+        "en": "Legal regulation of behavior is commonly divided into incentive-type and penalty-type regulation. Penalty-type regulation denies the legality of an act and imposes liability, inflicting pain or depriving interests so that the actor and potential actors refrain. Yet existing accounts are mainly verbal and lack mathematical expression. Empirical studies do report a positive income-gap–crime link—for example, Chen Shuo finds that a one-percentage-point rise in the labor income share lowers crime by about 2.4%—but rarely offer derivation. This paper therefore formalizes penalty-type regulation with generalized expected utility theory and tests whether a wider income gap raises rational agents' probability of offending."
+      },
+      "methods": {
+        "zh": "论文先界定合法收益与违法收益为概率空间上的随机变量，以凸组合和期望效用函数建立效用分解，利用Lebesgue测度比较两类收益对期望效用的贡献，得到定理1；继而定义以收入y为基准的收入差距指标Ii及其一阶差分DI，借助Lyapunov中心极限定理证明DI服从正态分布，推出收入差距扩大提高违法概率的定理3及两个推论。实证部分收集2002—2012年31省城乡收入与全国检察院批捕人数，按0.05至0.95分位数构造收入差距，做回归、ADF与E-G协整及Wald检验。",
+        "en": "The paper defines lawful and unlawful gains as random variables on a probability space, decomposes expected utility via convex combinations, and uses Lebesgue measure to compare each gain's contribution, yielding Theorem 1. It then defines the income-gap index Ii relative to income y and its first difference DI, applies the Lyapunov central limit theorem to show that DI is normal, and derives Theorem 3 plus two corollaries on offending probability. Empirically, it uses 2002–2012 data for 31 provinces and national procuratorate arrest counts, builds gap measures at quantiles 0.05–0.95, and runs regressions, ADF and Engle-Granger cointegration tests, and Wald tests."
+      },
+      "model": {
+        "zh": "设Z1为合法收益、Z2为违法收益，Z3=αZ1+(1−α)Z2为凸组合，则E(U(Z3))=αu(Z1)+(1−α)u(Z2)=η+ζ。以勒贝格测度ρ(E,ζ)=∫(E−ζ)dα=u(Z1)/2、ρ(E,η)=u(Z2)/2衡量两部分权重；u单调增且u(0)=0，故Z1=Z2时权重相等，提高Z1或降低Z2对期望效用影响相同。定义1将两类收益视为概率空间上的随机变量；定理1说明提高Z1或降低Z2会改变两者在期望效用中的权重，且效果相同。故若法律难以压缩违法收益，可转而提高合法收益，使理性人更倾向合法行为。若定义收入差距Ii=(1/n)Σ(yip−y)（yip>y），差分DI=Ii+1−Ii，当DI>0时可得F(X|Ii+1)>F(X|Ii)，即违法概率上升，违法期望效用也随之上升。",
+        "en": "Let Z1 be lawful gain, Z2 unlawful gain, and Z3=αZ1+(1−α)Z2 their convex combination; then E(U(Z3))=αu(Z1)+(1−α)u(Z2)=η+ζ. Lebesgue measures ρ(E,ζ)=∫(E−ζ)dα=u(Z1)/2 and ρ(E,η)=u(Z2)/2 gauge the two weights. Since u is increasing and u(0)=0, the weights are equal when Z1=Z2, so raising Z1 and lowering Z2 have identical effects on expected utility. Defining the gap Ii=(1/n)Σ(yip−y) for yip>y and DI=Ii+1−Ii, DI>0 implies F(X|Ii+1)>F(X|Ii): offending probability and the expected utility of offending both rise."
+      },
+      "results": {
+        "zh": "描述统计显示，2002—2012年全国犯罪人数均值896841.8、标准差75179.78，城镇居民收入均值14863.38元、农村5245.769元。各分位数回归系数均为正，农村收入差距的弹性普遍大于城镇；城镇在0.25分位数达59.684，农村在0.15分位数达94.158，作者据此认定低收入尾端影响最大。Wald检验拒绝各分位系数相等。但E-G检验显示城镇0.15、0.8、0.85、0.9分位及农村多个分位回归残差不平稳，属伪回归，需谨慎解读。",
+        "en": "Descriptive statistics for 2002–2012 show mean annual arrests of 896,841.8 (SD 75,179.78), mean urban income of 14,863.38 yuan, and rural income of 5,245.769 yuan. All quantile coefficients are positive, and rural elasticities generally exceed urban ones; the urban peak is 59.684 at the 0.25 quantile and the rural peak 94.158 at the 0.15 quantile, which the author reads as the low-income tail mattering most. Wald tests reject equal coefficients across quantiles. However, Engle-Granger tests find nonstationary residuals—hence spurious regression—for urban quantiles 0.15, 0.8, 0.85, 0.9 and several rural quantiles."
+      },
+      "significance": {
+        "zh": "本文把惩罚型法律调控从文字命题转化为可推导、可检验的数理定理，说明提高合法收益与降低违法收益对理性人效用等价，为福利激励式治理提供依据；同时把收入差距纳入行为选择模型，论证降低差距可减少违法犯罪，政策上应通过立法司法完善收入分配、重点扶助低收入群体。其贡献在于连接期望效用、收入分配与犯罪经济学，但实证受样本年限、官方犯罪统计口径和部分伪回归限制，因果识别仍待加强。",
+        "en": "The contribution is to turn penalty-type legal regulation from a verbal claim into derivable, testable theorems: raising lawful gains is equivalent to cutting unlawful gains, which supports welfare-based governance. It also embeds income inequality in behavioral choice and argues that narrowing the gap reduces offending, implying that legislation and adjudication should improve income distribution and target low-income groups. The paper links expected utility, inequality, and the economics of crime. Limits include a short sample, official arrest-based crime measures, and some spurious quantile regressions, so causal identification remains weak."
+      }
+    },
+    "figure_sketch": "Quantile coefficient plot redrawing the urban elasticities in Table 3 (p.17). x-axis: quantile baseline k = 0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95; y-axis: α^c_k, elasticity of annual property-crime counts to the inter-year urban income gap, range 0–70. Plot connected circles at 37.2398, 37.887, 29.935, 52.367, 59.684, 45.151, 10.787, 34.326, 36.4132, 47.975, 51.303, 56.657, 37.754, 59.865, 48.904. Add a dashed vertical marker at k=0.25 labeled 'text maximum 59.684' and a dotted marker at k=0.90 showing the tabulated 59.865. Add a text box: 'Rural maximum α^v_0.15 = 94.158 (text p.18); rural elasticities exceed urban at every quantile; all coefficients positive.' Source: Table 3 p.17, Fig. 2 p.18.",
+    "table": {
+      "title_zh": "城镇收入差距分位数回归的弹性系数（表3节选）",
+      "title_en": "Urban Income-Gap Elasticities from Selected Quantile Regressions (Excerpt of Table 3)",
+      "cols_zh": [
+        "分位数k",
+        "弹性系数αᶜ_k",
+        "t检验P值",
+        "95%置信区间",
+        "R²"
+      ],
+      "cols_en": [
+        "Quantile k",
+        "Elasticity α^c_k",
+        "t-test p-value",
+        "95% CI",
+        "R²"
+      ],
+      "rows_zh": [
+        [
+          "0.15",
+          "29.935",
+          "0.000",
+          "(17.211, 42.659)",
+          "0.759"
+        ],
+        [
+          "0.25",
+          "59.684",
+          "0.005",
+          "(22.833, 96.534)",
+          "0.599"
+        ],
+        [
+          "0.50",
+          "45.151",
+          "0.001",
+          "(25.439, 64.864)",
+          "0.749"
+        ],
+        [
+          "0.75",
+          "51.303",
+          "0.002",
+          "(25.067, 77.539)",
+          "0.685"
+        ],
+        [
+          "0.95",
+          "48.904",
+          "0.019",
+          "(10.159, 87.650)",
+          "0.475"
+        ]
+      ],
+      "rows_en": [
+        [
+          "0.15",
+          "29.935",
+          "0.000",
+          "(17.211, 42.659)",
+          "0.759"
+        ],
+        [
+          "0.25",
+          "59.684",
+          "0.005",
+          "(22.833, 96.534)",
+          "0.599"
+        ],
+        [
+          "0.50",
+          "45.151",
+          "0.001",
+          "(25.439, 64.864)",
+          "0.749"
+        ],
+        [
+          "0.75",
+          "51.303",
+          "0.002",
+          "(25.067, 77.539)",
+          "0.685"
+        ],
+        [
+          "0.95",
+          "48.904",
+          "0.019",
+          "(10.159, 87.650)",
+          "0.475"
+        ]
+      ],
+      "note_zh": "选自表3（第17页），被解释变量为犯罪人数，自变量为以k分位数计算的年际城镇居民收入差距；正文以k=0.25的59.684为最大，但表3所载k=0.90为59.865，略高。E-G检验显示k=0.15、0.8、0.85、0.9的城镇回归为伪回归。",
+      "note_en": "Adapted from Table 3 (p. 17); the dependent variable is crime counts and the regressor is the inter-year urban income gap measured at quantile k. The text calls 59.684 at k=0.25 the maximum, though Table 3 reports 59.865 at k=0.90. Engle-Granger tests flag urban regressions at k=0.15, 0.8, 0.85, and 0.9 as spurious."
+    },
+    "slug": "p10-penalty-regulation",
+    "kind": "zh",
+    "year": 2017,
+    "indexes": [
+      "CSSCI"
+    ],
+    "title_zh": "惩罚型法律调控作用的数理表达与检验",
+    "title_en": "Mathematical Express and Empirical Test for Penalty-Type Legal Regulatory Effects",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《统计与决策》2017(13): 14–19",
+    "venue_en": "Statistics & Decision 2017(13): 14–19",
+    "venue_short": "Statistics & Decision 2017(13)",
+    "topic_zh": "法律调控",
+    "topic_en": "Legal regulation",
+    "doi": "https://doi.org/10.13546/j.cnki.tjyjc.2017.13.003",
+    "pages": 6,
+    "pdf_src": "惩罚型法律调控作用的数理表达与检验_郝士铭.pdf",
+    "pdf": "assets/papers/p10-hao-2017-penalty-regulation.pdf",
+    "no": "P.10",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P11": {
+    "id": "P11",
+    "one_line_zh": "综述2017年第四届数理—计量法学论坛的四个专题与八篇报告，梳理量刑规范化、司法改革、部门法实证及大数据方法的前沿成果，并提出法律实证研究的议程。",
+    "one_line_en": "This review summarizes the four themes and eight reports of the 2017 Fourth Forum on Jurimetrics and Quantitative Law, covering sentencing, judicial reform, doctrinal empiricism, and big data, and sets out an agenda for empirical legal research.",
+    "sections": {
+      "problem": {
+        "zh": "国内法学研究长期以价值与规范分析为主，实证与计量方法在部门法中的应用仍薄弱，民商法领域更少。为交流经验、推动法律实证研究发展，湖南大学法学院与湖南大学数理—计量法学研究所于2017年4月22日在长沙举办“法学实证研究经验与展望——暨第四届数理—计量法学论坛”。来自北京大学、中国政法大学、四川大学、上海交通大学等高校及公检法部门、律师界的专家学者参会，会议为期一天，设四个专题，共八篇入选论文报告交流。",
+        "en": "Chinese legal scholarship has long centered on value and normative analysis, while empirical and quantitative methods remain weak in doctrinal fields, especially civil and commercial law. To exchange experience and promote empirical legal research, Hunan University Law School and its Institute of Jurimetrics held the “Empirical Legal Research: Experience and Prospects—Fourth Forum on Jurimetrics and Quantitative Law” in Changsha on 22 April 2017. Experts from Peking University, China University of Political Science and Law, Sichuan University, Shanghai Jiao Tong University, other universities, procuratorial and judicial bodies, and the bar attended the one-day meeting, which had four themes and eight selected papers."
+      },
+      "methods": {
+        "zh": "本文为会议综述，按四个专题归纳：依量刑规范化定量研究、司法体制改革与刑罚执行效果、部门法实证研究、法学初评研究中的大数据方法与统计分析，梳理代表报告的数据、方法、发现，并记录主持人与评议人的讨论。综述不提出新实证结果，也不复现方法，而是比较样本、变量与推断逻辑，进而归纳屈茂辉教授总结中关于法学学科定位、计量法学独立性及其与数理方法区别的观点，提出后续研究议程。",
+        "en": "This is a conference review organized by theme: sentencing standardization, judicial-system reform and punishment enforcement, empirical research in doctrinal fields, and big-data and statistical methods in legal evaluation. It summarizes each representative report's question, data, quantitative or qualitative method, and main findings, and records the chairs' and discussants' comments. It offers no new empirical results and does not replicate the studies; instead it compares samples, variables, and inference logics, then presents President Qu Maohui's closing points on law as a science, jurimetrics as an independent discipline, and its difference from mathematical methods in law."
+      },
+      "model": {
+        "zh": "综述含四个专题。量刑研究以裁判文书大样本为基础，用回归、二元Logistic与标准化系数比较情节解释力；司法改革与刑罚执行研究依托案卷、死刑判决与累犯样本，用描述统计和t检验；部门法实证分析劳动合同文书，以回归检验地区差异，或用108例多重杀人案做类型编码与聚类；大数据研究讨论证据相关性、贝叶斯推理与模型选择。总结强调法学应走出价值与规范分析窠臼，计量法学以经验数据归纳推断，数理方法多为抽象公式的定性表达。",
+        "en": "The review is organized around four themes. Sentencing studies use large judgment samples with regression, binary logistic models, and standardized coefficients to compare statutory factors. Judicial-reform and punishment studies draw on court files, death-sentence judgments, and recidivist samples, using descriptive statistics and independent-samples t-tests. Doctrinal empirical work analyzes labor-contract judgments with regressions on regional differences, or codes 108 multiple-murder cases for clustering. Big-data work examines evidential relevance, Bayesian reasoning, and statistical model choice. The closing argues that law should move beyond value and normative analysis: jurimetrics infers inductively from empirical data, whereas mathematical law mostly restates theory in abstract formulas."
+      },
+      "results": {
+        "zh": "报告披露的发现包括：白建军以14万余份交通肇事判决发现，“量刑指导意见”实施前法定情节约解释刑期变异的30%，全面实施后约51%，缓刑二元Logistic模型解释96.4%；左卫民对2014年A省三级法院的调查显示，审委会93.3%的工作为讨论个案、6.7%为宏观议题；熊谋林发现死刑判决99.5%集中于暴力与毒品犯罪，死缓约为立即执行的三倍；劳佳琦发现累犯从严主要取决于后罪性质与轻重，呈“轻轻重重”；程金华等发现京穗企业胜诉率显著低于上海。",
+        "en": "Findings include Bai Jianjun's analysis of over 140,000 traffic-accident judgments: statutory circumstances explain about 30% of prison-length variation before and 51% after full sentencing guidelines, while a binary logistic model explains 96.4% of suspension choices. Zuo Weimin's 2014 study of three-level courts in Province A finds 93.3% of committee work concerns individual cases and 6.7% macro issues. Xiong Moulin reports that 99.5% of death sentences involve violent (65.6%) or drug (33.9%) crimes and suspended death sentences about triple immediate ones. Lao Jiaqi finds recidivist severity turns mainly on the new offense, and Cheng Jinhua finds firm win rates lower in Beijing and Guangzhou than Shanghai."
+      },
+      "significance": {
+        "zh": "会议综述勾勒出法律实证研究的议程：一是推动法学从价值、规范分析转向以科学方法研究法律现象；二是厘清计量法学作为法学与统计学、计量经济学、管理学交叉的独立分支，区别于抽象数理表达；三是重视裁判文书公开、数据真实性与大样本质量，加强法学与统计学者的合作；四是以实证评估制度运行、以预测辅助司法管理与量刑公正。其局限在于只覆盖八篇报告，结论具有会议性，所提主张仍待系统检验。",
+        "en": "The review maps an agenda for Chinese empirical legal research: shift from asking whether to do empirical work toward how to do it rigorously; treat jurimetrics as an independent interdisciplinary branch linking law with statistics, econometrics, management, and mathematics, distinct from abstract mathematical restatement; emphasize open judgments, data reliability, and large-sample quality; and pair legal scholars with statisticians. Empirically grounded evaluation can assess institutional performance, while prediction can support judicial management and sentencing consistency. As a conference review covering eight reports, it records an agenda rather than testing claims."
+      }
+    },
+    "figure_sketch": "Thematic map of the Fourth Forum on Jurimetrics and Quantitative Law (Changsha, 22 April 2017; one day, 4 themes, 8 selected papers). Center node: '第四届数理—计量法学论坛'. Four boxes connected by arrows: (1) top-left '量刑规范化定量研究': Bai Jianjun, 140,000+ traffic-accident judgments, statutory circumstances explain ~30% of prison-length variation before vs ~51% after full guidelines, binary logistic 96.4% for suspension; Wen Ji, drunk-driving sentencing factor rankings differ across east/central/west. (2) top-right '司法体制改革与刑罚执行': Zuo Weimin, 2014 Province A three-level courts, 93.3% case discussions vs 6.7% macro issues; Xiong Moulin, 99.5% of death sentences for violent (65.6%) and drug (33.9%) crimes, suspended death ≈3× immediate; Lao Jiaqi, recidivism '轻轻重重', 2000–2011. (3) bottom-left '部门法实证研究': Cheng Jinhua & Ke Zhenxing, Beijing/Shanghai/Guangzhou labor-contract judgments, 'Chinese-style legal federalism'; multiple-murder typology from 108 cases, 1980–2016, five motive types. (4) bottom-right '大数据与统计分析': Zhou Wei, big data as background knowledge for fact-finding, not yet an independent evidence method; Hu Rongcai, statistical models and cross-disciplinary collaboration. Bottom banner with four agenda arrows: 方法转型 / 数据公开 / 跨学科合作 / 计量法学独立. Source: pp.191–198.",
+    "table": {
+      "title_zh": "第四届论坛四个专题与代表报告",
+      "title_en": "Four Themes and Representative Reports at the Fourth Forum",
+      "cols_zh": [
+        "专题",
+        "报告人",
+        "数据/样本",
+        "方法",
+        "主要发现或主张"
+      ],
+      "cols_en": [
+        "Theme",
+        "Presenters",
+        "Data/sample",
+        "Method",
+        "Main finding or claim"
+      ],
+      "rows_zh": [
+        [
+          "量刑规范化定量研究",
+          "白建军、文姬",
+          "交通肇事罪判决14万余份；醉酒型危险驾驶罪量刑数据",
+          "回归、二元Logistic、标准化系数比较",
+          "法定情节解释刑期变异由约30%升至约51%；缓刑模型解释96.4%；醉驾量刑因素排序有地区差异"
+        ],
+        [
+          "司法体制改革与刑罚执行",
+          "左卫民、熊谋林、劳佳琦",
+          "A省三级法院审委会（2014）；死刑判决书；2000—2011年累犯样本",
+          "实证调查、判决统计分析、独立样本t检验",
+          "审委会93.3%工作为讨论个案；死刑99.5%集中于暴力与毒品犯罪；累犯从严呈“轻轻重重”"
+        ],
+        [
+          "部门法实证研究",
+          "程金华、柯振兴；曾姓学者",
+          "京沪穗劳动合同裁判文书；1980—2016年108例多重杀人案",
+          "回归分析；类型编码与聚类分析",
+          "京穗企业胜诉率显著低于上海；多重杀人分为权力型、变态型、利益型、报复型、恐怖型"
+        ],
+        [
+          "大数据与统计分析",
+          "周蔚、胡荣才",
+          "上海借款合同诉讼数据；统计模型综述",
+          "大数据分析、贝叶斯推理、统计模型介绍",
+          "大数据尚不能独立成为证据方法，但可为事实认定提供背景知识；倡导法学与统计学合作"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Quantitative sentencing standardization",
+          "Bai Jianjun; Wen Ji",
+          "140,000+ traffic-accident judgments; drunk-driving sentencing data",
+          "Regression, binary logistic, standardized coefficients",
+          "Statutory factors explain ~30%→~51% of prison-length variation; suspension model explains 96.4%; drunk-driving factor rankings differ by region"
+        ],
+        [
+          "Judicial reform and punishment enforcement",
+          "Zuo Weimin; Xiong Moulin; Lao Jiaqi",
+          "Province A three-level court committees (2014); death-sentence judgments; 2000–2011 recidivist sample",
+          "Empirical survey, judgment statistics, independent-samples t-test",
+          "93.3% of committee work concerns individual cases; 99.5% of death sentences involve violent or drug crimes; recidivism shows “light-light, heavy-heavy”"
+        ],
+        [
+          "Empirical research in doctrinal fields",
+          "Cheng Jinhua & Ke Zhenxing; Zeng (single-author study)",
+          "Labor-contract judgments in Beijing, Shanghai, Guangzhou; 108 multiple-murder cases, 1980–2016",
+          "Regression; typological coding and cluster analysis",
+          "Firm win rates in Beijing and Guangzhou trail Shanghai; multiple murder splits into power, abnormal, interest, revenge, and terror types"
+        ],
+        [
+          "Big data and statistical analysis",
+          "Zhou Wei; Hu Rongcai",
+          "Shanghai loan-contract litigation data; overview of statistical models",
+          "Big-data analysis, Bayesian reasoning, statistical model review",
+          "Big data is not yet an independent evidence method but supplies background knowledge; calls for collaboration between law and statistics"
+        ]
+      ],
+      "note_zh": "根据会议综述正文（第191—198页）整理，四个专题共八篇入选论文；表中仅列代表性报告，不表示新实证结果。",
+      "note_en": "Compiled from the conference review (pp. 191–198), where four themes cover eight selected papers; only representative reports are listed and no new empirical results are claimed."
+    },
+    "slug": "p11-empirical-legal-research-forum",
+    "kind": "zh",
+    "year": 2017,
+    "indexes": [],
+    "title_zh": "法学实证研究经验与展望——第四届数理—计量法学论坛综述",
+    "title_en": "Experience and Prospects of Empirical Legal Research: A Review of the Fourth Forum on Mathematical and Quantitative Law",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《岳麓法学评论》12(2): 191–198",
+    "venue_en": "Yuelu Law Review 12(2): 191–198",
+    "venue_short": "Yuelu Law Review 12(2)",
+    "topic_zh": "学术综述",
+    "topic_en": "Research review",
+    "doi": null,
+    "pages": 8,
+    "pdf_src": "法学实证研究经验与展望——第四届数理—计量法学论坛综述_郝士铭.pdf",
+    "pdf": "assets/papers/p11-hao-2017-empirical-legal-research-forum.pdf",
+    "no": "P.11",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P12": {
+    "id": "P12",
+    "one_line_zh": "利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。",
+    "one_line_en": "Using 1986–2010 macro time series with stepwise regression, cointegration, and path analysis, the paper finds that urban registered unemployment and CPI significantly raise property-crime arrest counts, with unemployment mattering more.",
+    "sections": {
+      "problem": {
+        "zh": "财产类犯罪是我国比重最高的犯罪类型，论文指出其在刑事案件中占比一般可达90%左右，改革开放以来人数大幅增长。既有犯罪率研究多采用跨期较短的面板数据，难以反映长期变迁，且常用多元回归忽视解释变量间的多重共线性，容易产生估计误差。鲜有研究以计量方法系统考察其社会经济因素，并据实证结果提出可操作的防控体系。本文因此用1986—2010年25年宏观时间序列，检验收入差距、收入水平、社会经济发展与市场环境四类因素。",
+        "en": "Property crime is the largest category in China's criminal cases; the paper states that it generally accounts for about 90% of criminal cases, and its case numbers grew rapidly after reform and opening. Existing studies often use short panel data, which cannot capture long-term change, and apply multiple regression without addressing multicollinearity among explanatory variables, risking serious estimation error. Few studies specifically and systematically use econometric methods to examine the socioeconomic determinants of property crime and derive an operational control system from empirical results. This paper therefore uses a 25-year macro time series for 1986–2010 to test income-gap, income-level, socioeconomic-development, and market-environment factors."
+      },
+      "methods": {
+        "zh": "被解释变量y取自《中国法律年鉴》1986—2010年历年全国检察机关批准逮捕与决定逮捕财产类犯罪人数之和；2006年观测值171169被判定为异常值剔除，并以三种插补法填为451259。解释变量共13个，分收入差距（X1—X3、X6）、收入水平（X4、X5、X11）、社会经济发展（X8—X10）与市场环境（X7、X12、X13）四类。先做相关系数矩阵，再按Frisch综合分析法逐步回归筛选变量；对入选变量做ADF与Engle-Granger协整检验，并以相关系数、Granger因果与路径分析刻画控制网络。",
+        "en": "The dependent variable y is the annual sum of property-crime suspects approved for arrest and decided for arrest by procuratorates, from China Law Yearbook for 1986–2010. The 2006 observation of 171,169 is identified as an outlier, removed, and imputed as 451,259 using three methods. Thirteen explanatory variables cover income gaps (X1–X3, X6), income levels (X4, X5, X11), socioeconomic development (X8–X10), and market environment (X7, X12, X13). After a correlation matrix, Frisch stepwise regression selects variables; ADF and Engle-Granger cointegration tests follow, while correlation, Granger causality, and path analysis map the control network."
+      },
+      "model": {
+        "zh": "逐步回归以y对每个Xi的一元回归为起点，保留显著变量并逐一纳入其余变量，最终选定城镇登记失业率X7与消费者物价指数X12，估计y=α+0.327251X7+0.010163X12+ε（截距未报告）。二者与y均为非平稳序列，但Engle-Granger两步法显示其线性组合平稳，故构成长期协整关系。路径分析把X9（人均GDP）视为外生变量，X7、X11、X12为内生变量，最终控制网络保留X7、X9、X12，结构式为y=(p7y+p6y p76)x7+p6y p96 x9+p12y x12+μ，其中X6为城乡收入差距。",
+        "en": "Stepwise regression starts from each variable's univariate regression on y, retains significant terms, and adds further variables one at a time; it ultimately keeps urban registered unemployment X7 and the consumer price index X12, estimating y=α+0.327251X7+0.010163X12+ε (the intercept is not reported). Both regressors and y are nonstationary, but Engle-Granger two-step tests find their linear combination stationary, implying a long-run cointegrating relationship. Path analysis treats GDP per capita X9 as exogenous and X7, X11, X12 as endogenous; the final control network keeps X7, X9, X12 and yields y=(p7y+p6y p76)x7+p6y p96 x9+p12y x12+μ, with X6 as the urban-rural income gap."
+      },
+      "results": {
+        "zh": "在逐步回归中，尝试加入X1、X8、X10虽使R²由0.851208微升至0.85351、0.85126、0.85332，但其t值过小，不显著，均被剔除。最终OLS回归显示：X7系数0.327251（p=0.0000），X12系数0.010163（p=0.0011），F=69.64947，调整R²=0.851208，DW=1.716669。即城镇登记失业率每提高1%，财产类犯罪人数增加0.327251%；CPI每提高1%，增加0.010163%；若以2010年404584人为起算点，二者分别增加约1324人和41人。协整检验表明长期关系整体稳健；路径分析显示X7直接影响并经由X6间接影响y，X9经X6间接影响，X12直接影响。",
+        "en": "In stepwise regression, adding X1, X8, or X10 raises R² only from 0.851208 to 0.85351, 0.85126, or 0.85332, and their t-values are too small, so they are excluded. Final OLS estimates are 0.327251 for X7 (p=0.0000) and 0.010163 for X12 (p=0.0011), with F=69.64947, adjusted R²=0.851208, and DW=1.716669. A 1% rise in unemployment raises property crime by 0.327251%, and a 1% rise in CPI by 0.010163%; at the 2010 level of 404,584, these mean about 1,324 and 41 more offenders. Cointegration supports a stable long-run relation; path analysis shows X7 directly and indirectly via X6, X9 via X6, and X12 directly."
+      },
+      "significance": {
+        "zh": "研究把财产类犯罪置于宏观经济与制度环境，发现失业与通胀有长期正向影响，且失业权重远高于通胀，为“发展型”犯罪控制提供依据：促进就业与再就业培训、稳定物价、提高人均GDP、缩小城乡与地区收入差距、加大低收入群体财政倾斜，均可纳入治理。方法用25年长序列、异常值识别与插补、逐步回归、协整和路径分析，弥补只做直接效应回归的不足。局限是年度样本仅25个、城镇登记失业率可能低估失业、研究以相关与路径为主而因果识别有限。",
+        "en": "The paper situates property crime in the macroeconomy and institutions, finding persistent positive effects of unemployment and inflation, with unemployment far weightier. This supports a developmental crime-control package: employment promotion and retraining, price stability, higher per capita GDP, narrower urban-rural and regional income gaps, and fiscal transfers to low-income groups. Methodologically, the 25-year series, outlier detection and imputation, stepwise regression, cointegration, and path analysis go beyond simple direct-effect regressions. Limits include only 25 annual observations, possible underestimation by the urban registered unemployment rate, and limited causal identification because the analysis relies on correlation and paths."
+      }
+    },
+    "figure_sketch": "Path-and-control network redrawing Fig. 3 (p.148). Nodes: X7 = urban registered unemployment rate (%), X9 = GDP per capita (exogenous), X12 = CPI, X6 = urban-rural income gap (yuan), y = property-crime arrest counts. Solid arrows: X7→y labeled '0.327251 (p=0.0000)'; X12→y labeled '0.010163 (p=0.0011)'; X7→X6 labeled p76; X9→X6 labeled p96; X6→y labeled p6y. Write the overall equation below: y=(p7y+p6y·p76)x7+p6y·p96·x9+p12y·x12+μ. Add a side panel 'Direct effects at 2010 level (y=404,584)': +1% unemployment → +1,324 offenders; +1% CPI → +41 offenders. Legend: solid = causal path. Source: Fig. 3 p.148, Eq. (1-1) p.148, Table 4 p.147, text p.145.",
+    "table": {
+      "title_zh": "财产类犯罪人数的最终OLS回归结果",
+      "title_en": "Final OLS Regression Results for Property-Crime Arrest Counts",
+      "cols_zh": [
+        "变量/指标",
+        "系数或数值",
+        "P值",
+        "解读"
+      ],
+      "cols_en": [
+        "Variable/statistic",
+        "Coefficient or value",
+        "p-value",
+        "Interpretation"
+      ],
+      "rows_zh": [
+        [
+          "城镇登记失业率 X7",
+          "0.327251",
+          "0.0000",
+          "正显著；失业率每升1%，财产类犯罪人数增0.327251%"
+        ],
+        [
+          "消费者物价指数 X12",
+          "0.010163",
+          "0.0011",
+          "正显著；CPI每升1%，财产类犯罪人数增0.010163%"
+        ],
+        [
+          "F统计量",
+          "69.64947",
+          "0.0000",
+          "模型整体显著"
+        ],
+        [
+          "调整R²",
+          "0.851208",
+          "—",
+          "拟合较好"
+        ],
+        [
+          "D-W统计量",
+          "1.716669",
+          "—",
+          "接近2，残差自相关较弱"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Urban registered unemployment X7",
+          "0.327251",
+          "0.0000",
+          "Positive and significant; +1% unemployment → +0.327251% property-crime arrests"
+        ],
+        [
+          "Consumer price index X12",
+          "0.010163",
+          "0.0011",
+          "Positive and significant; +1% CPI → +0.010163% property-crime arrests"
+        ],
+        [
+          "F statistic",
+          "69.64947",
+          "0.0000",
+          "Model jointly significant"
+        ],
+        [
+          "Adjusted R²",
+          "0.851208",
+          "—",
+          "Good fit"
+        ],
+        [
+          "D-W statistic",
+          "1.716669",
+          "—",
+          "Close to 2; weak residual autocorrelation"
+        ]
+      ],
+      "note_zh": "取自表4（第147页）；样本为1986—2010年，被解释变量为财产类犯罪人数，2006年缺失值以451259填补。以2010年404584人为基准，失业率与CPI各升1%分别约增1324人与41人；E-G协整检验表明长期关系稳健。",
+      "note_en": "From Table 4 (p. 147); sample 1986–2010, dependent variable property-crime arrests, 2006 imputed as 451,259. At the 2010 level of 404,584, a 1% rise in unemployment or CPI implies about 1,324 or 41 more offenders; Engle-Granger tests support a stable long-run relation."
+    },
+    "slug": "p12-macro-property-crime",
+    "kind": "zh",
+    "year": 2014,
+    "indexes": [
+      "CSSCI"
+    ],
+    "title_zh": "宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据",
+    "title_en": "Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data",
+    "authors_zh": "屈茂辉<sup class=\"mk\">*</sup>，郝士铭",
+    "authors_en": "Qu, Maohui<sup class=\"mk\">*</sup>, Hao, Shiming",
+    "venue_zh": "《湖南大学学报（社会科学版）》28(2): 143–149",
+    "venue_en": "Journal of Hunan University (Social Sciences) 28(2): 143–149",
+    "venue_short": "Journal of Hunan University (Social Sciences) 28(2)",
+    "topic_zh": "财产犯罪",
+    "topic_en": "Property crime",
+    "doi": null,
+    "pages": 7,
+    "pdf_src": "宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据_屈茂辉.pdf",
+    "pdf": "assets/papers/p12-qu-hao-2014-macro-property-crime.pdf",
+    "no": "P.12",
+    "author_list": [
+      "Qu, Maohui",
+      "Hao, Shiming"
+    ]
+  },
+  "P13": {
+    "id": "P13",
+    "one_line_zh": "以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。",
+    "one_line_en": "The paper fits an ARMA(1,10) model to 1986–2010 property-crime arrest counts and forecasts 387,914 offenders for 2011 (interval [334,369, 451,351]), reporting multiple fit-accuracy measures.",
+    "sections": {
+      "problem": {
+        "zh": "财产类犯罪长期是我国发案最集中的刑事犯罪，论文称其占比一般超过60%。我国犯罪预测研究起步较晚，方法较落后，针对财产类犯罪的预测更少；已有研究或只归纳趋势预测与线性回归方法而缺案例，或提出时空热点模型却未检验，或停留于中外比较与建议。鉴于《中国统计年鉴》专项统计始于1996年、样本过短，本文改用《中国法律年鉴》1986—2010年全国检察机关批准逮捕与自行决定逮捕财产类犯罪人数之和，建立时间序列模型对2011年作短期预测。",
+        "en": "Property crime has long been China's most concentrated category of criminal offenses; the paper notes that it generally exceeds 60% of cases. Crime forecasting in China began late, uses outdated methods, and rarely targets property crime. Prior work either summarizes trend and linear-regression methods without cases, proposes a spatiotemporal hotspot model without empirical testing, or compares Chinese and foreign studies without applying its recommendations. Because the China Statistical Yearbook's special series starts only in 1996 and is too short, the paper uses China Law Yearbook data for 1986–2010 on suspects approved or decided for arrest by procuratorates to build a time-series model and forecast 2011."
+      },
+      "methods": {
+        "zh": "论文以EViews 5.0为计算工具，使用时间序列分析法。先对序列做ADF单位根检验，原序列非平稳，取对数后lncrime平稳；再以自相关、偏相关图和Q统计量检验白噪声。随后依次拟合AR(1)、MA(1)、ARMA(1,1)至ARMA(1,10)，比较R²、调整R²、AIC、SBC与DW值，选定ARMA(1,10)。对模型做t检验、F检验、P检验及残差LM一、二阶自相关检验；预测采用静态法，给出2011年点预测与±2倍标准误的区间预测，并从预测效果图中报告BP、VP、CP、TIC、MAE、MAPE等七项拟合精度指标。",
+        "en": "Using EViews 5.0, the paper first applies ADF unit-root tests: the level series is nonstationary, while the log series lncrime is stationary. Autocorrelation, partial autocorrelation, and Q statistics then test whether the series is white noise. Next it fits AR(1), MA(1), and ARMA(1,1) through ARMA(1,10), comparing R², adjusted R², AIC, SBC, and DW to select ARMA(1,10). The chosen model undergoes t, F, P, and LM tests for first- and second-order residual autocorrelation. Static forecasting yields a 2011 point forecast and a ±2 standard-error interval, accompanied by BP, VP, CP, TIC, MAE, and MAPE accuracy measures."
+      },
+      "model": {
+        "zh": "论文以ARMA(p,q)拟合对数序列，p为自回归最大阶数，q为移动平均最大阶数；该模型是自回归与移动平均项的线性组合，可刻画当期值与过去值及外部冲击的关系，但只宜作一定时期内的预测。论文对2006年异常值171169剔除后填补为451259，形成1986—2010年样本；经比较最终采用ARMA(1,10)：lncrime_t=0.997824 lncrime_{t−1}+ε_t−0.961234 ε_{t−10}，ε_t为白噪声。两系数t值分别为707.7098和−31.48085，标准误为0.001410和0.030534；R²=0.856305，调整R²=0.849773，AIC=−2.314298，SBC=−2.216127，DW=1.718177，回归标准误σ=0.073101。",
+        "en": "The model is ARMA(p,q), a linear combination of autoregressive and moving-average terms linking the current value to past values and external shocks. After removing the 2006 outlier of 171,169 and imputing 451,259, the paper uses the 1986–2010 sample and selects ARMA(1,10): lncrime_t=0.997824 lncrime_{t−1}+ε_t−0.961234 ε_{t−10}, with ε_t white noise. Coefficient t-statistics are 707.7098 and −31.48085, with standard errors 0.001410 and 0.030534; R²=0.856305, adjusted R²=0.849773, AIC=−2.314298, SBC=−2.216127, DW=1.718177, and regression standard error σ=0.073101."
+      },
+      "results": {
+        "zh": "原序列ADF统计量为−2.799791（p=0.0732），不能拒绝非平稳；取对数后为−3.011850（p=0.0480），在5%水平平稳，Q统计量均小于36.42，可视为白噪声。模型t值、F值29.77158（临界值3.74）及P值均显示整体显著，LM检验p值0.953766与0.944906表明不存在一、二阶自相关。2011年对数点预测12.87，区间[12.72,13.02]；还原后点预测387914.3人，区间[334368.8,451350.7]人。预测图显示模型拟合值能较好跟踪实际值，时间越往后拟合越好；但预测步长越大方差越大，故只宜短期预测。拟合精度：RMSE 0.069989、MAE 0.046432、MAPE 0.364551、TIC 0.002718、BP 0.000000、VP 0.148992、CP 0.851008。",
+        "en": "The level ADF statistic is −2.799791 (p=0.0732), failing to reject nonstationarity; the log statistic is −3.011850 (p=0.0480), stationary at 5%, and all Q statistics are below 36.42, supporting white noise. t-tests, F=29.77158 against a 3.74 critical value, and p-values indicate overall significance; LM p-values of 0.953766 and 0.944906 show no first- or second-order autocorrelation. For 2011 the log forecast is 12.87 with interval [12.72, 13.02], implying 387,914.3 persons and [334,368.8, 451,350.7]. Accuracy: RMSE 0.069989, MAE 0.046432, MAPE 0.364551, TIC 0.002718, BP 0.000000, VP 0.148992, CP 0.851008."
+      },
+      "significance": {
+        "zh": "论文用ARMA模型短期预测我国财产类犯罪人数，说明犯罪数据具有趋势性、周期性与可预测性，并非混沌无序；在相关自变量难找、回归多步预测精度下降时，单变量时间序列提供了替代方案，也为政府与司法机关设定犯罪控制目标、配置资源提供量化参考。创新在于较长的年鉴序列、异常值识别与多种插补、严格的白噪声与模型筛选。局限是样本仅25期、只作一年期静态预测，区间宽度约±5.8万人，且未纳入经济社会解释变量，长期预测能力有限。",
+        "en": "The paper applies ARMA to short-term forecasting of property-crime counts, showing that such data are trending, cyclical, and predictable rather than chaotic. When relevant regressors are hard to find and regression forecasts deteriorate over longer horizons, a univariate time-series model offers an operational alternative and a quantitative reference for setting crime-control targets and allocating police and judicial resources. Innovations include the long yearbook series, outlier detection, multiple imputation, and strict white-noise and model selection tests. Limits are the 25 observations, one-year static horizon, an interval about ±58,000 wide, and no socioeconomic covariates, so long-run forecasting remains limited."
+      }
+    },
+    "figure_sketch": "Three-panel diagnostic plate for the ARMA(1,10) forecast (Figs. 3–4, pp.104–105). Panel A 'ADF tests': horizontal bars against three vertical critical lines; level crime t=−2.799791 (p=0.0732), lncrime t=−3.011850 (p=0.0480); critical values −3.737853 (1%), −2.991878 (5%), −2.635542 (10%). Panel B '2011 forecast': log scale point 12.87 with interval [12.72, 13.02] (±2×0.146202); level scale point 387,914 persons with interval [334,369, 451,351] (precise [334,368.8, 451,350.7]); draw interval bars. Panel C 'accuracy metrics (0–1)': bars for BP 0.000000, VP 0.148992, CP 0.851008, TIC 0.002718, MAE 0.046432, MAPE 0.364551, RMSE 0.069989; annotate that BP/VP should be small, CP large, and TIC/MAE/MAPE near zero. Source: Fig. 3 p.105, Fig. 4 p.105, Tables 1–2 p.103.",
+    "table": {
+      "title_zh": "ARMA(1,10)模型参数估计与拟合统计",
+      "title_en": "Parameter Estimates and Fit Statistics for the ARMA(1,10) Model",
+      "cols_zh": [
+        "项目",
+        "估计值",
+        "标准误",
+        "t统计量",
+        "P值/说明"
+      ],
+      "cols_en": [
+        "Item",
+        "Estimate",
+        "Std. error",
+        "t-statistic",
+        "p-value/note"
+      ],
+      "rows_zh": [
+        [
+          "AR(1)系数 φ1",
+          "0.997824",
+          "0.001410",
+          "707.7098",
+          "0.0000"
+        ],
+        [
+          "MA(10)系数 θ10",
+          "−0.961234",
+          "0.030534",
+          "−31.48085",
+          "0.0000"
+        ],
+        [
+          "R²",
+          "0.856305",
+          "—",
+          "—",
+          "拟合优度较高"
+        ],
+        [
+          "调整R²",
+          "0.849773",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "AIC / SBC",
+          "−2.314298 / −2.216127",
+          "—",
+          "—",
+          "准则值较小"
+        ],
+        [
+          "D-W统计量",
+          "1.718177",
+          "—",
+          "—",
+          "接近2，残差无自相关"
+        ]
+      ],
+      "rows_en": [
+        [
+          "AR(1) coefficient φ1",
+          "0.997824",
+          "0.001410",
+          "707.7098",
+          "0.0000"
+        ],
+        [
+          "MA(10) coefficient θ10",
+          "−0.961234",
+          "0.030534",
+          "−31.48085",
+          "0.0000"
+        ],
+        [
+          "R²",
+          "0.856305",
+          "—",
+          "—",
+          "High goodness of fit"
+        ],
+        [
+          "Adjusted R²",
+          "0.849773",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "AIC / SBC",
+          "−2.314298 / −2.216127",
+          "—",
+          "—",
+          "Small information criteria"
+        ],
+        [
+          "D-W statistic",
+          "1.718177",
+          "—",
+          "—",
+          "Near 2; no residual autocorrelation"
+        ]
+      ],
+      "note_zh": "取自表3（第104页）；被解释变量为lncrime，样本为1986—2010年（2006年以451259插补），ARMA(1,10)模型写作lncrime_t=0.997824lncrime_{t−1}+ε_t−0.961234ε_{t−10}，σ=0.073101，F=29.77158。",
+      "note_en": "From Table 3 (p. 104); dependent variable lncrime, 1986–2010 with 2006 imputed as 451,259. The model is lncrime_t=0.997824lncrime_{t−1}+ε_t−0.961234ε_{t−10}, with σ=0.073101 and F=29.77158."
+    },
+    "slug": "p13-arma-property-crime",
+    "kind": "zh",
+    "year": 2013,
+    "indexes": [
+      "CSSCI",
+      "CLSCI"
+    ],
+    "title_zh": "基于ARMA模型的我国财产类犯罪人数预测研究",
+    "title_en": "Predicting the Number of Property Crimes in China Based on ARMA Model",
+    "authors_zh": "屈茂辉<sup class=\"mk\">*</sup>，郝士铭",
+    "authors_en": "Qu, Maohui<sup class=\"mk\">*</sup>, Hao, Shiming",
+    "venue_zh": "《中国刑事法杂志》2013(4): 100–106",
+    "venue_en": "Chinese Criminal Science 2013(4): 100–106",
+    "venue_short": "Chinese Criminal Science 2013(4)",
+    "topic_zh": "犯罪预测",
+    "topic_en": "Crime forecasting",
+    "doi": null,
+    "pages": 7,
+    "pdf_src": "基于ARMA模型的我国财产类犯罪人数预测研究_屈茂辉.pdf",
+    "pdf": "assets/papers/p13-qu-hao-2013-arma-property-crime.pdf",
+    "no": "P.13",
+    "author_list": [
+      "Qu, Maohui",
+      "Hao, Shiming"
+    ]
+  },
+  "P14": {
+    "id": "P14",
+    "one_line_zh": "以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。",
+    "one_line_en": "Elasticity, Nash equilibrium and expected elasticity are deployed to argue that all drunk driving, not only serious cases, should be criminalised.",
+    "sections": {
+      "problem": {
+        "zh": "《刑法修正案（八）》将醉酒驾驶机动车列入危险驾驶罪，2011年5月起施行；其后最高人民法院有关负责人提出醉驾情节轻微、危害不大可不认为是犯罪，引发“一律入刑”与“不一定入刑”之争。立法者、司法者与学者各持己见，争论一年多仍无定论。作者认为，唯有用数理工具比较两种规则的实际效果，才能作出明确判断。",
+        "en": "The Eighth Amendment to the Criminal Law added drunk driving to the crime of dangerous driving from May 2011, but a senior Supreme People's Court official soon suggested that minor, harmless drunk driving need not count as a crime. The paper enters the ensuing dispute between \"all drunk drivers punished\" and \"not necessarily punished\", arguing that legislators, judges and scholars have argued without settling it, and that only quantitative comparison of the two rules' effects can decide the question."
+      },
+      "methods": {
+        "zh": "设定两部对照法规：法规Ⅰ只处罚醉酒驾驶且情节严重者，法规Ⅱ处罚全部醉酒驾驶。以若干次相互独立的交通事故抽查构成样本空间，借大数定律把抽查比例读作被罚概率；先比弹性系数，再建两人博弈标准式求纳什均衡，最后以期望弹性作微分博弈比较，并用条件概率与规范分析收尾，据以判断何种规则更优。",
+        "en": "Two statutes are compared: Statute I punishes only drunk driving with serious circumstances, Statute II all drunk driving. A space of independent traffic-check samples is defined, and the law of large numbers lets observed detection ratios stand for punishment probabilities. The comparison proceeds through elasticity coefficients, a two-player normal-form game and Nash equilibrium, then expected elasticity as a differential-game instrument, closing with conditional probability and doctrinal argument."
+      },
+      "model": {
+        "zh": "记醉驾概率为p、醉驾且情节严重概率为pq（q为情节严重者占比），法规Ⅱ的处罚概率为p，法规Ⅰ为pq，二者均与醉驾收益负相关；作者假设收益随处罚概率线性递减。弹性取ε=(ΔQ/Q)÷(ΔP/P)，期望弹性为∂E/∂p·p/E；式中Q为醉驾数量，P为被罚概率，E为期望收益；判别规则是弹性绝对值越大，同等执法成本下降的犯罪数越多，且斜率大者弹性亦大。",
+        "en": "Let p be the probability of drunk driving and pq the probability of drunk driving with serious circumstances (q being the serious share); punishment probability is p under Statute II and pq under Statute I, each negatively related to the payoff from drinking, which is assumed linear. Elasticity is ε=(ΔQ/Q)/(ΔP/P), and expected elasticity is ∂E/∂p·p/E. The decision rule: the larger the absolute elasticity, the more offences are removed per unit of enforcement cost."
+      },
+      "results": {
+        "zh": "弹性比较给出法规Ⅱ的曲线更陡、弹性系数更大，故同样执法成本下醉驾存量更少。两个标准式的均衡分别为（喝醉，喝醉）与（不喝醉，不喝醉），作者判定只有“一律入刑”让驾驶者远离酒精。查处概率提高时，法规Ⅱ下收益与期望下降更快。文中还据条件概率称醉驾引发车祸的概率超过一半，据此判定法规Ⅱ的社会效果更好。",
+        "en": "Statute II shows the steeper curve and larger elasticity, so the same enforcement spending leaves fewer drunk drivers. The two normal forms yield equilibria (drink, drink) and (not drink, not drink); only uniform punishment moves drivers away from alcohol. As detection probability rises, payoff and expected utility fall faster under Statute II. A conditional-probability calculation puts the probability of a crash given drunk driving above one half."
+      },
+      "significance": {
+        "zh": "贡献在于把“一律入刑”之争转为同一成本约束下的制度绩效比较，用弹性、纳什均衡与期望弹性三条通道给出方向一致的支持，并指出保留情节裁量会与公安部“一律立案侦查”等规定冲突、扩大地区执法差异。结论回应高铭暄等尽快出台刑法解释的呼吁；其路径属计量法学方法的一次应用，收益线性等设定则为便于计算的简化。",
+        "en": "The contribution is to recast the dispute as a comparison of institutional performance under one budget constraint, using elasticity, Nash equilibrium and expected elasticity as three channels that agree, and to warn that retaining case-by-case discretion collides with the Ministry of Public Security's blanket filing rule and widens regional enforcement gaps. It answers Gao Mingxuan's call for an official interpretation; linear payoffs remain a simplifying assumption."
+      }
+    },
+    "figure_sketch": "Two-panel schematic redrawn from pp.1-3 (Sections 1-2), no numeric data plotted. Panel A: x-axis punishment probability p from 0 to 1, y-axis payoff from drinking r; two straight lines r = a - b*p for Statute I (flatter) and Statute II (steeper), each crossing the horizontal axis at its deterrence threshold, with elasticity at a marked point drawn as the ratio of marginal changes to illustrate |epsilon_II| > |epsilon_I|. Panel B: x-axis enforcement input (cost), y-axis remaining drunk-driving offences Q; two downward curves, the Statute II curve steeper and below Statute I at equal cost, matching the paper's claim that equal spending yields fewer offences. Inset: the 2x2 normal form (driver: drink / not drink; enforcement: punish / not punish) with symbolic payoffs and the two Nash equilibria, (drink, drink) and (not drink, not drink), marked. Parameters are symbolic because the OCR text garbles the original symbols and no numeric table is recoverable.",
+    "table": {
+      "title_zh": "三类数理工具的比较：一律入刑（法规Ⅱ）与不一定入刑（法规Ⅰ）",
+      "title_en": "Three Mathematical Tools: Uniform (Statute II) vs. Discretionary (Statute I) Criminalisation",
+      "cols_zh": [
+        "分析工具",
+        "关键设定",
+        "判别指标",
+        "论文结论"
+      ],
+      "cols_en": [
+        "Tool",
+        "Key setup",
+        "Criterion",
+        "Conclusion"
+      ],
+      "rows_zh": [
+        [
+          "弹性理论",
+          "独立抽查样本；大数定律下两类处罚概率；收益曲线斜率",
+          "弹性系数绝对值",
+          "法规Ⅱ弹性更大，等成本下减少的醉驾更多"
+        ],
+        [
+          "标准式博弈",
+          "驾驶者“喝醉/不喝醉”对执法“处罚/不处罚”；收益随处罚概率线性递减",
+          "纳什均衡",
+          "两标准式均衡为（喝醉，喝醉）与（不喝醉，不喝醉）"
+        ],
+        [
+          "微分博弈",
+          "查处力度提高，被罚概率p上升",
+          "期望弹性∂E/∂p·p/E",
+          "法规Ⅱ下收益与期望递减更快，威慑更强"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Elasticity theory",
+          "Independent check samples; two punishment probabilities via law of large numbers; slope of payoff curve",
+          "Absolute elasticity",
+          "Statute II is more elastic and removes more drunk driving at equal cost"
+        ],
+        [
+          "Normal-form game",
+          "Driver's drink / not drink against punish / not punish; payoff falls linearly in punishment probability",
+          "Nash equilibrium",
+          "Equilibria are (drink, drink) and (not drink, not drink)"
+        ],
+        [
+          "Differential game",
+          "Enforcement intensity rises, so punishment probability p increases",
+          "Expected elasticity dE/dp*p/E",
+          "Payoff and expected utility fall faster under Statute II, a stronger deterrent"
+        ]
+      ],
+      "note_zh": "注：本表概括论文三类论证工具的逻辑与判别标准，公式与推导细节见原文。",
+      "note_en": "Note: This table summarises the logic and criteria of the paper’s three tools; full derivations are in the original article."
+    },
+    "slug": "p14-drunk-driving",
+    "kind": "zh",
+    "year": 2012,
+    "indexes": [],
+    "title_zh": "论“醉驾入刑”的数理依据",
+    "title_en": "On the Mathematical Rationale for Criminalizing Drunk Driving",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《法制博览（中旬刊）》2012(10): 10–12+7",
+    "venue_en": "Chinese Legal Expo (Mid-month Issue) 2012(10): 10–12+7",
+    "venue_short": "Chinese Legal Expo (Mid-month Issue) 2012(10)",
+    "topic_zh": "醉驾治理",
+    "topic_en": "Drunk-driving regulation",
+    "doi": null,
+    "pages": 4,
+    "pdf_src": "论“醉驾入刑”的数理依据_郝士铭.pdf",
+    "pdf": "assets/papers/p14-hao-2012-drunk-driving.pdf",
+    "no": "P.14",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  },
+  "P15": {
+    "id": "P15",
+    "one_line_zh": "以文化集合与三维模型，将湖南近现代名人辈出归因于内部文化结构与外部文化输入的双重独特性。",
+    "one_line_en": "Set notation and a three-dimensional model attribute modern Hunan's abundance of notable figures to the distinctiveness of both its internal and external cultural structures.",
+    "sections": {
+      "problem": {
+        "zh": "近代以前湖南名人不多，近现代却集中涌现：旧民主主义时期有曾国藩、左宗棠、黄兴、蔡锷，新民主主义时期有毛泽东、蔡和森、李达等，1955年十大元帅中湘籍三位、十员大将中六位。作者认为既有研究不够全面系统，应回到文化结构论，解释这一“历史个体”的独特性，并追问为何偏偏是近现代湖南集中涌现名人。",
+        "en": "Hunan produced few celebrated figures before the nineteenth century but many afterwards: Zeng Guofan, Zuo Zongtang, Huang Xing and Cai E in the old-democratic revolution; Mao Zedong, Cai Hesen and Li Da in the new-democratic revolution; three of ten 1955 marshals and six of ten generals. Dissatisfied with existing accounts, the author explains this burst through the distinctiveness of Hunan's modern cultural structure and asks why this concentration occurred in Hunan and in this period."
+      },
+      "methods": {
+        "zh": "以文化结构论为框架，把文化分为内部结构与外部结构：内部含物质文化（自然性、社会经济性两层）与非物质文化，外部含外来性物质与外来性非物质文化。用集合式写明嵌套关系，并据内外结构逻辑构建三维模型；材料取自文献与名人故居走访，属概念化定性比较，未设样本、时段划分或统计检验，以说明这一历史个体的独特性。",
+        "en": "A cultural-structure framework divides culture into internal structure (material culture in natural and socio-economic layers, plus non-material culture) and external structure (imported material and imported non-material culture). Set notation fixes the nesting and a three-dimensional model is built from the internal-external logic. Evidence comes from literature and visits to former residences; the analysis is conceptual and qualitative, with no sample, periodisation or statistical test. The resulting configuration is offered as Hunan's distinctive cultural structure."
+      },
+      "model": {
+        "zh": "作者用大集合与小集合的嵌套表达文化结构：内部结构含物质文化与非物质文化，物质文化再分自然性物质文化与社会经济性物质文化；外部结构含外来性物质文化与外来性非物质文化。文本另设三维图，标签为物质、非物质与外来两层，作者称其刻画文化发展的时间性与空间性；原文以同一字母兼指自然性物质文化与非物质文化，应按上下文区分。",
+        "en": "Sets read ICS={mc; nmc}, mc={nmc, emc}, hence ICS={nmc, emc; nmc}; ECS={emc, enmc}; and HCS={ICS, ECS}={mc, nmc; emc, enmc}. The three-dimensional diagram carries the labels mc, nmc, emc, enmc, ICS and ECS and is said to capture the temporality and spatiality of cultural development. The paper uses nmc for both natural material culture and non-material culture, so context must decide. The model is qualitative rather than estimated."
+      },
+      "results": {
+        "zh": "内部结构：多雨潮湿与四水环境孕育“心忧天下”；玉蟾岩稻作遗存与封闭自然经济养成“敢于人先、勇于反抗”；湖湘文化“学以致用”“贵实用而耻空言”及强政治意识经王夫之、曾国藩等传承。外部结构：甲午前后民族工业催生民族资产阶级与共和思想；西学传播与湖湘传统碰撞造就新型精神。全文既无统计数字，也未交代名人如何遴选。",
+        "en": "Internally, a humid climate and the four rivers foster a \"worrying about the realm\" ethos; the Yuchanyan rice remains and a closed natural economy foster boldness and defiance; Huxiang learning, practical and politically intense, passes through Wang Fuzhi and Zeng Guofan. Externally, national industry around 1895 breeds a national bourgeoisie and republican ideas, while Western learning collides with local tradition. No statistics or sample are reported."
+      },
+      "significance": {
+        "zh": "贡献在概念层面：以集合与三维模型把区域名人涌现拆为四类文化变量，主张解释须兼顾内部结构与外部输入，对单写“湖湘精神”的叙述形成补充，并自称可移用于其他文化群体。局限是未提出可检验命题，缺少量化证据，因果判断依赖历史叙述与故居走访，时期下限与名人名录均未界定，亦未交代遴选标准。",
+        "en": "The contribution is conceptual: sets and a three-dimensional model split regional eminence into four cultural variables, and the claim that internal structure and external input both matter supplements single-factor \"Huxiang spirit\" narratives; the author claims portability to other cultural groups. Limits: no testable propositions, no quantitative evidence, causal claims resting on narrative and residence visits, and no defined period, roster or selection criterion. Its causal claims remain untested."
+      }
+    },
+    "figure_sketch": "One Euler-style diagram with a small 3D inset, redrawn from pp.248-250 (Sections 2-4). Outer rectangle HCS contains two panels: ICS (internal structure) holding a box mc that encloses nmc (natural material culture) and emc (socio-economic material culture), plus a box nmc (non-material culture); ECS (external structure) holding emc (imported material culture) and enmc (imported non-material culture). Exact set formulas in mono labels: ICS={mc; nmc}, mc={nmc, emc}, ECS={emc, enmc}, HCS={mc, nmc; emc, enmc}. Right-hand inset: a three-axis box labelled mc, nmc, emc/enmc with ICS/ECS bands, captioned as the paper's HCS three-dimensional model of time and space. Five short arrows leave the boxes toward one outcome label, 'emergence of notable figures', each tagged with the paper's qualitative mechanism (e.g. water culture -> concern for the realm; Huxiang learning -> practical statecraft; Western learning -> new spirit). Mark duplicate use of nmc explicitly. The only numbers shown may be the motivating counts from p.248 (3 of 10 marshals, 6 of 10 generals), labelled as introductory context, not estimates; the paper reports no statistics.",
+    "table": {
+      "title_zh": "湖南近现代文化结构的四层构成及其与名人涌现的论述关联",
+      "title_en": "Four Layers of Modern Hunan’s Cultural Structure and Their Argued Link to the Emergence of Notable Figures",
+      "cols_zh": [
+        "文化结构层",
+        "内容要点",
+        "关联的名人特质或人物",
+        "原文位置"
+      ],
+      "cols_en": [
+        "Layer",
+        "Key content",
+        "Associated traits or figures",
+        "Where in text"
+      ],
+      "rows_zh": [
+        [
+          "自然性物质文化（nmc）",
+          "洞庭湖以南，湘、资、沅、澧四水，多雨潮湿",
+          "“心忧天下”、细腻善感",
+          "第249页"
+        ],
+        [
+          "社会经济性物质文化（emc）",
+          "道县玉蟾岩稻作遗存；封闭自然环境与自然经济",
+          "“敢于人先”、勇于反抗的草根性格",
+          "第249页"
+        ],
+        [
+          "非物质文化（nmc）",
+          "湖湘文化：学以致用、贵实用而耻空言、知行并发、强政治意识",
+          "由王夫之、曾国藩传至毛泽东等；爱国主义与领导才能",
+          "第249页"
+        ],
+        [
+          "外来性物质文化（emc）",
+          "外来资本冲击与甲午前后民族工业兴起",
+          "民族资产阶级；黄兴、蔡锷、宋教仁的共和思想",
+          "第249页"
+        ],
+        [
+          "外来性非物质文化（enmc）",
+          "西学传播：魏源“师夷长技以制夷”、《湘报》、后以俄为师",
+          "与湖湘传统碰撞生成现代性精神",
+          "第249页"
+        ]
+      ],
+      "rows_en": [
+        [
+          "Natural material culture (nmc)",
+          "South of Dongting Lake; Xiang, Zi, Yuan and Li rivers; rainy and humid",
+          "\"Concern for the realm\", sensitivity",
+          "p. 249"
+        ],
+        [
+          "Socio-economic material culture (emc)",
+          "Yuchanyan rice remains; closed environment and natural economy",
+          "Boldness, defiance, grassroots rebelliousness",
+          "p. 249"
+        ],
+        [
+          "Non-material culture (nmc)",
+          "Huxiang learning: practical statecraft, anti-empty-talk, strong political consciousness",
+          "Wang Fuzhi and Zeng Guofan to Mao Zedong; patriotism, leadership",
+          "p. 249"
+        ],
+        [
+          "Imported material culture (emc)",
+          "Foreign capital after the Opium Wars and the rise of national industry around 1895",
+          "National bourgeoisie; republican ideas of Huang Xing, Cai E, Song Jiaoren",
+          "p. 249"
+        ],
+        [
+          "Imported non-material culture (enmc)",
+          "Western learning: Wei Yuan, the Xiangbao journal, later learning from Russia",
+          "A modern spirit sparked by collision with local tradition",
+          "p. 249"
+        ]
+      ],
+      "note_zh": "注：原文为定性论述，未报告样本量、时期划分或统计量；各层与名人特质的对应属作者论述，非实证因果估计。",
+      "note_en": "Note: The paper is qualitative and reports no sample, periodisation or statistics; links between layers and traits are the author’s argument, not estimated causal effects."
+    },
+    "slug": "p15-hunan-notables",
+    "kind": "zh",
+    "year": 2011,
+    "indexes": [],
+    "title_zh": "湖南近现代名人产生的文化结构剖析",
+    "title_en": "An Analysis of the Cultural Structure Underlying the Emergence of Modern and Contemporary Notable Figures in Hunan",
+    "authors_zh": "郝士铭",
+    "authors_en": "Hao, Shiming",
+    "venue_zh": "《经济研究导刊》2011(34): 248–250",
+    "venue_en": "Chinese Economic Research Guide 2011(34): 248–250",
+    "venue_short": "Chinese Economic Research Guide 2011(34)",
+    "topic_zh": "文化社会学",
+    "topic_en": "Cultural sociology",
+    "doi": null,
+    "pages": 3,
+    "pdf_src": "湖南近现代名人产生的文化结构剖析_郝士铭.pdf",
+    "pdf": "assets/papers/p15-hao-2011-hunan-notables.pdf",
+    "no": "P.15",
+    "author_list": [
+      "Hao, Shiming"
+    ]
+  }
+}

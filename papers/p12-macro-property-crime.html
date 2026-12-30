@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.12 · 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据｜论文导读</title>
+  <meta name="description" content="P.12 论文导读：利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p12-macro-property-crime.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p12-macro-property-crime.html">
+  <meta property="og:title" content="P.12 · 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据｜论文导读">
+  <meta property="og:description" content="P.12 论文导读：利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.12 · 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据｜论文导读">
+  <meta name="twitter:description" content="P.12 论文导读：利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p12-macro-property-crime.html#webpage","url":"https://haoshiming.github.io/papers/p12-macro-property-crime.html","name":"P.12 · 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据｜论文导读","description":"P.12 论文导读：利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p12-macro-property-crime.html#article","headline":"宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据","name":"宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据","author":[{"@type":"Person","name":"Qu, Maohui"},{"@type":"Person","name":"Hao, Shiming"}],"datePublished":"2014","isPartOf":{"@type":"Periodical","name":"Journal of Hunan University (Social Sciences) 28(2)"},"url":"https://haoshiming.github.io/papers/p12-macro-property-crime.html","description":"利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。","inLanguage":"zh-CN","mainEntityOfPage":"https://haoshiming.github.io/papers/p12-macro-property-crime.html","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.12 · Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data","item":"https://haoshiming.github.io/papers/p12-macro-property-crime.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.12 · 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据｜论文导读" data-title-en="P.12 · Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data | Paper Companion" data-desc-zh="P.12 论文导读：利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。" data-desc-en="P.12 paper companion: Using 1986–2010 macro time series with stepwise regression, cointegration, and path analysis, the paper finds that urban registered unemployment and CPI significantly raise property-crime arrest counts, with unemployment mattering more.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.12</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.12</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">中文论文</span><span data-lang="en">Chinese article</span></span>
+              </div>
+              <h1 class="essay-title reveal"><span data-lang="zh">宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据</span><span data-lang="en">Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">屈茂辉<sup class="mk">*</sup>，郝士铭</span><span data-lang="en">Qu, Maohui<sup class="mk">*</sup>, Hao, Shiming</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">《湖南大学学报（社会科学版）》28(2): 143–149</span><span data-lang="en">Journal of Hunan University (Social Sciences) 28(2): 143–149</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p12-qu-hao-2014-macro-property-crime.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.12</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2014</dd></div>
+                <div><dt>Journal</dt><dd>Journal of Hunan University (Social Sciences) 28(2)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">CSSCI</span><span data-lang="en">CSSCI</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">中文</span><span data-lang="en">Chinese</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">财产犯罪</span><span data-lang="en">Property crime</span></dd></div>
+                <div><dt>PDF</dt><dd>7 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p12-qu-hao-2014-macro-property-crime.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">利用1986—2010年宏观时间序列与逐步回归、协整和路径分析，发现城镇登记失业率与CPI对财产类犯罪人数有显著正向影响，失业率影响权重更高。</p>
+            <p data-lang="en">Using 1986–2010 macro time series with stepwise regression, cointegration, and path analysis, the paper finds that urban registered unemployment and CPI significantly raise property-crime arrest counts, with unemployment mattering more.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>财产类犯罪是我国比重最高的犯罪类型，论文指出其在刑事案件中占比一般可达90%左右，改革开放以来人数大幅增长。既有犯罪率研究多采用跨期较短的面板数据，难以反映长期变迁，且常用多元回归忽视解释变量间的多重共线性，容易产生估计误差。鲜有研究以计量方法系统考察其社会经济因素，并据实证结果提出可操作的防控体系。本文因此用1986—2010年25年宏观时间序列，检验收入差距、收入水平、社会经济发展与市场环境四类因素。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>被解释变量y取自《中国法律年鉴》1986—2010年历年全国检察机关批准逮捕与决定逮捕财产类犯罪人数之和；2006年观测值171169被判定为异常值剔除，并以三种插补法填为451259。解释变量共13个，分收入差距（X1—X3、X6）、收入水平（X4、X5、X11）、社会经济发展（X8—X10）与市场环境（X7、X12、X13）四类。先做相关系数矩阵，再按Frisch综合分析法逐步回归筛选变量；对入选变量做ADF与Engle-Granger协整检验，并以相关系数、Granger因果与路径分析刻画控制网络。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>逐步回归以y对每个Xi的一元回归为起点，保留显著变量并逐一纳入其余变量，最终选定城镇登记失业率X7与消费者物价指数X12，估计y=α+0.327251X7+0.010163X12+ε（截距未报告）。二者与y均为非平稳序列，但Engle-Granger两步法显示其线性组合平稳，故构成长期协整关系。路径分析把X9（人均GDP）视为外生变量，X7、X11、X12为内生变量，最终控制网络保留X7、X9、X12，结构式为y=(p7y+p6y p76)x7+p6y p96 x9+p12y x12+μ，其中X6为城乡收入差距。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">财产类犯罪人数的最终OLS回归结果</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="财产类犯罪人数的最终OLS回归结果">
+                  <table class="essay-table">
+                    <thead><tr><th>变量/指标</th><th>系数或数值</th><th>P值</th><th>解读</th></tr></thead>
+                    <tbody><tr><td>城镇登记失业率 X7</td><td>0.327251</td><td>0.0000</td><td>正显著；失业率每升1%，财产类犯罪人数增0.327251%</td></tr><tr><td>消费者物价指数 X12</td><td>0.010163</td><td>0.0011</td><td>正显著；CPI每升1%，财产类犯罪人数增0.010163%</td></tr><tr><td>F统计量</td><td>69.64947</td><td>0.0000</td><td>模型整体显著</td></tr><tr><td>调整R²</td><td>0.851208</td><td>—</td><td>拟合较好</td></tr><tr><td>D-W统计量</td><td>1.716669</td><td>—</td><td>接近2，残差自相关较弱</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">取自表4（第147页）；样本为1986—2010年，被解释变量为财产类犯罪人数，2006年缺失值以451259填补。以2010年404584人为基准，失业率与CPI各升1%分别约增1324人与41人；E-G协整检验表明长期关系稳健。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>在逐步回归中，尝试加入X1、X8、X10虽使R²由0.851208微升至0.85351、0.85126、0.85332，但其t值过小，不显著，均被剔除。最终OLS回归显示：X7系数0.327251（p=0.0000），X12系数0.010163（p=0.0011），F=69.64947，调整R²=0.851208，DW=1.716669。即城镇登记失业率每提高1%，财产类犯罪人数增加0.327251%；CPI每提高1%，增加0.010163%；若以2010年404584人为起算点，二者分别增加约1324人和41人。协整检验表明长期关系整体稳健；路径分析显示X7直接影响并经由X6间接影响y，X9经X6间接影响，X12直接影响。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 430" width="100%" role="img" aria-label="Path model of unemployment, prices, and property crime" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="32.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">路径分析：失业、物价与财产类犯罪（1986—2010）</text><text x="832.0" y="32.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" text-anchor="end">非严格因果识别</text><path d="M 130 82 C 56 150 60 290 338 358" fill="none" stroke="#C9482F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="342.0,360.0 333.0,361.7 335.8,353.3" fill="#C9482F"/><text x="64.0" y="230.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" transform="rotate(-90 64 230)">0.327251***</text><path d="M 730 82 C 804 150 800 290 522 358" fill="none" stroke="#153B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="518.0,360.0 524.2,353.3 527.0,361.7" fill="#153B33"/><text x="792.0" y="230.0" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" transform="rotate(90 792 230)">0.010163**</text><rect x="40.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="130.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X7</text><text x="130.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">城镇登记失业率</text><rect x="340.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="430.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X9</text><text x="430.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">人均 GDP</text><text x="430.0" y="87.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.2" font-weight="500" text-anchor="middle">外生 / exogenous</text><rect x="640.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="730.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X12</text><text x="730.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">消费者物价指数</text><rect x="330.0" y="170.0" width="200.0" height="70.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="430.0" y="193.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X6</text><text x="430.0" y="213.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">城乡收入差距</text><rect x="325.0" y="315.0" width="210.0" height="66.0" rx="3" fill="#153B33" stroke="#153B33" stroke-width="1.3" /><text x="430.0" y="338.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">y</text><text x="430.0" y="358.0" fill="#F6F0E4" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">财产类犯罪人数</text><line x1="118.0" y1="92.0" x2="377.3" y2="169.7" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="385.0,172.0 376.1,173.9 378.6,165.5" fill="#171512"/><line x1="430.0" y1="92.0" x2="430.0" y2="160.0" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="430.0,168.0 425.6,160.0 434.4,160.0" fill="#171512"/><line x1="742.0" y1="92.0" x2="482.7" y2="169.7" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="475.0,172.0 481.4,165.5 483.9,173.9" fill="#171512"/><line x1="430.0" y1="242.0" x2="430.0" y2="305.0" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="430.0,313.0 425.6,305.0 434.4,305.0" fill="#171512"/><text x="186.0" y="126.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₇₆</text><text x="438.0" y="132.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₉₆</text><text x="614.0" y="126.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₁₂,₆</text><text x="438.0" y="282.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₆ᵧ</text><text x="28.0" y="418.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500">以 2010 年 404,584 人为基准：+1% 失业约 +1,324 人；+1% CPI 约 +41 人；调整 R² = 0.851</text></svg></div>
+                <figcaption><span class="fig-caption-text">失业、物价、收入差距与财产类犯罪的路径模型：X7 与 X12 有直接路径，X7 与 X9 经 X6 产生间接路径。</span><span class="fig-source">根据论文图 3（第 148 页）与式（1-1）重绘；路径分析不等于严格因果识别。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>研究把财产类犯罪置于宏观经济与制度环境，发现失业与通胀有长期正向影响，且失业权重远高于通胀，为“发展型”犯罪控制提供依据：促进就业与再就业培训、稳定物价、提高人均GDP、缩小城乡与地区收入差距、加大低收入群体财政倾斜，均可纳入治理。方法用25年长序列、异常值识别与插补、逐步回归、协整和路径分析，弥补只做直接效应回归的不足。局限是年度样本仅25个、城镇登记失业率可能低估失业、研究以相关与路径为主而因果识别有限。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">屈茂辉, 郝士铭. (2014). 宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据. 湖南大学学报（社会科学版）, 28(2), 143–149.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p12-qu-hao-2014-macro-property-crime.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>Property crime is the largest category in China's criminal cases; the paper states that it generally accounts for about 90% of criminal cases, and its case numbers grew rapidly after reform and opening. Existing studies often use short panel data, which cannot capture long-term change, and apply multiple regression without addressing multicollinearity among explanatory variables, risking serious estimation error. Few studies specifically and systematically use econometric methods to examine the socioeconomic determinants of property crime and derive an operational control system from empirical results. This paper therefore uses a 25-year macro time series for 1986–2010 to test income-gap, income-level, socioeconomic-development, and market-environment factors.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>The dependent variable y is the annual sum of property-crime suspects approved for arrest and decided for arrest by procuratorates, from China Law Yearbook for 1986–2010. The 2006 observation of 171,169 is identified as an outlier, removed, and imputed as 451,259 using three methods. Thirteen explanatory variables cover income gaps (X1–X3, X6), income levels (X4, X5, X11), socioeconomic development (X8–X10), and market environment (X7, X12, X13). After a correlation matrix, Frisch stepwise regression selects variables; ADF and Engle-Granger cointegration tests follow, while correlation, Granger causality, and path analysis map the control network.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>Stepwise regression starts from each variable's univariate regression on y, retains significant terms, and adds further variables one at a time; it ultimately keeps urban registered unemployment X7 and the consumer price index X12, estimating y=α+0.327251X7+0.010163X12+ε (the intercept is not reported). Both regressors and y are nonstationary, but Engle-Granger two-step tests find their linear combination stationary, implying a long-run cointegrating relationship. Path analysis treats GDP per capita X9 as exogenous and X7, X11, X12 as endogenous; the final control network keeps X7, X9, X12 and yields y=(p7y+p6y p76)x7+p6y p96 x9+p12y x12+μ, with X6 as the urban-rural income gap.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Final OLS Regression Results for Property-Crime Arrest Counts</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Final OLS Regression Results for Property-Crime Arrest Counts">
+                  <table class="essay-table">
+                    <thead><tr><th>Variable/statistic</th><th>Coefficient or value</th><th>p-value</th><th>Interpretation</th></tr></thead>
+                    <tbody><tr><td>Urban registered unemployment X7</td><td>0.327251</td><td>0.0000</td><td>Positive and significant; +1% unemployment → +0.327251% property-crime arrests</td></tr><tr><td>Consumer price index X12</td><td>0.010163</td><td>0.0011</td><td>Positive and significant; +1% CPI → +0.010163% property-crime arrests</td></tr><tr><td>F statistic</td><td>69.64947</td><td>0.0000</td><td>Model jointly significant</td></tr><tr><td>Adjusted R²</td><td>0.851208</td><td>—</td><td>Good fit</td></tr><tr><td>D-W statistic</td><td>1.716669</td><td>—</td><td>Close to 2; weak residual autocorrelation</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">From Table 4 (p. 147); sample 1986–2010, dependent variable property-crime arrests, 2006 imputed as 451,259. At the 2010 level of 404,584, a 1% rise in unemployment or CPI implies about 1,324 or 41 more offenders; Engle-Granger tests support a stable long-run relation.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>In stepwise regression, adding X1, X8, or X10 raises R² only from 0.851208 to 0.85351, 0.85126, or 0.85332, and their t-values are too small, so they are excluded. Final OLS estimates are 0.327251 for X7 (p=0.0000) and 0.010163 for X12 (p=0.0011), with F=69.64947, adjusted R²=0.851208, and DW=1.716669. A 1% rise in unemployment raises property crime by 0.327251%, and a 1% rise in CPI by 0.010163%; at the 2010 level of 404,584, these mean about 1,324 and 41 more offenders. Cointegration supports a stable long-run relation; path analysis shows X7 directly and indirectly via X6, X9 via X6, and X12 directly.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 430" width="100%" role="img" aria-label="Path model of unemployment, prices, and property crime" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="32.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700">Path model: unemployment, prices and property crime, 1986–2010</text><text x="832.0" y="32.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="600" text-anchor="end">Not a strict causal identification</text><path d="M 130 82 C 56 150 60 290 338 358" fill="none" stroke="#C9482F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="342.0,360.0 333.0,361.7 335.8,353.3" fill="#C9482F"/><text x="64.0" y="230.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" transform="rotate(-90 64 230)">0.327251***</text><path d="M 730 82 C 804 150 800 290 522 358" fill="none" stroke="#153B33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="518.0,360.0 524.2,353.3 527.0,361.7" fill="#153B33"/><text x="792.0" y="230.0" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" transform="rotate(90 792 230)">0.010163**</text><rect x="40.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="130.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X7</text><text x="130.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">Urban unemployment</text><rect x="340.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="430.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X9</text><text x="430.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">GDP per capita</text><text x="430.0" y="87.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.2" font-weight="500" text-anchor="middle">(&#x27;exogenous&#x27;,)</text><rect x="640.0" y="29.0" width="180.0" height="62.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="730.0" y="52.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X12</text><text x="730.0" y="72.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">Consumer price index (CPI)</text><rect x="330.0" y="170.0" width="200.0" height="70.0" rx="3" fill="#F6F0E4" stroke="#171512" stroke-width="1.3" /><text x="430.0" y="193.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">X6</text><text x="430.0" y="213.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">Urban–rural income gap</text><rect x="325.0" y="315.0" width="210.0" height="66.0" rx="3" fill="#153B33" stroke="#153B33" stroke-width="1.3" /><text x="430.0" y="338.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">y</text><text x="430.0" y="358.0" fill="#F6F0E4" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.4" font-weight="650" text-anchor="middle">Property-crime arrests</text><line x1="118.0" y1="92.0" x2="377.3" y2="169.7" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="385.0,172.0 376.1,173.9 378.6,165.5" fill="#171512"/><line x1="430.0" y1="92.0" x2="430.0" y2="160.0" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="430.0,168.0 425.6,160.0 434.4,160.0" fill="#171512"/><line x1="742.0" y1="92.0" x2="482.7" y2="169.7" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="475.0,172.0 481.4,165.5 483.9,173.9" fill="#171512"/><line x1="430.0" y1="242.0" x2="430.0" y2="305.0" stroke="#171512" stroke-width="1.5" stroke-linecap="butt"/><polygon points="430.0,313.0 425.6,305.0 434.4,305.0" fill="#171512"/><text x="186.0" y="126.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₇₆</text><text x="438.0" y="132.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₉₆</text><text x="614.0" y="126.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₁₂,₆</text><text x="438.0" y="282.0" fill="#716A5E" font-family="Fraunces, Georgia, serif" font-size="10.5" font-weight="500" font-style="italic">p₆ᵧ</text><text x="28.0" y="418.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500">At the 2010 level of 404,584: +1% unemployment ≈ +1,324 arrests; +1% CPI ≈ +41; adjusted R² = 0.851</text></svg></div>
+                <figcaption><span class="fig-caption-text">Path model of unemployment, prices, income gap, and property crime: X7 and X12 have direct paths; X7 and X9 also run through X6.</span><span class="fig-source">Redrawn from Figure 3 (p. 148) and equation (1-1); path analysis is not strict causal identification.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The paper situates property crime in the macroeconomy and institutions, finding persistent positive effects of unemployment and inflation, with unemployment far weightier. This supports a developmental crime-control package: employment promotion and retraining, price stability, higher per capita GDP, narrower urban-rural and regional income gaps, and fiscal transfers to low-income groups. Methodologically, the 25-year series, outlier detection and imputation, stepwise regression, cointegration, and path analysis go beyond simple direct-effect regressions. Limits include only 25 annual observations, possible underestimation by the urban registered unemployment rate, and limited causal identification because the analysis relies on correlation and paths.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">屈茂辉, &amp; 郝士铭. (2014). Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data. Journal of Hunan University (Social Sciences), 28(2), 143–149.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p12-qu-hao-2014-macro-property-crime.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p11-empirical-legal-research-forum.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.11</span><span class="next-title" data-lang="zh">法学实证研究经验与展望——第四届数理—计量法学论坛综述</span><span class="next-title" data-lang="en">Experience and Prospects of Empirical Legal Research: A Review of the Fourth Forum on Mathematical and Quantitative Law</span></a><a class="next-card next-card--next" href="p13-arma-property-crime.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.13</span><span class="next-title" data-lang="zh">基于ARMA模型的我国财产类犯罪人数预测研究</span><span class="next-title" data-lang="en">Predicting the Number of Property Crimes in China Based on ARMA Model</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

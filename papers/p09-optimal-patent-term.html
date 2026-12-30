@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.09 · 基于一般均衡模型的最优专利保护期限分析与模拟｜论文导读</title>
+  <meta name="description" content="P.09 论文导读：基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p09-optimal-patent-term.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p09-optimal-patent-term.html">
+  <meta property="og:title" content="P.09 · 基于一般均衡模型的最优专利保护期限分析与模拟｜论文导读">
+  <meta property="og:description" content="P.09 论文导读：基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.09 · 基于一般均衡模型的最优专利保护期限分析与模拟｜论文导读">
+  <meta name="twitter:description" content="P.09 论文导读：基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html#webpage","url":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html","name":"P.09 · 基于一般均衡模型的最优专利保护期限分析与模拟｜论文导读","description":"P.09 论文导读：基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html#article","headline":"基于一般均衡模型的最优专利保护期限分析与模拟","name":"基于一般均衡模型的最优专利保护期限分析与模拟","author":[{"@type":"Person","name":"Hao, Shiming"}],"datePublished":"2017","isPartOf":{"@type":"Periodical","name":"Science of Science and Management of S.&.T. 38(2)"},"url":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html","description":"基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。","inLanguage":"zh-CN","mainEntityOfPage":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.20201/j.cnki.ssstm.2017.02.003"},"sameAs":"https://doi.org/10.20201/j.cnki.ssstm.2017.02.003","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.09 · General Equilibrium Analysis and Simulations of the Optimal Duration of Patents","item":"https://haoshiming.github.io/papers/p09-optimal-patent-term.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.09 · 基于一般均衡模型的最优专利保护期限分析与模拟｜论文导读" data-title-en="P.09 · General Equilibrium Analysis and Simulations of the Optimal Duration of Patents | Paper Companion" data-desc-zh="P.09 论文导读：基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。" data-desc-en="P.09 paper companion: Using a general-equilibrium supply-demand model and simulations, the paper shows that social welfare rises then falls with patent duration, derives a finite optimal term where marginal welfare equals marginal net loss, and finds that optimal duration is inversely related to demand price elasticity.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.09</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.09</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">中文论文</span><span data-lang="en">Chinese article</span></span>
+              </div>
+              <h1 class="essay-title reveal"><span data-lang="zh">基于一般均衡模型的最优专利保护期限分析与模拟</span><span data-lang="en">General Equilibrium Analysis and Simulations of the Optimal Duration of Patents</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">郝士铭</span><span data-lang="en">Hao, Shiming</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">《科学学与科学技术管理》38(2): 20–30</span><span data-lang="en">Science of Science and Management of S.&amp;.T. 38(2): 20–30</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p09-hao-2017-optimal-patent-term.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="https://doi.org/10.20201/j.cnki.ssstm.2017.02.003" target="_blank" rel="noopener noreferrer">DOI <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.09</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2017</dd></div>
+                <div><dt>Journal</dt><dd>Science of Science and Management of S.&amp;.T. 38(2)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">CSSCI · CSCD</span><span data-lang="en">CSSCI · CSCD</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">中文</span><span data-lang="en">Chinese</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">专利经济学</span><span data-lang="en">Patent economics</span></dd></div>
+                <div><dt>PDF</dt><dd>11 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p09-hao-2017-optimal-patent-term.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">基于一般均衡与数值模拟，证明社会福利随专利保护期限先升后降，给出边际社会福利等于边际净损失的有限最优期限条件，并发现最优期限与需求价格弹性成反比。</p>
+            <p data-lang="en">Using a general-equilibrium supply-demand model and simulations, the paper shows that social welfare rises then falls with patent duration, derives a finite optimal term where marginal welfare equals marginal net loss, and finds that optimal duration is inversely related to demand price elasticity.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>专利保护期限过长或过短都难以兼顾创新激励与社会福利。我国1992年专利法修改将发明专利保护期延长至20年、实用新型和外观设计延长至10年，但保护加强并未带来预期效果。已有研究多围绕专利宽度、高度或期限展开，对最优期限的论证或仅依赖有限算例，或缺少严谨推导与参数模拟。本文因此把保护期限作为变量纳入供求一般均衡框架，考察其对社会福利、生产者剩余和消费者剩余的影响，为专利立法与反垄断实践提供依据。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>论文以一般福利理论为基础，把专利保护期限ℓ引入消费者剩余、生产者剩余和社会福利的贴现值表达，先证明需求曲线不变、供给曲线不变以及供求同时移动三种情形下社会福利随期限先升后降的命题，再以社会净利润最大化条件给出最优期限，并用拉格朗日乘子说明其与Kaplow比率检验法的等价关系。随后利用隐函数定理推出最优期限与需求价格弹性反向变动，最后在线性供求系统下取P1=24、P0=4、β1=β2=1等参数进行数值模拟和一元回归。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">不同参数下的最优专利保护期限（表1节选）</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="不同参数下的最优专利保护期限（表1节选）">
+                  <table class="essay-table">
+                    <thead><tr><th>P1（需求截距）</th><th>P0（供给截距）</th><th>X1最优期限（年）</th><th>Y1最优期限（年）</th></tr></thead>
+                    <tbody><tr><td>56</td><td>1</td><td>13.6025</td><td>17.8474</td></tr><tr><td>64</td><td>4</td><td>14.3063</td><td>18.9124</td></tr><tr><td>67</td><td>2</td><td>15.9314</td><td>20.9411</td></tr><tr><td>77</td><td>7</td><td>16.2263</td><td>21.5816</td></tr><tr><td>78</td><td>3</td><td>18.2575</td><td>24.0320</td></tr><tr><td>96</td><td>1</td><td>23.6206</td><td>30.9591</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">数据取自表1（第26页），β1=β2=1；X1组为α1=1、α2=1，Y1组为将α1提高至2、α2=1；原表每组各9对(P1,P0)，此处摘录6对。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>设需求函数PD(Q,ℓ)=−α1Q+P1−β1ℓ，供给函数PS(Q,ℓ)=α2Q+P0+β2ℓ，均衡产量q*=(P1−P0−(β1+β2)ℓ)/(α1+α2)，垄断产量q1=(P1−β1ℓ)/α1。消费者剩余为需求曲线以下、垄断价格以上的面积，生产者剩余为垄断收益与供给成本之差，两者之和为社会福利；社会净利润等于社会福利减去专利垄断造成的净损失。最优期限满足边际社会福利等于边际净损失，亦即使PV_SOC−PV_L最大化的ℓ*，等价于约束PV_L≤k下社会福利最大化的拉格朗日乘子条件φ=1；α1、α2、β1、β2分别刻画需求与供给对数量和期限的敏感度。</p>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>命题表明，社会福利随期限延长先增后减，最优期限有限；最优期限与需求价格弹性成反比。数值模拟显示，X1组最优期限为13.6025至23.6206年，Y1组为17.8474至30.9591年；提高α1后最优期限上升。三组一元回归的斜率分别为1.314012、1.235862、1.137255，R²为0.9991、0.9956、0.9567，方程与斜率均在1%水平显著。由此，技术更新快、生命周期短的专利宜短保护，反之宜长保护，并可通过期限和垄断价格遏制专利滥用。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 440" width="100%" role="img" aria-label="Scatter plot of optimal patent terms before and after raising demand sensitivity" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="372.0" x2="814.0" y2="372.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="375.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">12</text><line x1="76.0" y1="314.9" x2="814.0" y2="314.9" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="318.4" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">16</text><line x1="76.0" y1="257.8" x2="814.0" y2="257.8" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="261.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">20</text><line x1="76.0" y1="200.7" x2="814.0" y2="200.7" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="204.2" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">24</text><line x1="76.0" y1="143.6" x2="814.0" y2="143.6" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="147.1" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">28</text><line x1="76.0" y1="86.5" x2="814.0" y2="86.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="90.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">32</text><line x1="158.0" y1="372.0" x2="158.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="158.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">10</text><line x1="322.0" y1="372.0" x2="322.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="322.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">14</text><line x1="486.0" y1="372.0" x2="486.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="486.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">18</text><line x1="650.0" y1="372.0" x2="650.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="650.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">22</text><line x1="814.0" y1="372.0" x2="814.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="814.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">26</text><text x="445.0" y="424.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">提高 α₁ 之前的最优期限 X₁（年）</text><text x="22.0" y="215.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 22 215.0)">提高 α₁ 之后的最优期限 Y₁（年）</text><line x1="76.0" y1="429.1" x2="1142.0" y2="58.0" stroke="#716A5E" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray="4 5" opacity="0.7"/><text x="752.5" y="219.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">Y = X</text><path d="M 240.0 316.5 L 773.0 72.7" fill="none" stroke="#C9482F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="305.7" cy="288.5" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="334.6" cy="273.3" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="401.2" cy="244.4" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="413.3" cy="235.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="496.6" cy="200.3" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="516.6" cy="188.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="591.8" cy="156.1" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="611.7" cy="144.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="716.4" cy="101.4" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><text x="330.2" y="169.3" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11.2" font-weight="600">Y₁ = 1.314 X₁ + 0.121</text><text x="330.2" y="192.2" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">R² = 0.9991 · F = 7783.3</text><text x="76.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="650">α₁ 由 1 提至 2 后，最优专利期限整体延长</text><text x="814.0" y="34.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500" text-anchor="end">9 组 (P₁, P₀) 参数</text></svg></div>
+                <figcaption><span class="fig-caption-text">提高需求敏感度 α₁ 后最优专利期限的位移：9 组参数均落在 45° 线之上。</span><span class="fig-source">根据论文表 1、表 2（第 26–27 页）重绘；拟合线为 Y₁ = 1.314 X₁ + 0.121。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>研究将专利期限纳入一般均衡福利分析，给出可计算的最优期限条件，并与比率检验法相联系，为专利立法科学化提供了数理依据。政策上主张避免盲目延长保护期，按专利类型与需求弹性实行差别期限，对更新快、替代多的技术缩短保护，并以最优期限和垄断价格作为规制专利独占与反垄断的量化参考。局限在于假设信息完全、市场竞争充分且供求为线性，参数未经计量估计，后续可用微观数据识别。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">郝士铭. (2017). 基于一般均衡模型的最优专利保护期限分析与模拟. 科学学与科学技术管理, 38(2), 20–30. https://doi.org/10.20201/j.cnki.ssstm.2017.02.003</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p09-hao-2017-optimal-patent-term.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>Both excessively long and excessively short patent terms fail to balance innovation incentives and social welfare. China's 1992 Patent Law revision extended invention patents to 20 years and utility models and designs to 10 years, yet stronger protection did not deliver the expected results. Prior studies focused on patent breadth, height, or length, but their optimal-term arguments often rested on a few numerical examples or lacked rigorous derivation and parameter simulations. This paper treats patent duration as a variable in a supply-demand general equilibrium framework and examines its effects on social welfare, producer surplus, and consumer surplus, aiming to inform patent legislation and antitrust practice.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>Grounded in welfare economics, it introduces patent duration ℓ into discounted consumer surplus, producer surplus, and social welfare. It first proves that welfare rises then falls with duration when demand alone, supply alone, or both curves shift, then derives the optimal term from maximum social net profit and uses a Lagrange multiplier to show its link with Kaplow's ratio test. The implicit function theorem yields an inverse relation between optimal duration and demand price elasticity. Finally, a linear supply-demand system with P1=24, P0=4, β1=β2=1 and related parameters is simulated and subjected to univariate regressions.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Optimal Patent Terms under Alternative Parameters (Excerpt of Table 1)</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Optimal Patent Terms under Alternative Parameters (Excerpt of Table 1)">
+                  <table class="essay-table">
+                    <thead><tr><th>P1 (demand intercept)</th><th>P0 (supply intercept)</th><th>Optimal term X1 (years)</th><th>Optimal term Y1 (years)</th></tr></thead>
+                    <tbody><tr><td>56</td><td>1</td><td>13.6025</td><td>17.8474</td></tr><tr><td>64</td><td>4</td><td>14.3063</td><td>18.9124</td></tr><tr><td>67</td><td>2</td><td>15.9314</td><td>20.9411</td></tr><tr><td>77</td><td>7</td><td>16.2263</td><td>21.5816</td></tr><tr><td>78</td><td>3</td><td>18.2575</td><td>24.0320</td></tr><tr><td>96</td><td>1</td><td>23.6206</td><td>30.9591</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">Adapted from Table 1 (p. 26), with β1=β2=1; X1 uses α1=1, α2=1, while Y1 raises α1 to 2 with α2=1. Each group has nine (P1,P0) pairs in the original; six are shown here.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>Demand is PD(Q,ℓ)=−α1Q+P1−β1ℓ and supply is PS(Q,ℓ)=α2Q+P0+β2ℓ; equilibrium quantity is q*=(P1−P0−(β1+β2)ℓ)/(α1+α2), while monopoly output is q1=(P1−β1ℓ)/α1. Consumer surplus is the area below demand and above the monopoly price; producer surplus is monopoly revenue minus supply cost; their sum is social welfare. Social net profit equals welfare minus the loss from patent monopoly. The optimal term equates marginal social welfare with marginal net loss, maximizing PV_SOC−PV_L, and corresponds to Lagrange multiplier φ=1 in the ratio test with constraint PV_L≤k. Parameters α1, α2, β1, β2 capture quantity and duration sensitivities.</p>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>The propositions show that welfare first rises then falls with duration and that the optimal term is finite; it is inversely related to demand price elasticity. Simulations give optimal terms from 13.6025 to 23.6206 years for group X1 and from 17.8474 to 30.9591 years for Y1, with higher α1 raising the optimum. The three regression slopes are 1.314012, 1.235862, and 1.137255, with R² of 0.9991, 0.9956, and 0.9567, all significant at 1%. Patents with fast technology turnover and short life cycles warrant shorter terms, and duration plus monopoly-price control can curb patent abuse.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 440" width="100%" role="img" aria-label="Scatter plot of optimal patent terms before and after raising demand sensitivity" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="372.0" x2="814.0" y2="372.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="375.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">12</text><line x1="76.0" y1="314.9" x2="814.0" y2="314.9" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="318.4" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">16</text><line x1="76.0" y1="257.8" x2="814.0" y2="257.8" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="261.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">20</text><line x1="76.0" y1="200.7" x2="814.0" y2="200.7" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="204.2" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">24</text><line x1="76.0" y1="143.6" x2="814.0" y2="143.6" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="147.1" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">28</text><line x1="76.0" y1="86.5" x2="814.0" y2="86.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="90.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">32</text><line x1="158.0" y1="372.0" x2="158.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="158.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">10</text><line x1="322.0" y1="372.0" x2="322.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="322.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">14</text><line x1="486.0" y1="372.0" x2="486.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="486.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">18</text><line x1="650.0" y1="372.0" x2="650.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="650.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">22</text><line x1="814.0" y1="372.0" x2="814.0" y2="377.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="814.0" y="396.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">26</text><text x="445.0" y="424.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Optimal term before raising α₁, X₁ (years)</text><text x="22.0" y="215.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 22 215.0)">Optimal term after raising α₁, Y₁ (years)</text><line x1="76.0" y1="429.1" x2="1142.0" y2="58.0" stroke="#716A5E" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray="4 5" opacity="0.7"/><text x="752.5" y="219.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">Y = X</text><path d="M 240.0 316.5 L 773.0 72.7" fill="none" stroke="#C9482F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="305.7" cy="288.5" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="334.6" cy="273.3" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="401.2" cy="244.4" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="413.3" cy="235.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="496.6" cy="200.3" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="516.6" cy="188.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="591.8" cy="156.1" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="611.7" cy="144.2" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="716.4" cy="101.4" r="5" fill="#C9482F" stroke="none" stroke-width="0"/><text x="330.2" y="169.3" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11.2" font-weight="600">Y₁ = 1.314 X₁ + 0.121</text><text x="330.2" y="192.2" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">R² = 0.9991 · F = 7783.3</text><text x="76.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="650">Raising α₁ from 1 to 2 shifts optimal terms upward</text><text x="814.0" y="34.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500" text-anchor="end">Nine (P₁, P₀) parameter pairs</text></svg></div>
+                <figcaption><span class="fig-caption-text">Shift in the optimal patent term after raising demand sensitivity α₁: all nine parameter pairs lie above the 45° line.</span><span class="fig-source">Redrawn from Tables 1–2 (pp. 26–27); fit line Y₁ = 1.314 X₁ + 0.121.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The paper embeds patent duration in general-equilibrium welfare analysis, provides a computable optimality condition, and links it to the ratio test, supplying a quantitative basis for patent legislation. It argues against blind extension, favors differentiated terms by patent type and demand elasticity, shorter protection for rapidly obsolescing technologies, and uses the optimal term and monopoly price as benchmarks for antitrust and unfair-competition enforcement. Limitations include perfect information, competitive markets, linear supply and demand, and parameters not econometrically estimated; future work can use micro data.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">郝士铭. (2017). General Equilibrium Analysis and Simulations of the Optimal Duration of Patents. Science of Science and Management of S.&amp;.T., 38(2), 20–30. https://doi.org/10.20201/j.cnki.ssstm.2017.02.003</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p09-hao-2017-optimal-patent-term.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p08-medical-damage-appraisal.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.08</span><span class="next-title" data-lang="zh">医疗损害侵权责任认定中鉴定意见适用研究</span><span class="next-title" data-lang="en">An Empirical Study on the Application of Appraisal Opinions in the Determination of Medical Damage Tort Liability</span></a><a class="next-card next-card--next" href="p10-penalty-regulation.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.10</span><span class="next-title" data-lang="zh">惩罚型法律调控作用的数理表达与检验</span><span class="next-title" data-lang="en">Mathematical Express and Empirical Test for Penalty-Type Legal Regulatory Effects</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

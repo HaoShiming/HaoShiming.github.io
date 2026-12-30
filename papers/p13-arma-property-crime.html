@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.13 · 基于ARMA模型的我国财产类犯罪人数预测研究｜论文导读</title>
+  <meta name="description" content="P.13 论文导读：以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p13-arma-property-crime.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p13-arma-property-crime.html">
+  <meta property="og:title" content="P.13 · 基于ARMA模型的我国财产类犯罪人数预测研究｜论文导读">
+  <meta property="og:description" content="P.13 论文导读：以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.13 · 基于ARMA模型的我国财产类犯罪人数预测研究｜论文导读">
+  <meta name="twitter:description" content="P.13 论文导读：以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p13-arma-property-crime.html#webpage","url":"https://haoshiming.github.io/papers/p13-arma-property-crime.html","name":"P.13 · 基于ARMA模型的我国财产类犯罪人数预测研究｜论文导读","description":"P.13 论文导读：以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p13-arma-property-crime.html#article","headline":"基于ARMA模型的我国财产类犯罪人数预测研究","name":"基于ARMA模型的我国财产类犯罪人数预测研究","author":[{"@type":"Person","name":"Qu, Maohui"},{"@type":"Person","name":"Hao, Shiming"}],"datePublished":"2013","isPartOf":{"@type":"Periodical","name":"Chinese Criminal Science 2013(4)"},"url":"https://haoshiming.github.io/papers/p13-arma-property-crime.html","description":"以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。","inLanguage":"zh-CN","mainEntityOfPage":"https://haoshiming.github.io/papers/p13-arma-property-crime.html","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.13 · Predicting the Number of Property Crimes in China Based on ARMA Model","item":"https://haoshiming.github.io/papers/p13-arma-property-crime.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.13 · 基于ARMA模型的我国财产类犯罪人数预测研究｜论文导读" data-title-en="P.13 · Predicting the Number of Property Crimes in China Based on ARMA Model | Paper Companion" data-desc-zh="P.13 论文导读：以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。" data-desc-en="P.13 paper companion: The paper fits an ARMA(1,10) model to 1986–2010 property-crime arrest counts and forecasts 387,914 offenders for 2011 (interval [334,369, 451,351]), reporting multiple fit-accuracy measures.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.13</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.13</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">中文论文</span><span data-lang="en">Chinese article</span></span>
+              </div>
+              <h1 class="essay-title reveal"><span data-lang="zh">基于ARMA模型的我国财产类犯罪人数预测研究</span><span data-lang="en">Predicting the Number of Property Crimes in China Based on ARMA Model</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">屈茂辉<sup class="mk">*</sup>，郝士铭</span><span data-lang="en">Qu, Maohui<sup class="mk">*</sup>, Hao, Shiming</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">《中国刑事法杂志》2013(4): 100–106</span><span data-lang="en">Chinese Criminal Science 2013(4): 100–106</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p13-qu-hao-2013-arma-property-crime.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.13</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2013</dd></div>
+                <div><dt>Journal</dt><dd>Chinese Criminal Science 2013(4)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">CSSCI · CLSCI</span><span data-lang="en">CSSCI · CLSCI</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">中文</span><span data-lang="en">Chinese</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">犯罪预测</span><span data-lang="en">Crime forecasting</span></dd></div>
+                <div><dt>PDF</dt><dd>7 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p13-qu-hao-2013-arma-property-crime.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">以1986—2010年财产类犯罪人数建立ARMA(1,10)模型，预测2011年为387914人（区间[334369,451351]），并报告多项拟合精度指标。</p>
+            <p data-lang="en">The paper fits an ARMA(1,10) model to 1986–2010 property-crime arrest counts and forecasts 387,914 offenders for 2011 (interval [334,369, 451,351]), reporting multiple fit-accuracy measures.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>财产类犯罪长期是我国发案最集中的刑事犯罪，论文称其占比一般超过60%。我国犯罪预测研究起步较晚，方法较落后，针对财产类犯罪的预测更少；已有研究或只归纳趋势预测与线性回归方法而缺案例，或提出时空热点模型却未检验，或停留于中外比较与建议。鉴于《中国统计年鉴》专项统计始于1996年、样本过短，本文改用《中国法律年鉴》1986—2010年全国检察机关批准逮捕与自行决定逮捕财产类犯罪人数之和，建立时间序列模型对2011年作短期预测。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>论文以EViews 5.0为计算工具，使用时间序列分析法。先对序列做ADF单位根检验，原序列非平稳，取对数后lncrime平稳；再以自相关、偏相关图和Q统计量检验白噪声。随后依次拟合AR(1)、MA(1)、ARMA(1,1)至ARMA(1,10)，比较R²、调整R²、AIC、SBC与DW值，选定ARMA(1,10)。对模型做t检验、F检验、P检验及残差LM一、二阶自相关检验；预测采用静态法，给出2011年点预测与±2倍标准误的区间预测，并从预测效果图中报告BP、VP、CP、TIC、MAE、MAPE等七项拟合精度指标。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>论文以ARMA(p,q)拟合对数序列，p为自回归最大阶数，q为移动平均最大阶数；该模型是自回归与移动平均项的线性组合，可刻画当期值与过去值及外部冲击的关系，但只宜作一定时期内的预测。论文对2006年异常值171169剔除后填补为451259，形成1986—2010年样本；经比较最终采用ARMA(1,10)：lncrime_t=0.997824 lncrime_{t−1}+ε_t−0.961234 ε_{t−10}，ε_t为白噪声。两系数t值分别为707.7098和−31.48085，标准误为0.001410和0.030534；R²=0.856305，调整R²=0.849773，AIC=−2.314298，SBC=−2.216127，DW=1.718177，回归标准误σ=0.073101。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">ARMA(1,10)模型参数估计与拟合统计</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="ARMA(1,10)模型参数估计与拟合统计">
+                  <table class="essay-table">
+                    <thead><tr><th>项目</th><th>估计值</th><th>标准误</th><th>t统计量</th><th>P值/说明</th></tr></thead>
+                    <tbody><tr><td>AR(1)系数 φ1</td><td>0.997824</td><td>0.001410</td><td>707.7098</td><td>0.0000</td></tr><tr><td>MA(10)系数 θ10</td><td>−0.961234</td><td>0.030534</td><td>−31.48085</td><td>0.0000</td></tr><tr><td>R²</td><td>0.856305</td><td>—</td><td>—</td><td>拟合优度较高</td></tr><tr><td>调整R²</td><td>0.849773</td><td>—</td><td>—</td><td>—</td></tr><tr><td>AIC / SBC</td><td>−2.314298 / −2.216127</td><td>—</td><td>—</td><td>准则值较小</td></tr><tr><td>D-W统计量</td><td>1.718177</td><td>—</td><td>—</td><td>接近2，残差无自相关</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">取自表3（第104页）；被解释变量为lncrime，样本为1986—2010年（2006年以451259插补），ARMA(1,10)模型写作lncrime_t=0.997824lncrime_{t−1}+ε_t−0.961234ε_{t−10}，σ=0.073101，F=29.77158。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>原序列ADF统计量为−2.799791（p=0.0732），不能拒绝非平稳；取对数后为−3.011850（p=0.0480），在5%水平平稳，Q统计量均小于36.42，可视为白噪声。模型t值、F值29.77158（临界值3.74）及P值均显示整体显著，LM检验p值0.953766与0.944906表明不存在一、二阶自相关。2011年对数点预测12.87，区间[12.72,13.02]；还原后点预测387914.3人，区间[334368.8,451350.7]人。预测图显示模型拟合值能较好跟踪实际值，时间越往后拟合越好；但预测步长越大方差越大，故只宜短期预测。拟合精度：RMSE 0.069989、MAE 0.046432、MAPE 0.364551、TIC 0.002718、BP 0.000000、VP 0.148992、CP 0.851008。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 400" width="100%" role="img" aria-label="ADF tests and 2011 ARMA forecast interval" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">A. ADF 单位根检验</text><line x1="46.0" y1="300.0" x2="400.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="46.0" y1="309.0" x2="398.0" y2="309.0" stroke="#716A5E" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="304.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">1%</text><line x1="46.0" y1="260.5" x2="398.0" y2="260.5" stroke="#153B33" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="255.5" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">5%</text><line x1="46.0" y1="237.3" x2="398.0" y2="237.3" stroke="#716A5E" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="232.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">10%</text><rect x="110.0" y="248.0" width="62.0" height="78.0" rx="0" fill="#C9482F" stroke="#C9482F" stroke-width="0" opacity="0.86" /><text x="141.0" y="240.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">-2.800</text><text x="141.0" y="344.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">level</text><text x="141.0" y="358.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" text-anchor="middle">p = 0.073</text><rect x="210.0" y="261.8" width="62.0" height="64.2" rx="0" fill="#153B33" stroke="#153B33" stroke-width="0" opacity="0.86" /><text x="241.0" y="253.8" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">-3.012</text><text x="241.0" y="344.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">lncrime</text><text x="241.0" y="358.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" text-anchor="middle">p = 0.048</text><text x="398.0" y="388.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="500" text-anchor="end">临界值：</text><text x="460.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">B. 2011 年财产类犯罪人数预测</text><line x1="500.0" y1="196.0" x2="820.0" y2="196.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="500.0" y1="196.0" x2="500.0" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="500.0" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">30万</text><line x1="594.1" y1="196.0" x2="594.1" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="594.1" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">35万</text><line x1="688.2" y1="196.0" x2="688.2" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="688.2" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">40万</text><line x1="782.4" y1="196.0" x2="782.4" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="782.4" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">45万</text><rect x="564.7" y="156.0" width="220.2" height="80.0" rx="3" fill="#C9482F" stroke="none" stroke-width="0" opacity="0.12" /><line x1="564.7" y1="196.0" x2="784.9" y2="196.0" stroke="#C9482F" stroke-width="7" stroke-linecap="round" opacity="0.55"/><line x1="564.7" y1="184.0" x2="564.7" y2="208.0" stroke="#C9482F" stroke-width="1.8" stroke-linecap="butt"/><line x1="784.9" y1="184.0" x2="784.9" y2="208.0" stroke="#C9482F" stroke-width="1.8" stroke-linecap="butt"/><circle cx="665.5" cy="196.0" r="8" fill="#C9482F" stroke="#F6F0E4" stroke-width="2"/><text x="665.5" y="136.0" fill="#171512" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" text-anchor="middle">387,914 人</text><text x="665.5" y="154.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500" text-anchor="middle">点预测</text><text x="562.7" y="234.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="500" text-anchor="end">334,369</text><text x="786.9" y="234.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="500">451,351</text><text x="660.0" y="256.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500" text-anchor="middle">95% 预测区间（±2 SE）；对数尺度 12.87 [12.72, 13.02]</text><line x1="460.0" y1="342.0" x2="832.0" y2="342.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt"/><text x="470.0" y="370.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">ARMA(1,10)</text><text x="570.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">R²</text><text x="570.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.8563</text><text x="662.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">LM(1) p</text><text x="662.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.954</text><text x="754.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">LM(2) p</text><text x="754.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.945</text><text x="830.0" y="44.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.2" font-weight="500" text-anchor="end">样本：1986—2010</text></svg></div>
+                <figcaption><span class="fig-caption-text">ADF 检验与 2011 年预测：对数序列在 5% 水平平稳；2011 年点预测为 387,914 人，95% 预测区间为 [334,369, 451,351]。</span><span class="fig-source">根据论文图 3、图 4（第 105 页）与表 1–3 重绘。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>论文用ARMA模型短期预测我国财产类犯罪人数，说明犯罪数据具有趋势性、周期性与可预测性，并非混沌无序；在相关自变量难找、回归多步预测精度下降时，单变量时间序列提供了替代方案，也为政府与司法机关设定犯罪控制目标、配置资源提供量化参考。创新在于较长的年鉴序列、异常值识别与多种插补、严格的白噪声与模型筛选。局限是样本仅25期、只作一年期静态预测，区间宽度约±5.8万人，且未纳入经济社会解释变量，长期预测能力有限。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">屈茂辉, 郝士铭. (2013). 基于ARMA模型的我国财产类犯罪人数预测研究. 中国刑事法杂志, 2013(4), 100–106.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p13-qu-hao-2013-arma-property-crime.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>Property crime has long been China's most concentrated category of criminal offenses; the paper notes that it generally exceeds 60% of cases. Crime forecasting in China began late, uses outdated methods, and rarely targets property crime. Prior work either summarizes trend and linear-regression methods without cases, proposes a spatiotemporal hotspot model without empirical testing, or compares Chinese and foreign studies without applying its recommendations. Because the China Statistical Yearbook's special series starts only in 1996 and is too short, the paper uses China Law Yearbook data for 1986–2010 on suspects approved or decided for arrest by procuratorates to build a time-series model and forecast 2011.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>Using EViews 5.0, the paper first applies ADF unit-root tests: the level series is nonstationary, while the log series lncrime is stationary. Autocorrelation, partial autocorrelation, and Q statistics then test whether the series is white noise. Next it fits AR(1), MA(1), and ARMA(1,1) through ARMA(1,10), comparing R², adjusted R², AIC, SBC, and DW to select ARMA(1,10). The chosen model undergoes t, F, P, and LM tests for first- and second-order residual autocorrelation. Static forecasting yields a 2011 point forecast and a ±2 standard-error interval, accompanied by BP, VP, CP, TIC, MAE, and MAPE accuracy measures.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>The model is ARMA(p,q), a linear combination of autoregressive and moving-average terms linking the current value to past values and external shocks. After removing the 2006 outlier of 171,169 and imputing 451,259, the paper uses the 1986–2010 sample and selects ARMA(1,10): lncrime_t=0.997824 lncrime_{t−1}+ε_t−0.961234 ε_{t−10}, with ε_t white noise. Coefficient t-statistics are 707.7098 and −31.48085, with standard errors 0.001410 and 0.030534; R²=0.856305, adjusted R²=0.849773, AIC=−2.314298, SBC=−2.216127, DW=1.718177, and regression standard error σ=0.073101.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Parameter Estimates and Fit Statistics for the ARMA(1,10) Model</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Parameter Estimates and Fit Statistics for the ARMA(1,10) Model">
+                  <table class="essay-table">
+                    <thead><tr><th>Item</th><th>Estimate</th><th>Std. error</th><th>t-statistic</th><th>p-value/note</th></tr></thead>
+                    <tbody><tr><td>AR(1) coefficient φ1</td><td>0.997824</td><td>0.001410</td><td>707.7098</td><td>0.0000</td></tr><tr><td>MA(10) coefficient θ10</td><td>−0.961234</td><td>0.030534</td><td>−31.48085</td><td>0.0000</td></tr><tr><td>R²</td><td>0.856305</td><td>—</td><td>—</td><td>High goodness of fit</td></tr><tr><td>Adjusted R²</td><td>0.849773</td><td>—</td><td>—</td><td>—</td></tr><tr><td>AIC / SBC</td><td>−2.314298 / −2.216127</td><td>—</td><td>—</td><td>Small information criteria</td></tr><tr><td>D-W statistic</td><td>1.718177</td><td>—</td><td>—</td><td>Near 2; no residual autocorrelation</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">From Table 3 (p. 104); dependent variable lncrime, 1986–2010 with 2006 imputed as 451,259. The model is lncrime_t=0.997824lncrime_{t−1}+ε_t−0.961234ε_{t−10}, with σ=0.073101 and F=29.77158.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>The level ADF statistic is −2.799791 (p=0.0732), failing to reject nonstationarity; the log statistic is −3.011850 (p=0.0480), stationary at 5%, and all Q statistics are below 36.42, supporting white noise. t-tests, F=29.77158 against a 3.74 critical value, and p-values indicate overall significance; LM p-values of 0.953766 and 0.944906 show no first- or second-order autocorrelation. For 2011 the log forecast is 12.87 with interval [12.72, 13.02], implying 387,914.3 persons and [334,368.8, 451,350.7]. Accuracy: RMSE 0.069989, MAE 0.046432, MAPE 0.364551, TIC 0.002718, BP 0.000000, VP 0.148992, CP 0.851008.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 400" width="100%" role="img" aria-label="ADF tests and 2011 ARMA forecast interval" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">A. ADF unit-root tests</text><line x1="46.0" y1="300.0" x2="400.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="46.0" y1="309.0" x2="398.0" y2="309.0" stroke="#716A5E" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="304.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">1%</text><line x1="46.0" y1="260.5" x2="398.0" y2="260.5" stroke="#153B33" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="255.5" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">5%</text><line x1="46.0" y1="237.3" x2="398.0" y2="237.3" stroke="#716A5E" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4 4" opacity="0.8"/><text x="398.0" y="232.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="500" text-anchor="end">10%</text><rect x="110.0" y="248.0" width="62.0" height="78.0" rx="0" fill="#C9482F" stroke="#C9482F" stroke-width="0" opacity="0.86" /><text x="141.0" y="240.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">-2.800</text><text x="141.0" y="344.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">level</text><text x="141.0" y="358.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" text-anchor="middle">p = 0.073</text><rect x="210.0" y="261.8" width="62.0" height="64.2" rx="0" fill="#153B33" stroke="#153B33" stroke-width="0" opacity="0.86" /><text x="241.0" y="253.8" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">-3.012</text><text x="241.0" y="344.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">lncrime</text><text x="241.0" y="358.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" text-anchor="middle">p = 0.048</text><text x="398.0" y="388.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" font-weight="500" text-anchor="end">Critical values: </text><text x="460.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">B. Forecast for 2011 property-crime arrests</text><line x1="500.0" y1="196.0" x2="820.0" y2="196.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="500.0" y1="196.0" x2="500.0" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="500.0" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">300k</text><line x1="594.1" y1="196.0" x2="594.1" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="594.1" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">350k</text><line x1="688.2" y1="196.0" x2="688.2" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="688.2" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">400k</text><line x1="782.4" y1="196.0" x2="782.4" y2="202.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="782.4" y="220.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">450k</text><rect x="564.7" y="156.0" width="220.2" height="80.0" rx="3" fill="#C9482F" stroke="none" stroke-width="0" opacity="0.12" /><line x1="564.7" y1="196.0" x2="784.9" y2="196.0" stroke="#C9482F" stroke-width="7" stroke-linecap="round" opacity="0.55"/><line x1="564.7" y1="184.0" x2="564.7" y2="208.0" stroke="#C9482F" stroke-width="1.8" stroke-linecap="butt"/><line x1="784.9" y1="184.0" x2="784.9" y2="208.0" stroke="#C9482F" stroke-width="1.8" stroke-linecap="butt"/><circle cx="665.5" cy="196.0" r="8" fill="#C9482F" stroke="#F6F0E4" stroke-width="2"/><text x="665.5" y="136.0" fill="#171512" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" text-anchor="middle">387,914 persons</text><text x="665.5" y="154.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500" text-anchor="middle">point forecast</text><text x="562.7" y="234.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="500" text-anchor="end">334,369</text><text x="786.9" y="234.0" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="500">451,351</text><text x="660.0" y="256.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500" text-anchor="middle">95% forecast interval (±2 SE); log scale 12.87 [12.72, 13.02]</text><line x1="460.0" y1="342.0" x2="832.0" y2="342.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt"/><text x="470.0" y="370.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">ARMA(1,10)</text><text x="570.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">R²</text><text x="570.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.8563</text><text x="662.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">LM(1) p</text><text x="662.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.954</text><text x="754.0" y="362.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500">LM(2) p</text><text x="754.0" y="378.0" fill="#171512" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">0.945</text><text x="830.0" y="44.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.2" font-weight="500" text-anchor="end">Sample: 1986–2010</text></svg></div>
+                <figcaption><span class="fig-caption-text">ADF tests and the 2011 forecast: the log series is stationary at 5%; the point forecast is 387,914 arrests with a 95% interval of [334,369, 451,351].</span><span class="fig-source">Redrawn from Figures 3–4 (p. 105) and Tables 1–3.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The paper applies ARMA to short-term forecasting of property-crime counts, showing that such data are trending, cyclical, and predictable rather than chaotic. When relevant regressors are hard to find and regression forecasts deteriorate over longer horizons, a univariate time-series model offers an operational alternative and a quantitative reference for setting crime-control targets and allocating police and judicial resources. Innovations include the long yearbook series, outlier detection, multiple imputation, and strict white-noise and model selection tests. Limits are the 25 observations, one-year static horizon, an interval about ±58,000 wide, and no socioeconomic covariates, so long-run forecasting remains limited.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">屈茂辉, &amp; 郝士铭. (2013). Predicting the Number of Property Crimes in China Based on ARMA Model. Chinese Criminal Science, 2013(4), 100–106.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p13-qu-hao-2013-arma-property-crime.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p12-macro-property-crime.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.12</span><span class="next-title" data-lang="zh">宏观经济因素与财产类犯罪的相关性——基于1986～2010年的数据</span><span class="next-title" data-lang="en">Macroeconomic Factors and Property Crime in China——An Empirical Research Based on 1986-2010 Data</span></a><a class="next-card next-card--next" href="p14-drunk-driving.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.14</span><span class="next-title" data-lang="zh">论“醉驾入刑”的数理依据</span><span class="next-title" data-lang="en">On the Mathematical Rationale for Criminalizing Drunk Driving</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

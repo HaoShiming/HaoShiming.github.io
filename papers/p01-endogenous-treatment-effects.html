@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls｜论文导读</title>
+  <meta name="description" content="P.01 论文导读：本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html">
+  <meta property="og:title" content="P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls｜论文导读">
+  <meta property="og:description" content="P.01 论文导读：本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls｜论文导读">
+  <meta name="twitter:description" content="P.01 论文导读：本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html#webpage","url":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html","name":"P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls｜论文导读","description":"P.01 论文导读：本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html#article","headline":"Estimating endogenous treatments effects under long-range dependency without untreated controls","name":"Estimating endogenous treatments effects under long-range dependency without untreated controls","author":[{"@type":"Person","name":"Hao, Shiming"}],"datePublished":"2026","isPartOf":{"@type":"Periodical","name":"PLOS ONE 21(6): e0347847"},"url":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html","description":"The paper identifies and estimates heterogeneous, staggered, endogenous treatment effects without untreated units or instruments by combining a common proximal variable, conditional mean symmetry, and long-range-dependence-robust inference.","inLanguage":"en","mainEntityOfPage":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1371/journal.pone.0347847"},"sameAs":"https://doi.org/10.1371/journal.pone.0347847","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls","item":"https://haoshiming.github.io/papers/p01-endogenous-treatment-effects.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls｜论文导读" data-title-en="P.01 · Estimating endogenous treatments effects under long-range dependency without untreated controls | Paper Companion" data-desc-zh="P.01 论文导读：本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。" data-desc-en="P.01 paper companion: The paper identifies and estimates heterogeneous, staggered, endogenous treatment effects without untreated units or instruments by combining a common proximal variable, conditional mean symmetry, and long-range-dependence-robust inference.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.01</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.01</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">英文论文</span><span data-lang="en">English article</span></span>
+              </div>
+              <h1 class="essay-title essay-title--foreign reveal"><span data-lang="zh">Estimating endogenous treatments effects under long-range dependency without untreated controls</span><span data-lang="en">Estimating endogenous treatments effects under long-range dependency without untreated controls</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">Hao, Shiming</span><span data-lang="en">Hao, Shiming</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">PLOS ONE 21(6): e0347847</span><span data-lang="en">PLOS ONE 21(6): e0347847</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p01-hao-2026-endogenous-treatment-effects.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="https://doi.org/10.1371/journal.pone.0347847" target="_blank" rel="noopener noreferrer">DOI <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.01</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Journal</dt><dd>PLOS ONE 21(6): e0347847</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">JCR Q2</span><span data-lang="en">JCR Q2</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">英文</span><span data-lang="en">English</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">因果推断</span><span data-lang="en">Causal inference</span></dd></div>
+                <div><dt>PDF</dt><dd>34 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p01-hao-2026-endogenous-treatment-effects.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">本文在无未处理单位、无可用工具变量且结果存在长程依赖时，利用共同代理变量与条件均值对称性识别并估计交错采纳的异质处理效应。</p>
+            <p data-lang="en">The paper identifies and estimates heterogeneous, staggered, endogenous treatment effects without untreated units or instruments by combining a common proximal variable, conditional mean symmetry, and long-range-dependence-robust inference.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>政策评估常依赖未处理单位与平稳性假设，但在全民政策、处理变量内生且交错采纳的情形下，双重固定效应、双重差分与合成控制均难以适用。现有文献或只处理异质性，或依赖可疑对照，尚不能同时应对无对照、无工具变量、双向异质、非平稳结果与长程依赖等难题；中国2003年单方离婚改革覆盖全部省级地区，正是此类评估困境的典型场景。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>识别层面，文章在Neyman–Rubin潜在结果框架下提出共同代理变量（CP）与条件均值对称性（CMS）：CP与不可观测混杂高度相关且独立于误差，CMS要求投影后的处理前、后子区间条件均值相等，并与弱指数限制及匹配条件相联系。估计上采用二阶Bernstein展开和两阶段辅助回归，再以前向逐点步骤分离两个处理；推断用随机子区间自助法与频率变换估计Hurst参数。实证使用1990—2010年30个省级地区离婚数据、人均GDP和Chow检验识别的结构变化。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>基准面板模型为 y_it=S_itβ_it+W_itη_it+D_itξ_it+X_itα_it+Z_itν_it+μ_i+μ_t+ε_it，处理项与误差相关且S、D交错进入。识别时先利用共同代理变量与条件均值对称性，把结果与处理对共同代理变量作二阶Bernstein展开，如 y(t)=ρ_y2ψ_t^2+ρ_y1ψ_t+ρ_y0，再借辅助回归拟合值差分消去混杂项，逐步分离β与ξ。逐点估计的渐近分布为分数布朗运动；自助子区间序列保留长记忆，经Hermite秩与Hurst参数归一化后构造置信区间。</p>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>模拟中，H=0.70、N=5、T=500时，所提θ_ATT,1与θ_ATT,2的平均偏误分别为0.142和0.140，均方误差为0.021和0.018，明显低于TWFE的0.843与0.710；95%置信区间覆盖率多在0.842—0.962之间，短面板与弱CP下估计仍较稳健，无效CP则使偏误上升。上述比较显示所提方法在偏误上优势明显。中国实证中，Chow检验显示1996—1999年存在结构变化，使离婚对数平均减少约3.32万对，2003年改革使其增加约4.48万对；忽略结构变化会污染政策效应判断。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">长程依赖模拟中主要估计量的平均偏误与均方误差</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="长程依赖模拟中主要估计量的平均偏误与均方误差">
+                  <table class="essay-table">
+                    <thead><tr><th>估计量</th><th>T=100：平均偏误（MSE）</th><th>T=300：平均偏误（MSE）</th><th>T=500：平均偏误（MSE）</th></tr></thead>
+                    <tbody><tr><td>所提 θ_ATT,1（无未处理单位）</td><td>0.428（0.211）</td><td>0.291（0.094）</td><td>0.142（0.021）</td></tr><tr><td>所提 θ_ATT,2（无未处理单位）</td><td>0.585（0.429）</td><td>0.361（0.165）</td><td>0.140（0.018）</td></tr><tr><td>TWFE（双向固定效应）</td><td>1.874（3.838）</td><td>0.914（1.306）</td><td>0.843（0.710）</td></tr><tr><td>交错DID（结局回归估计量）</td><td>0.552（0.341）</td><td>0.494（0.260）</td><td>0.598（0.371）</td></tr><tr><td>处理前后均值比较</td><td>15.020（22.632）</td><td>13.020（16.423）</td><td>5.506（30.35）</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">来源：论文表2（第25页）。基于1000次模拟，N=5、H=0.70；单元格为平均偏误（MSE）。交错DID的结局回归、逆概率加权和双重稳健版本在此设定下报告相同数值。</p>
+              </div>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 430" width="100%" role="img" aria-label="Average bias of estimators under long-range dependence" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="364.0" x2="818.0" y2="364.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt"/><text x="66.0" y="367.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.0</text><line x1="76.0" y1="287.5" x2="818.0" y2="287.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="291.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.5</text><line x1="76.0" y1="211.0" x2="818.0" y2="211.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="214.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1.0</text><line x1="76.0" y1="134.5" x2="818.0" y2="134.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="138.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1.5</text><line x1="76.0" y1="58.0" x2="818.0" y2="58.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="61.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">2.0</text><text x="21.0" y="211.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 21 211.0)">平均偏误</text><text x="150.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 100</text><text x="430.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 300</text><text x="710.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 500</text><text x="447.0" y="416.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">样本长度 T</text><path d="M150.0 77.3 L430.0 224.2 L710.0 235.0" fill="none" stroke="#716A5E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><polygon points="150.0,71.3 156.0,77.3 150.0,83.3 144.0,77.3" fill="#716A5E"/><polygon points="430.0,218.2 436.0,224.2 430.0,230.2 424.0,224.2" fill="#716A5E"/><polygon points="710.0,229.0 716.0,235.0 710.0,241.0 704.0,235.0" fill="#716A5E"/><path d="M150.0 279.5 L430.0 288.4 L710.0 272.5" fill="none" stroke="#7E9A83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/><polygon points="150.0,273.9 144.6,283.9 155.4,283.9" fill="#7E9A83"/><polygon points="430.0,282.8 424.6,292.8 435.4,292.8" fill="#7E9A83"/><polygon points="710.0,266.9 704.6,276.9 715.4,276.9" fill="#7E9A83"/><path d="M150.0 274.5 L430.0 308.8 L710.0 342.6" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150.0" cy="274.5" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><circle cx="430.0" cy="308.8" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><circle cx="710.0" cy="342.6" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><path d="M150.0 298.5 L430.0 319.5 L710.0 342.3" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="145.2" y="293.7" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><rect x="425.2" y="314.7" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><rect x="705.2" y="337.5" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><line x1="732.0" y1="318.3" x2="798.0" y2="290.3" stroke="#C9482F" stroke-width="1" stroke-linecap="butt"/><text x="804.0" y="290.3" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">θ_ATT,1: 0.142</text><text x="804.0" y="306.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">vs TWFE 0.843</text><line x1="92.0" y1="28.0" x2="116.0" y2="28.0" stroke="#716A5E" stroke-width="2.0" stroke-linecap="butt" stroke-dasharray="6 4"/><circle cx="104.0" cy="28.0" r="4" fill="#716A5E" stroke="none" stroke-width="0"/><text x="113.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">TWFE</text><line x1="257.0" y1="28.0" x2="281.0" y2="28.0" stroke="#7E9A83" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="2 3"/><polygon points="269.0,23.5 273.0,31.5 265.0,31.5" fill="#7E9A83"/><text x="278.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">交错 DID</text><line x1="422.0" y1="28.0" x2="446.0" y2="28.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><circle cx="434.0" cy="28.0" r="4" fill="#153B33" stroke="none" stroke-width="0"/><text x="443.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">所提 θ_ATT,2</text><line x1="587.0" y1="28.0" x2="611.0" y2="28.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><circle cx="599.0" cy="28.0" r="4" fill="#C9482F" stroke="none" stroke-width="0"/><text x="617.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">所提 θ_ATT,1</text></svg></div>
+                <figcaption><span class="fig-caption-text">长程依赖下的估计偏误：所提 θ_ATT,1 与 θ_ATT,2 随样本长度迅速下降，TWFE 与交错 DID 仍保持较大偏误。</span><span class="fig-source">根据论文表 2（第 25 页）重绘；H = 0.70，N = 5，1,000 次模拟。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>文章的贡献在于把无未处理单位、多个内生且交错采纳的处理、双向异质性与长程依赖纳入同一识别和估计框架，将CMS与弱指数限制、匹配条件及结构变化区分联系起来，给出分数布朗运动渐近理论与可用的开源R包endoLTE。局限是CMS仍需经济情境判断、CP为单变量且选择带有主观性、无效CP会带来偏误，短样本覆盖率可能偏低；实证中的结构变化识别也影响政策效应解释。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">Hao, Shiming. (2026). Estimating endogenous treatments effects under long-range dependency without untreated controls. PLOS ONE, 21(6), e0347847. https://doi.org/10.1371/journal.pone.0347847</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p01-hao-2026-endogenous-treatment-effects.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>Policy evaluation typically relies on untreated units and stationarity, yet nationwide reforms often leave no valid comparison group, while treatments are endogenous, staggered, and heterogeneous across units and time. Existing methods address heterogeneity or select comparison units but do not jointly handle absent controls, unavailable instruments, two-way heterogeneity, nonstationary outcomes, and long-range dependence. China's 2003 unilateral divorce reform, implemented across all provinces, illustrates this identification dilemma and motivates a method that separates treatment effects from pre-existing structural changes without untreated controls.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>Identification uses the Neyman–Rubin potential-outcome framework. A common proximal variable, correlated with unobserved confounders and independent of the error, underpins a conditional mean symmetry (CMS) condition that equates projected pre- and post-treatment subinterval means and links to weak index restrictions and matching. Estimation combines second-order Bernstein expansions with a two-step auxiliary regression and forward pointwise recursion; inference uses random-subinterval bootstrap and a change-of-frequency Hurst estimator. Simulations set H=0.70 with T=100, 300, 500 and N=5. The application uses annual divorce data for 30 Chinese provinces from 1990 to 2010, GDP per capita, and Chow-test-detected structural breaks.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>The panel model expresses outcome y_it as additive contributions of treatments S_it and D_it, their unobserved confounders W_it and X_it, exogenous controls Z_it, unit and time fixed effects, and an error correlated with the treatments. Outcomes and treatments are projected on a common proximal variable through second-order Bernstein polynomials, y(t)=ρ_y2 ψ_t^2+ρ_y1 ψ_t+ρ_y0. An auxiliary OLS fit plus two-step subtraction recovers β and ξ, extended by forward pointwise recursion for time-varying effects. Pointwise estimators converge to fractional Brownian motion; a subinterval bootstrap with Hermite-rank normalization and a change-of-frequency Hurst estimator provides inference.</p>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>In simulations with H=0.70, N=5, and T=500, the proposed θ_ATT,1 and θ_ATT,2 estimators have average biases of 0.142 and 0.140 and MSEs of 0.021 and 0.018, well below TWFE's 0.843 bias and 0.710 MSE; 95% coverage mostly ranges from 0.842 to 0.962. Estimates remain robust to weak proximal variables, whereas invalid ones increase bias. In China, Chow-detected structural changes around 1996–1999 reduce divorces by about 33,240 couples on average, while the 2003 reform raises divorces by about 44,780 couples; ignoring structural changes contaminates policy-effect conclusions.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Average bias and MSE of main estimators under long-range dependence</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Average bias and MSE of main estimators under long-range dependence">
+                  <table class="essay-table">
+                    <thead><tr><th>Estimator</th><th>T=100: Avg. bias (MSE)</th><th>T=300: Avg. bias (MSE)</th><th>T=500: Avg. bias (MSE)</th></tr></thead>
+                    <tbody><tr><td>Proposed θ_ATT,1 (no untreated units)</td><td>0.428 (0.211)</td><td>0.291 (0.094)</td><td>0.142 (0.021)</td></tr><tr><td>Proposed θ_ATT,2 (no untreated units)</td><td>0.585 (0.429)</td><td>0.361 (0.165)</td><td>0.140 (0.018)</td></tr><tr><td>TWFE (two-way fixed effects)</td><td>1.874 (3.838)</td><td>0.914 (1.306)</td><td>0.843 (0.710)</td></tr><tr><td>Staggered DID (outcome-regression estimator)</td><td>0.552 (0.341)</td><td>0.494 (0.260)</td><td>0.598 (0.371)</td></tr><tr><td>Before-after mean comparison</td><td>15.020 (22.632)</td><td>13.020 (16.423)</td><td>5.506 (30.35)</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">Source: Table 2 (p. 25). Based on 1,000 simulations with N=5 and H=0.70; cells report average bias (MSE). The outcome-regression, inverse-probability-weighting, and doubly robust staggered-DID versions report identical values in this setting.</p>
+              </div>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 430" width="100%" role="img" aria-label="Average bias of estimators under long-range dependence" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="364.0" x2="818.0" y2="364.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt"/><text x="66.0" y="367.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.0</text><line x1="76.0" y1="287.5" x2="818.0" y2="287.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="291.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.5</text><line x1="76.0" y1="211.0" x2="818.0" y2="211.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="214.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1.0</text><line x1="76.0" y1="134.5" x2="818.0" y2="134.5" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="138.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1.5</text><line x1="76.0" y1="58.0" x2="818.0" y2="58.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="61.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">2.0</text><text x="21.0" y="211.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 21 211.0)">Average bias</text><text x="150.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 100</text><text x="430.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 300</text><text x="710.0" y="392.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">T = 500</text><text x="447.0" y="416.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Sample length T</text><path d="M150.0 77.3 L430.0 224.2 L710.0 235.0" fill="none" stroke="#716A5E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><polygon points="150.0,71.3 156.0,77.3 150.0,83.3 144.0,77.3" fill="#716A5E"/><polygon points="430.0,218.2 436.0,224.2 430.0,230.2 424.0,224.2" fill="#716A5E"/><polygon points="710.0,229.0 716.0,235.0 710.0,241.0 704.0,235.0" fill="#716A5E"/><path d="M150.0 279.5 L430.0 288.4 L710.0 272.5" fill="none" stroke="#7E9A83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/><polygon points="150.0,273.9 144.6,283.9 155.4,283.9" fill="#7E9A83"/><polygon points="430.0,282.8 424.6,292.8 435.4,292.8" fill="#7E9A83"/><polygon points="710.0,266.9 704.6,276.9 715.4,276.9" fill="#7E9A83"/><path d="M150.0 274.5 L430.0 308.8 L710.0 342.6" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150.0" cy="274.5" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><circle cx="430.0" cy="308.8" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><circle cx="710.0" cy="342.6" r="5.2" fill="#F6F0E4" stroke="#153B33" stroke-width="2.2"/><path d="M150.0 298.5 L430.0 319.5 L710.0 342.3" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="145.2" y="293.7" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><rect x="425.2" y="314.7" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><rect x="705.2" y="337.5" width="9.6" height="9.6" rx="0" fill="#C9482F" stroke="none" stroke-width="0" /><line x1="732.0" y1="318.3" x2="798.0" y2="290.3" stroke="#C9482F" stroke-width="1" stroke-linecap="butt"/><text x="804.0" y="290.3" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">θ_ATT,1: 0.142</text><text x="804.0" y="306.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">vs TWFE 0.843</text><line x1="92.0" y1="28.0" x2="116.0" y2="28.0" stroke="#716A5E" stroke-width="2.0" stroke-linecap="butt" stroke-dasharray="6 4"/><circle cx="104.0" cy="28.0" r="4" fill="#716A5E" stroke="none" stroke-width="0"/><text x="113.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">TWFE</text><line x1="252.0" y1="28.0" x2="276.0" y2="28.0" stroke="#7E9A83" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="2 3"/><polygon points="264.0,23.5 268.0,31.5 260.0,31.5" fill="#7E9A83"/><text x="273.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">Staggered DID</text><line x1="412.0" y1="28.0" x2="436.0" y2="28.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><circle cx="424.0" cy="28.0" r="4" fill="#153B33" stroke="none" stroke-width="0"/><text x="433.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">Proposed θ_ATT,2</text><line x1="572.0" y1="28.0" x2="596.0" y2="28.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><circle cx="584.0" cy="28.0" r="4" fill="#C9482F" stroke="none" stroke-width="0"/><text x="602.0" y="32.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="550">Proposed θ_ATT,1</text></svg></div>
+                <figcaption><span class="fig-caption-text">Average bias under long-range dependence: the proposed θ_ATT,1 and θ_ATT,2 fall rapidly with T, while TWFE and staggered DID remain biased.</span><span class="fig-source">Redrawn from Table 2 (p. 25); H = 0.70, N = 5, 1,000 simulations.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The main contribution is a unified identification and estimation framework for multiple endogenous, staggered, heterogeneous treatments when untreated units and instruments are unavailable, allowing nonstationary outcomes with long-range dependence. It connects CMS to weak index restrictions and matching, distinguishes treatment effects from structural changes, derives fractional-Brownian-motion asymptotics, and releases the open-source R package endoLTE. Caveats remain: CMS requires contextual justification, the proximal variable is univariate and somewhat subjective, invalid proximal variables bias estimates, small-sample coverage can fall short, and empirical structural-break detection shapes interpretation.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">Hao, Shiming. (2026). Estimating endogenous treatments effects under long-range dependency without untreated controls. PLOS ONE, 21(6), e0347847. https://doi.org/10.1371/journal.pone.0347847</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p01-hao-2026-endogenous-treatment-effects.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--next" href="p02-geometric-polarisation.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.02</span><span class="next-title" data-lang="zh">Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition</span><span class="next-title" data-lang="en">Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

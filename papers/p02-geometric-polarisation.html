@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition｜论文导读</title>
+  <meta name="description" content="P.02 论文导读：论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p02-geometric-polarisation.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p02-geometric-polarisation.html">
+  <meta property="og:title" content="P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition｜论文导读">
+  <meta property="og:description" content="P.02 论文导读：论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition｜论文导读">
+  <meta name="twitter:description" content="P.02 论文导读：论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html#webpage","url":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html","name":"P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition｜论文导读","description":"P.02 论文导读：论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html#article","headline":"Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition","name":"Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition","author":[{"@type":"Person","name":"Peng, Jiahui"},{"@type":"Person","name":"Hao, Shiming"},{"@type":"Person","name":"Lu, Yijun"},{"@type":"Person","name":"Yang, Yuxiao"}],"datePublished":"2026","isPartOf":{"@type":"Periodical","name":"Discrete Dynamics in Nature and Society (2026)"},"url":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html","description":"Using AI-shifted random geometric graphs and graphon limits, the paper formalizes geometric polarisation and proves a double-percolation transition and a critical shift of social mobility from a fluid to a frozen phase.","inLanguage":"en","mainEntityOfPage":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1155/ddns/6734211"},"sameAs":"https://doi.org/10.1155/ddns/6734211","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition","item":"https://haoshiming.github.io/papers/p02-geometric-polarisation.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition｜论文导读" data-title-en="P.02 · Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition | Paper Companion" data-desc-zh="P.02 论文导读：论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。" data-desc-en="P.02 paper companion: Using AI-shifted random geometric graphs and graphon limits, the paper formalizes geometric polarisation and proves a double-percolation transition and a critical shift of social mobility from a fluid to a frozen phase.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.02</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.02</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">英文论文</span><span data-lang="en">English article</span></span>
+              </div>
+              <h1 class="essay-title essay-title--foreign reveal"><span data-lang="zh">Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition</span><span data-lang="en">Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">Peng, Jiahui<sup class="mk">†</sup>, Hao, Shiming<sup class="mk">*</sup>, Lu, Yijun<sup class="mk">‡</sup>, Yang, Yuxiao<sup class="mk">‡</sup></span><span data-lang="en">Peng, Jiahui<sup class="mk">†</sup>, Hao, Shiming<sup class="mk">*</sup>, Lu, Yijun<sup class="mk">‡</sup>, Yang, Yuxiao<sup class="mk">‡</sup></span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp.</span><span data-lang="en">Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp.</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p02-peng-2026-geometric-polarisation.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="https://doi.org/10.1155/ddns/6734211" target="_blank" rel="noopener noreferrer">DOI <span class="btn-arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.02</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2026</dd></div>
+                <div><dt>Journal</dt><dd>Discrete Dynamics in Nature and Society (2026)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">JCR Q3</span><span data-lang="en">JCR Q3</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">英文</span><span data-lang="en">English</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">计算社会科学</span><span data-lang="en">Computational social science</span></dd></div>
+                <div><dt>PDF</dt><dd>29 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p02-peng-2026-geometric-polarisation.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">论文用带AI位移因子的随机几何图与图极限刻画“几何极化”，证明双重渗流、AI graphon的谱性质以及社会流动性由流动相向冻结相的临界转变。</p>
+            <p data-lang="en">Using AI-shifted random geometric graphs and graphon limits, the paper formalizes geometric polarisation and proves a double-percolation transition and a critical shift of social mobility from a fluid to a frozen phase.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>人工智能扩散被视为加重不平等，但现有研究多停留在技能差距、数字鸿沟或个体劳动市场效应的统计描述，忽略技术冲击会改变社交连接的生成规则与潜在社会空间的几何结构。若高AI个体有效连接半径扩张、低AI个体局部收缩，连通性如何重组、整体网络是否分裂、社会流动性何时骤降，以及政策干预为何失效，都缺少可检验、可计算的网络层面理论；这正是本文要回答的问题。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>文章先构造AI随机几何图：个体位于潜在空间，AI能力α∈[0,1]经单调位移h(α)与放大系数κ改变有效半径，连线概率取决于双方AI能力的几何平均；据此推导双群体渗流判据，并过渡到AI graphon及其谱。随后用图子平均场动力学、弗雷德林–温策尔势垒与网络博弈分析流动性和干预。经验部分用GHArchive单小时数据（完整小时153619条事件用于统计，前10万条用于图示）构建148节点、88条边的GitHub协作网，并以2019—2025年月度面板、广义合成控制、倾向得分匹配和双重差分考察Copilot冲击。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>模型把每个个体置于潜在社会空间，AI能力越高，其有效连接半径越大，并以概率 P(i∼j)=1{‖X_i−X_j‖≤r·exp[κ(h(α_i)+h(α_j))/2]} 连边，得到渗流参数 λ̃=n r^d E[e^{dκh(α)}]。转到graphon 极限，核为 W_A(x,y)=E[G(‖x−y‖/r·e^{κ(h_i+h_j)/2})]，并用极化指数 Π(W)=∬|W−W̄|/{2W̄(1−W̄)} 度量分布不平等，其中Π越大表示连接概率分布越不均匀。均值场方程 ∂_tm(θ)=−δm+η+β(θ)∫W_A m 线性化后，均匀态失稳当且仅当加权谱半径达到δ，对应临界Π_c；临界点附近势垒按(Π−Π_c)^{3/2}缩放，流动性按t^{-1/2}衰减。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">FFT结构算子与显式稠密矩阵的计算可扩展性</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="FFT结构算子与显式稠密矩阵的计算可扩展性">
+                  <table class="essay-table">
+                    <thead><tr><th>网格尺寸 m；算子维度 N=m²</th><th>结构FFT矩阵向量积（毫秒）</th><th>显式稠密矩阵向量积（毫秒）</th><th>稠密特征求解器（秒）</th><th>显式矩阵内存</th></tr></thead>
+                    <tbody><tr><td>m=16；N=256</td><td>0.020</td><td>0.003</td><td>0.003</td><td>1 MB</td></tr><tr><td>m=32；N=1024</td><td>0.026</td><td>0.074</td><td>0.071</td><td>8 MB</td></tr><tr><td>m=48；N=2304</td><td>0.042</td><td>0.764</td><td>0.678</td><td>42 MB</td></tr><tr><td>m=96；N=9216</td><td>0.113</td><td>不可行</td><td>不可行</td><td>679 MB</td></tr><tr><td>m=128；N=16384</td><td>0.261</td><td>不可行</td><td>不可行</td><td>2.1 GB</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">来源：论文表4（第24页）。“不可行”指显式矩阵超出可用内存；N=256时稠密矩阵向量积略快，但随维度增大，一次结构FFT应用在N=2304时比显式稠密应用快约18倍，且在N=16384时仍仅需0.261毫秒。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>理论上有 Λ=Λ_H+Λ_L，当Λ_H&gt;λ_c&gt;Λ_L时高AI群体内部渗流而低AI群体内部崩塌，但低AI并未完全断开；半连通状态下归一化流动性上界为3K log n/n^{1/2}→0，而混合态趋近1/3。当Π明显超过Π_c，系统失稳并出现双稳冻结。硬阈值核在无AI异质性时即可出现负特征值。Copilot准实验中，对数度中心性ATT为0.337（SE=0.123，p=0.006，约增40%），跨群体边比例ATT仅0.002（p=0.791）；控制组流动性下降3.000，处理组交互项为2.717，净效应−0.283。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 440" width="100%" role="img" aria-label="Log-log scaling of structured FFT operator versus explicit dense matrix" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="92.0" y1="352.0" x2="782.0" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="355.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.001</text><text x="792.0" y="355.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.001</text><line x1="92.0" y1="280.0" x2="782.0" y2="280.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="283.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.01</text><text x="792.0" y="283.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.01</text><line x1="92.0" y1="208.0" x2="782.0" y2="208.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="211.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.1</text><text x="792.0" y="211.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.1</text><line x1="92.0" y1="136.0" x2="782.0" y2="136.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="139.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1</text><text x="792.0" y="139.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">1</text><line x1="92.0" y1="64.0" x2="782.0" y2="64.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="67.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">10</text><text x="792.0" y="67.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">10</text><text x="28.0" y="208.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 28 208.0)">每次算子应用的耗时（毫秒，对数）</text><line x1="129.9" y1="352.0" x2="129.9" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="129.9" y1="64.0" x2="129.9" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="129.9" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">256</text><line x1="342.4" y1="352.0" x2="342.4" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="342.4" y1="64.0" x2="342.4" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="342.4" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">1024</text><line x1="466.8" y1="352.0" x2="466.8" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="466.8" y1="64.0" x2="466.8" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="466.8" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">2304</text><line x1="679.3" y1="352.0" x2="679.3" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="679.3" y1="64.0" x2="679.3" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="679.3" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">9216</text><line x1="767.6" y1="352.0" x2="767.6" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="767.6" y1="64.0" x2="767.6" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="767.6" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">16384</text><text x="437.0" y="396.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">结构算子维度 N = m²（对数轴）</text><text x="92.0" y="402.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500">显式稠密矩阵内存</text><text x="129.9" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">1 MB</text><text x="342.4" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">8 MB</text><text x="466.8" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">42 MB</text><text x="679.3" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">679 MB</text><text x="767.6" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">2.1 GB</text><path d="M129.9 258.3 L342.4 250.1 L466.8 235.1 L679.3 204.2 L767.6 178.0" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129.9" cy="258.3" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="342.4" cy="250.1" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="466.8" cy="235.1" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="679.3" cy="204.2" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="767.6" cy="178.0" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><path d="M129.9 317.6 L342.4 217.4 L466.8 144.4" fill="none" stroke="#153B33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><rect x="125.3" y="313.0" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="337.8" y="212.8" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="462.2" y="139.8" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><text x="480.8" y="207.8" fill="#C9482F" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600">18×</text><text x="480.8" y="222.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">0.764 ms → 0.042 ms</text><text x="623.4" y="229.7" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="500" text-anchor="middle">显式稠密矩阵不可行</text><text x="623.4" y="251.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="500" text-anchor="middle">N ≥ 4096 · N=16384 时需 2.1 GB</text><line x1="92.0" y1="34.0" x2="116.0" y2="34.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><circle cx="104.0" cy="34.0" r="4.2" fill="#C9482F" stroke="none" stroke-width="0"/><text x="124.0" y="38.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600">结构 FFT 算子</text><line x1="302.0" y1="34.0" x2="326.0" y2="34.0" stroke="#153B33" stroke-width="2.2" stroke-linecap="butt" stroke-dasharray="7 5"/><rect x="310.0" y="30.0" width="8.0" height="8.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><text x="334.0" y="38.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600">显式稠密矩阵</text></svg></div>
+                <figcaption><span class="fig-caption-text">结构 FFT 算子与显式稠密矩阵的计算可扩展性（双对数坐标，点下方为内存占用）：N = 2304 时相差约 18 倍，N ≥ 9216 时显式矩阵已不可行。</span><span class="fig-source">根据论文表 4（第 24 页）重绘。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>文章提出几何极化概念，把AI能力内生化于连接半径，连接随机几何图、graphon 极限与谱理论，证明双重渗流、AI不平等冻结定理、干预低效的二次下界及个体理性偏离社会最优的条件，并提供O(N log N)的FFT谱算法与早期预警指标。局限是潜在空间静态、博弈为完全信息、经验部分仅为关键词代理和小时窗示意；四小时校准只是一致性检验，硬阈值核的半正定性破缺也不能归因于AI本身。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">Peng, Jiahui, Hao, Shiming, Lu, Yijun, &amp; Yang, Yuxiao. (2026). Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition. Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp. https://doi.org/10.1155/ddns/6734211</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p02-peng-2026-geometric-polarisation.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>AI diffusion is widely linked to inequality, but existing work mainly documents skill gaps, digital divides, or individual labour-market effects while treating the network as fixed. It leaves unmodelled how technology changes the connection rule itself: if high-AI individuals gain longer effective reach while low-AI individuals remain locally confined, how connectivity reorganizes, whether the network fragments, when social mobility collapses, and why interventions fail all lack a testable, computable network-level theory. The paper addresses this gap.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>The paper builds an AI random geometric graph in which individuals occupy a latent space and AI ability α∈[0,1] scales effective radius through a monotone shift h(α) and amplification κ; tie probability depends on the geometric mean of both partners' AI shifts. It derives group-specific percolation criteria, passes to an AI-graphon, and analyses mobility and games using graphon mean-field dynamics, Freidlin–Wentzell barriers, and network games. Empirically, it builds a 148-node, 88-edge GitHub graph from one GHArchive hour (153,619 events for statistics; first 100,000 for figures), then applies a 2019–2025 monthly panel, generalized synthetic control, matching, and difference-in-differences around Copilot.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>The AI random geometric graph links any two individuals i and j when ‖X_i−X_j‖≤r exp[κ(h(α_i)+h(α_j))/2], yielding percolation parameter λ̃=n r^d E[e^{dκh(α)}]. Its graphon limit is W_A(x,y)=E[G(‖x−y‖/r·exp(κ(h_i+h_j)/2))], where G is a bounded, nonincreasing connection-probability function, and polarisation is Π(W)=∬|W−W̄|/[2W̄(1−W̄)]. Linear-quadratic graphon mean-field dynamics ∂_t m(θ)=−δm(θ)+η(α(θ))+β(θ)∫W_A(θ,φ)m(φ)dφ linearize to an operator whose top eigenvalue reaches δ at a critical Π_c; near it, the escape barrier scales as (Π−Π_c)^{3/2} and critical mobility decays as t^{−1/2}.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Computational scalability of the structured FFT operator versus the explicit dense matrix</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Computational scalability of the structured FFT operator versus the explicit dense matrix">
+                  <table class="essay-table">
+                    <thead><tr><th>Grid m; operator dimension N=m²</th><th>Structured FFT mat-vec (ms)</th><th>Explicit dense mat-vec (ms)</th><th>Dense eigensolver (s)</th><th>Explicit matrix memory</th></tr></thead>
+                    <tbody><tr><td>m=16; N=256</td><td>0.020</td><td>0.003</td><td>0.003</td><td>1 MB</td></tr><tr><td>m=32; N=1024</td><td>0.026</td><td>0.074</td><td>0.071</td><td>8 MB</td></tr><tr><td>m=48; N=2304</td><td>0.042</td><td>0.764</td><td>0.678</td><td>42 MB</td></tr><tr><td>m=96; N=9216</td><td>0.113</td><td>Infeasible</td><td>Infeasible</td><td>679 MB</td></tr><tr><td>m=128; N=16384</td><td>0.261</td><td>Infeasible</td><td>Infeasible</td><td>2.1 GB</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">Source: Table 4 (p. 24). 'Infeasible' means the explicit matrix exceeds available memory. At N=256 the dense matrix–vector product is marginally faster, but as dimension grows, the structured FFT application is about 18 times faster at N=2304 and still takes only 0.261 ms at N=16384.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>Λ=Λ_H+Λ_L. When Λ_H&gt;λ_c&gt;Λ_L, high-AI nodes percolate internally while low-AI internal connectivity collapses, though low-AI vertices stay attached; semiconnected normalized mobility is bounded by 3K log n/n^{1/2}→0 versus 1/3 under mixing. Above Π_c, the system becomes bistable/frozen. Hard-threshold kernels already have negative eigenvalues without AI heterogeneity. Around Copilot, the log-degree ATT is 0.337 (SE 0.123, p=0.006, about 40%), and the cross-group edge-ratio ATT is 0.002 (p=0.791). Control mobility falls by 3.000, the treated×post interaction is 2.717, and the net treated effect is −0.283.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 440" width="100%" role="img" aria-label="Log-log scaling of structured FFT operator versus explicit dense matrix" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="92.0" y1="352.0" x2="782.0" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="355.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.001</text><text x="792.0" y="355.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.001</text><line x1="92.0" y1="280.0" x2="782.0" y2="280.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="283.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.01</text><text x="792.0" y="283.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.01</text><line x1="92.0" y1="208.0" x2="782.0" y2="208.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="211.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.1</text><text x="792.0" y="211.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">0.1</text><line x1="92.0" y1="136.0" x2="782.0" y2="136.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="139.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">1</text><text x="792.0" y="139.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">1</text><line x1="92.0" y1="64.0" x2="782.0" y2="64.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="82.0" y="67.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">10</text><text x="792.0" y="67.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" opacity="0.75">10</text><text x="28.0" y="208.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 28 208.0)">Time per operator application (ms, log)</text><line x1="129.9" y1="352.0" x2="129.9" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="129.9" y1="64.0" x2="129.9" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="129.9" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">256</text><line x1="342.4" y1="352.0" x2="342.4" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="342.4" y1="64.0" x2="342.4" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="342.4" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">1024</text><line x1="466.8" y1="352.0" x2="466.8" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="466.8" y1="64.0" x2="466.8" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="466.8" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">2304</text><line x1="679.3" y1="352.0" x2="679.3" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="679.3" y1="64.0" x2="679.3" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="679.3" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">9216</text><line x1="767.6" y1="352.0" x2="767.6" y2="357.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><line x1="767.6" y1="64.0" x2="767.6" y2="352.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4" opacity="0.55"/><text x="767.6" y="374.0" fill="#3A352E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="middle">16384</text><text x="437.0" y="396.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Operator dimension N = m² (log scale)</text><text x="92.0" y="402.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.5" font-weight="500">Explicit dense-matrix memory</text><text x="129.9" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">1 MB</text><text x="342.4" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">8 MB</text><text x="466.8" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">42 MB</text><text x="679.3" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">679 MB</text><text x="767.6" y="420.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="middle">2.1 GB</text><path d="M129.9 258.3 L342.4 250.1 L466.8 235.1 L679.3 204.2 L767.6 178.0" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129.9" cy="258.3" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="342.4" cy="250.1" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="466.8" cy="235.1" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="679.3" cy="204.2" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><circle cx="767.6" cy="178.0" r="5.2" fill="#C9482F" stroke="none" stroke-width="0"/><path d="M129.9 317.6 L342.4 217.4 L466.8 144.4" fill="none" stroke="#153B33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><rect x="125.3" y="313.0" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="337.8" y="212.8" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="462.2" y="139.8" width="9.2" height="9.2" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><text x="480.8" y="207.8" fill="#C9482F" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="600">18× faster</text><text x="480.8" y="222.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">0.764 ms → 0.042 ms</text><text x="623.4" y="229.7" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="500" text-anchor="middle">explicit dense matrix infeasible</text><text x="623.4" y="251.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="500" text-anchor="middle">N ≥ 4096 · 2.1 GB at N = 16384</text><line x1="92.0" y1="34.0" x2="116.0" y2="34.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><circle cx="104.0" cy="34.0" r="4.2" fill="#C9482F" stroke="none" stroke-width="0"/><text x="124.0" y="38.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600">Structured FFT operator</text><line x1="302.0" y1="34.0" x2="326.0" y2="34.0" stroke="#153B33" stroke-width="2.2" stroke-linecap="butt" stroke-dasharray="7 5"/><rect x="310.0" y="30.0" width="8.0" height="8.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><text x="334.0" y="38.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600">Explicit dense matrix</text></svg></div>
+                <figcaption><span class="fig-caption-text">Computational scalability of the structured FFT operator versus the explicit dense matrix (log–log; memory below points): about 18× faster at N = 2304, infeasible for the dense matrix at N ≥ 9216.</span><span class="fig-source">Redrawn from Table 4 (p. 24).</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The paper coins geometric polarisation, endogenises AI ability in connection radii, and links random geometric graphs, graphon limits, and spectral theory. It proves double percolation, the AI inequality freezing theorem, a quadratic lower bound on intervention inefficiency, and conditions under which Nash and social optima diverge, plus an O(N log N) FFT spectral scheme and early-warning indicators. Limitations include a static latent space, complete-information games, and merely illustrative empirical proxies over short windows; four-hour calibration is a consistency check, and hard-threshold indefiniteness is not caused by AI itself.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">Peng, Jiahui, Hao, Shiming, Lu, Yijun, &amp; Yang, Yuxiao. (2026). Geometric Polarisation: How AI Erodes Social Mobility Through a Network Phase Transition. Discrete Dynamics in Nature and Society, 2026, Article ID 6734211, 29 pp. https://doi.org/10.1155/ddns/6734211</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p02-peng-2026-geometric-polarisation.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p01-endogenous-treatment-effects.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.01</span><span class="next-title" data-lang="zh">Estimating endogenous treatments effects under long-range dependency without untreated controls</span><span class="next-title" data-lang="en">Estimating endogenous treatments effects under long-range dependency without untreated controls</span></a><a class="next-card next-card--next" href="p03-family-structure-bullying.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.03</span><span class="next-title" data-lang="zh">Family Structure and Bullying Perpetration Among Adolescents: Direct and Indirect Pathways</span><span class="next-title" data-lang="en">Family Structure and Bullying Perpetration Among Adolescents: Direct and Indirect Pathways</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

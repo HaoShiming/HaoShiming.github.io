@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.14 · 论“醉驾入刑”的数理依据｜论文导读</title>
+  <meta name="description" content="P.14 论文导读：以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p14-drunk-driving.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p14-drunk-driving.html">
+  <meta property="og:title" content="P.14 · 论“醉驾入刑”的数理依据｜论文导读">
+  <meta property="og:description" content="P.14 论文导读：以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.14 · 论“醉驾入刑”的数理依据｜论文导读">
+  <meta name="twitter:description" content="P.14 论文导读：以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p14-drunk-driving.html#webpage","url":"https://haoshiming.github.io/papers/p14-drunk-driving.html","name":"P.14 · 论“醉驾入刑”的数理依据｜论文导读","description":"P.14 论文导读：以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p14-drunk-driving.html#article","headline":"论“醉驾入刑”的数理依据","name":"论“醉驾入刑”的数理依据","author":[{"@type":"Person","name":"Hao, Shiming"}],"datePublished":"2012","isPartOf":{"@type":"Periodical","name":"Chinese Legal Expo (Mid-month Issue) 2012(10)"},"url":"https://haoshiming.github.io/papers/p14-drunk-driving.html","description":"以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。","inLanguage":"zh-CN","mainEntityOfPage":"https://haoshiming.github.io/papers/p14-drunk-driving.html","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.14 · On the Mathematical Rationale for Criminalizing Drunk Driving","item":"https://haoshiming.github.io/papers/p14-drunk-driving.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.14 · 论“醉驾入刑”的数理依据｜论文导读" data-title-en="P.14 · On the Mathematical Rationale for Criminalizing Drunk Driving | Paper Companion" data-desc-zh="P.14 论文导读：以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。" data-desc-en="P.14 paper companion: Elasticity, Nash equilibrium and expected elasticity are deployed to argue that all drunk driving, not only serious cases, should be criminalised.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.14</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.14</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">中文论文</span><span data-lang="en">Chinese article</span></span>
+              </div>
+              <h1 class="essay-title reveal"><span data-lang="zh">论“醉驾入刑”的数理依据</span><span data-lang="en">On the Mathematical Rationale for Criminalizing Drunk Driving</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">郝士铭</span><span data-lang="en">Hao, Shiming</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">《法制博览（中旬刊）》2012(10): 10–12+7</span><span data-lang="en">Chinese Legal Expo (Mid-month Issue) 2012(10): 10–12+7</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p14-hao-2012-drunk-driving.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.14</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2012</dd></div>
+                <div><dt>Journal</dt><dd>Chinese Legal Expo (Mid-month Issue) 2012(10)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">—</span><span data-lang="en">—</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">中文</span><span data-lang="en">Chinese</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">醉驾治理</span><span data-lang="en">Drunk-driving regulation</span></dd></div>
+                <div><dt>PDF</dt><dd>4 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p14-hao-2012-drunk-driving.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">以弹性、纳什均衡与期望弹性三部数理工具，论证“醉驾应一律入刑”优于“醉驾不一定入刑”。</p>
+            <p data-lang="en">Elasticity, Nash equilibrium and expected elasticity are deployed to argue that all drunk driving, not only serious cases, should be criminalised.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>《刑法修正案（八）》将醉酒驾驶机动车列入危险驾驶罪，2011年5月起施行；其后最高人民法院有关负责人提出醉驾情节轻微、危害不大可不认为是犯罪，引发“一律入刑”与“不一定入刑”之争。立法者、司法者与学者各持己见，争论一年多仍无定论。作者认为，唯有用数理工具比较两种规则的实际效果，才能作出明确判断。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>设定两部对照法规：法规Ⅰ只处罚醉酒驾驶且情节严重者，法规Ⅱ处罚全部醉酒驾驶。以若干次相互独立的交通事故抽查构成样本空间，借大数定律把抽查比例读作被罚概率；先比弹性系数，再建两人博弈标准式求纳什均衡，最后以期望弹性作微分博弈比较，并用条件概率与规范分析收尾，据以判断何种规则更优。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>记醉驾概率为p、醉驾且情节严重概率为pq（q为情节严重者占比），法规Ⅱ的处罚概率为p，法规Ⅰ为pq，二者均与醉驾收益负相关；作者假设收益随处罚概率线性递减。弹性取ε=(ΔQ/Q)÷(ΔP/P)，期望弹性为∂E/∂p·p/E；式中Q为醉驾数量，P为被罚概率，E为期望收益；判别规则是弹性绝对值越大，同等执法成本下降的犯罪数越多，且斜率大者弹性亦大。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 390" width="100%" role="img" aria-label="Schematic deterrence curves for criminalising drunk driving" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700">A. 处罚概率与行为收益</text><line x1="64.0" y1="300.0" x2="382.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="64.0" y1="300.0" x2="64.0" y2="70.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="64.0" y1="300.0" x2="380.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><polygon points="386.0,300.0 380.0,303.3 380.0,296.7" fill="#171512"/><line x1="64.0" y1="104.0" x2="382.0" y2="250.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><line x1="64.0" y1="84.0" x2="382.0" y2="286.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><text x="378.0" y="240.0" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">法规Ⅰ</text><text x="378.0" y="304.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">法规Ⅱ</text><text x="22.0" y="185.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" transform="rotate(-90 22 185.0)">收益 r</text><text x="223.0" y="330.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle">被罚概率 p</text><text x="64.0" y="318.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">0</text><text x="382.0" y="318.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="end">1</text><text x="212.0" y="100.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.8" font-weight="600" text-anchor="middle">更陡的收益曲线 → 更大的 |ε|</text><text x="212.0" y="116.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.4" font-weight="500" text-anchor="middle">同等执法成本下减少更多醉驾</text><text x="472.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700">B. 执法投入与剩余醉驾量</text><line x1="508.0" y1="300.0" x2="826.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="508.0" y1="300.0" x2="508.0" y2="70.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="508.0" y1="300.0" x2="824.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><polygon points="830.0,300.0 824.0,303.3 824.0,296.7" fill="#171512"/><path d="M 508 112 C 578 130 746 220 826 262" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 508 112 C 578 150 746 250 826 286" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="822.0" y="258.0" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">法规Ⅰ</text><text x="822.0" y="302.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">法规Ⅱ</text><text x="466.0" y="185.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" transform="rotate(-90 466 185.0)">剩余醉驾量 Q</text><text x="667.0" y="330.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle">执法投入（成本）</text><text x="667.0" y="352.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="600" text-anchor="middle">等成本下，法规Ⅱ的曲线更低</text><line x1="430.0" y1="64.0" x2="430.0" y2="356.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="28.0" y="378.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500">概念示意图，不含具体数值；结论方向来自论文的弹性、博弈与期望弹性论证。</text></svg></div>
+                <figcaption><span class="fig-caption-text">处罚概率、行为收益与剩余违法量的概念图：法规Ⅱ的收益曲线更陡、等成本下剩余违法量更低。</span><span class="fig-source">根据论文第 1–3 页的论证逻辑绘制；无数值刻度。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>弹性比较给出法规Ⅱ的曲线更陡、弹性系数更大，故同样执法成本下醉驾存量更少。两个标准式的均衡分别为（喝醉，喝醉）与（不喝醉，不喝醉），作者判定只有“一律入刑”让驾驶者远离酒精。查处概率提高时，法规Ⅱ下收益与期望下降更快。文中还据条件概率称醉驾引发车祸的概率超过一半，据此判定法规Ⅱ的社会效果更好。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">三类数理工具的比较：一律入刑（法规Ⅱ）与不一定入刑（法规Ⅰ）</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="三类数理工具的比较：一律入刑（法规Ⅱ）与不一定入刑（法规Ⅰ）">
+                  <table class="essay-table">
+                    <thead><tr><th>分析工具</th><th>关键设定</th><th>判别指标</th><th>论文结论</th></tr></thead>
+                    <tbody><tr><td>弹性理论</td><td>独立抽查样本；大数定律下两类处罚概率；收益曲线斜率</td><td>弹性系数绝对值</td><td>法规Ⅱ弹性更大，等成本下减少的醉驾更多</td></tr><tr><td>标准式博弈</td><td>驾驶者“喝醉/不喝醉”对执法“处罚/不处罚”；收益随处罚概率线性递减</td><td>纳什均衡</td><td>两标准式均衡为（喝醉，喝醉）与（不喝醉，不喝醉）</td></tr><tr><td>微分博弈</td><td>查处力度提高，被罚概率p上升</td><td>期望弹性∂E/∂p·p/E</td><td>法规Ⅱ下收益与期望递减更快，威慑更强</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">注：本表概括论文三类论证工具的逻辑与判别标准，公式与推导细节见原文。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>贡献在于把“一律入刑”之争转为同一成本约束下的制度绩效比较，用弹性、纳什均衡与期望弹性三条通道给出方向一致的支持，并指出保留情节裁量会与公安部“一律立案侦查”等规定冲突、扩大地区执法差异。结论回应高铭暄等尽快出台刑法解释的呼吁；其路径属计量法学方法的一次应用，收益线性等设定则为便于计算的简化。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">郝士铭. (2012). 论“醉驾入刑”的数理依据. 法制博览（中旬刊）, 2012(10), 10–12+7.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p14-hao-2012-drunk-driving.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>The Eighth Amendment to the Criminal Law added drunk driving to the crime of dangerous driving from May 2011, but a senior Supreme People's Court official soon suggested that minor, harmless drunk driving need not count as a crime. The paper enters the ensuing dispute between "all drunk drivers punished" and "not necessarily punished", arguing that legislators, judges and scholars have argued without settling it, and that only quantitative comparison of the two rules' effects can decide the question.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>Two statutes are compared: Statute I punishes only drunk driving with serious circumstances, Statute II all drunk driving. A space of independent traffic-check samples is defined, and the law of large numbers lets observed detection ratios stand for punishment probabilities. The comparison proceeds through elasticity coefficients, a two-player normal-form game and Nash equilibrium, then expected elasticity as a differential-game instrument, closing with conditional probability and doctrinal argument.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>Let p be the probability of drunk driving and pq the probability of drunk driving with serious circumstances (q being the serious share); punishment probability is p under Statute II and pq under Statute I, each negatively related to the payoff from drinking, which is assumed linear. Elasticity is ε=(ΔQ/Q)/(ΔP/P), and expected elasticity is ∂E/∂p·p/E. The decision rule: the larger the absolute elasticity, the more offences are removed per unit of enforcement cost.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 390" width="100%" role="img" aria-label="Schematic deterrence curves for criminalising drunk driving" xmlns="http://www.w3.org/2000/svg" focusable="false"><text x="28.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700">A. Punishment probability and payoff</text><line x1="64.0" y1="300.0" x2="382.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="64.0" y1="300.0" x2="64.0" y2="70.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="64.0" y1="300.0" x2="380.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><polygon points="386.0,300.0 380.0,303.3 380.0,296.7" fill="#171512"/><line x1="64.0" y1="104.0" x2="382.0" y2="250.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><line x1="64.0" y1="84.0" x2="382.0" y2="286.0" stroke="#C9482F" stroke-width="2.6" stroke-linecap="butt"/><text x="378.0" y="240.0" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">Statute I</text><text x="378.0" y="304.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">Statute II</text><text x="22.0" y="185.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" transform="rotate(-90 22 185.0)">Payoff r</text><text x="223.0" y="330.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle">Punishment probability p</text><text x="64.0" y="318.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">0</text><text x="382.0" y="318.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" text-anchor="end">1</text><text x="212.0" y="100.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.8" font-weight="600" text-anchor="middle">Steeper payoff curve → larger |ε|</text><text x="212.0" y="116.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.4" font-weight="500" text-anchor="middle">More deterrence at the same enforcement cost</text><text x="472.0" y="36.0" fill="#171512" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700">B. Enforcement input and remaining offences</text><line x1="508.0" y1="300.0" x2="826.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="508.0" y1="300.0" x2="508.0" y2="70.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><line x1="508.0" y1="300.0" x2="824.0" y2="300.0" stroke="#171512" stroke-width="1.2" stroke-linecap="butt"/><polygon points="830.0,300.0 824.0,303.3 824.0,296.7" fill="#171512"/><path d="M 508 112 C 578 130 746 220 826 262" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 508 112 C 578 150 746 250 826 286" fill="none" stroke="#C9482F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="822.0" y="258.0" fill="#153B33" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">Statute I</text><text x="822.0" y="302.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="650" text-anchor="end">Statute II</text><text x="466.0" y="185.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" transform="rotate(-90 466 185.0)">Remaining offences Q</text><text x="667.0" y="330.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle">Enforcement input (cost)</text><text x="667.0" y="352.0" fill="#C9482F" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="600" text-anchor="middle">At equal cost, Statute II lies lower</text><line x1="430.0" y1="64.0" x2="430.0" y2="356.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="28.0" y="378.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="9.6" font-weight="500">Conceptual schematic without numerical data; directions follow the paper’s elasticity, game and expected-elasticity arguments.</text></svg></div>
+                <figcaption><span class="fig-caption-text">Conceptual diagram of punishment probability, payoff, and remaining offences: Statute II has a steeper payoff curve and lower remaining offences at equal cost.</span><span class="fig-source">Drawn from the argument on pp. 1–3; no numerical scale.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>Statute II shows the steeper curve and larger elasticity, so the same enforcement spending leaves fewer drunk drivers. The two normal forms yield equilibria (drink, drink) and (not drink, not drink); only uniform punishment moves drivers away from alcohol. As detection probability rises, payoff and expected utility fall faster under Statute II. A conditional-probability calculation puts the probability of a crash given drunk driving above one half.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Three Mathematical Tools: Uniform (Statute II) vs. Discretionary (Statute I) Criminalisation</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Three Mathematical Tools: Uniform (Statute II) vs. Discretionary (Statute I) Criminalisation">
+                  <table class="essay-table">
+                    <thead><tr><th>Tool</th><th>Key setup</th><th>Criterion</th><th>Conclusion</th></tr></thead>
+                    <tbody><tr><td>Elasticity theory</td><td>Independent check samples; two punishment probabilities via law of large numbers; slope of payoff curve</td><td>Absolute elasticity</td><td>Statute II is more elastic and removes more drunk driving at equal cost</td></tr><tr><td>Normal-form game</td><td>Driver's drink / not drink against punish / not punish; payoff falls linearly in punishment probability</td><td>Nash equilibrium</td><td>Equilibria are (drink, drink) and (not drink, not drink)</td></tr><tr><td>Differential game</td><td>Enforcement intensity rises, so punishment probability p increases</td><td>Expected elasticity dE/dp*p/E</td><td>Payoff and expected utility fall faster under Statute II, a stronger deterrent</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">Note: This table summarises the logic and criteria of the paper’s three tools; full derivations are in the original article.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The contribution is to recast the dispute as a comparison of institutional performance under one budget constraint, using elasticity, Nash equilibrium and expected elasticity as three channels that agree, and to warn that retaining case-by-case discretion collides with the Ministry of Public Security's blanket filing rule and widens regional enforcement gaps. It answers Gao Mingxuan's call for an official interpretation; linear payoffs remain a simplifying assumption.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">郝士铭. (2012). On the Mathematical Rationale for Criminalizing Drunk Driving. Chinese Legal Expo (Mid-month Issue), 2012(10), 10–12+7.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p14-hao-2012-drunk-driving.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p13-arma-property-crime.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.13</span><span class="next-title" data-lang="zh">基于ARMA模型的我国财产类犯罪人数预测研究</span><span class="next-title" data-lang="en">Predicting the Number of Property Crimes in China Based on ARMA Model</span></a><a class="next-card next-card--next" href="p15-hunan-notables.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.15</span><span class="next-title" data-lang="zh">湖南近现代名人产生的文化结构剖析</span><span class="next-title" data-lang="en">An Analysis of the Cultural Structure Underlying the Emergence of Modern and Contemporary Notable Figures in Hunan</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>

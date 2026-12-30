@@ -3,26 +3,33 @@
 
   const root = document.documentElement;
   const body = document.body;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Language toggle ---------- */
-  const COPY = {
-    zh: {
-      title: '郝士铭 Kevin Hao｜定量法学 · 云南大学法学院',
-      desc: '郝士铭（Kevin Hao），云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。研究聚焦法学、犯罪学与社会学中的定量方法、因果推断与数学建模。',
-      menuOpen: '打开菜单 / Open menu',
-      menuClose: '关闭菜单 / Close menu'
-    },
-    en: {
-      title: 'Kevin Hao (郝士铭) | Quantitative Jurisprudence · Yunnan University',
-      desc: 'Shiming (Kevin) Hao is an Assistant Professor at Yunnan University School of Law and a Yunnan “Xingdian Talent” Young High-level Talent, working on quantitative law, causal inference, criminology, and mathematical modeling.',
-      menuOpen: 'Open menu / 打开菜单',
-      menuClose: 'Close menu / 关闭菜单'
-    }
-  };
-
   const langButtons = Array.from(document.querySelectorAll('[data-set-lang]'));
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
+
+  function menuLabel(open, lang) {
+    if (lang === 'en') return open ? 'Close menu / 关闭菜单' : 'Open menu / 打开菜单';
+    return open ? '关闭菜单 / Close menu' : '打开菜单 / Open menu';
+  }
+
+  function updateTocActive() {
+    const links = Array.from(document.querySelectorAll('.toc-link'));
+    if (!links.length) return;
+    const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
+    const sections = Array.from(document.querySelectorAll('.essay-lang[data-lang="' + lang + '"] .essay-section'));
+    if (!sections.length) return;
+    const line = (parseInt(getComputedStyle(root).getPropertyValue('--header-h'), 10) || 76) + 110;
+    let current = sections[0].dataset.sec;
+    sections.forEach((sec) => {
+      if (sec.getBoundingClientRect().top <= line) current = sec.dataset.sec;
+    });
+    links.forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.target === current);
+    });
+  }
 
   function setLang(lang, persist = true) {
     const next = lang === 'en' ? 'en' : 'zh';
@@ -33,32 +40,36 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.setLang === next));
     });
 
-    document.title = COPY[next].title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', COPY[next].desc);
+    const title = next === 'zh' ? body.dataset.titleZh : body.dataset.titleEn;
+    const desc = next === 'zh' ? body.dataset.descZh : body.dataset.descEn;
+    if (title) document.title = title;
+    if (desc) {
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', desc);
+    }
 
     if (menuToggle) {
-      const open = body.classList.contains('menu-open');
-      menuToggle.setAttribute('aria-label', open ? COPY[next].menuClose : COPY[next].menuOpen);
+      menuToggle.setAttribute('aria-label', menuLabel(body.classList.contains('menu-open'), next));
     }
 
     if (persist) {
       try { localStorage.setItem('kh-lang', next); } catch (e) {}
     }
+    window.setTimeout(updateTocActive, 40);
   }
 
   langButtons.forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.setLang));
   });
-
   setLang(root.dataset.lang === 'en' ? 'en' : 'zh', false);
 
   /* ---------- Mobile menu ---------- */
   function setMenu(open) {
+    if (!menuToggle || !mobileMenu) return;
     const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
     body.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? COPY[lang].menuClose : COPY[lang].menuOpen);
+    menuToggle.setAttribute('aria-label', menuLabel(open, lang));
     mobileMenu.setAttribute('aria-hidden', String(!open));
   }
 
@@ -66,44 +77,41 @@
     menuToggle.addEventListener('click', () => {
       setMenu(!body.classList.contains('menu-open'));
     });
-
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMenu(false));
     });
-
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && body.classList.contains('menu-open')) {
         setMenu(false);
         menuToggle.focus();
       }
     });
-
     const desktopQuery = window.matchMedia('(min-width: 1041px)');
     const handleDesktop = (event) => { if (event.matches) setMenu(false); };
     if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleDesktop);
     else if (desktopQuery.addListener) desktopQuery.addListener(handleDesktop);
   }
 
-  /* ---------- Header state & scroll progress ---------- */
+  /* ---------- Header state, scroll progress, TOC highlight ---------- */
   const header = document.getElementById('siteHeader');
   const progressBar = document.getElementById('scrollBar');
-  let scrollTicking = false;
+  let ticking = false;
 
   function onScroll() {
     const y = window.scrollY || window.pageYOffset || 0;
     if (header) header.classList.toggle('is-scrolled', y > 14);
-
     if (progressBar) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
       progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
-    scrollTicking = false;
+    updateTocActive();
+    ticking = false;
   }
 
   window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
-      scrollTicking = true;
+    if (!ticking) {
+      ticking = true;
       window.requestAnimationFrame(onScroll);
     }
   }, { passive: true });
@@ -112,7 +120,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -120,32 +128,10 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
-
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ---------- Active navigation ---------- */
-  const navLinks = Array.from(document.querySelectorAll('.primary-nav a'));
-  const navSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && navSections.length) {
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = '#' + entry.target.id;
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
-          });
-        }
-      });
-    }, { rootMargin: '-44% 0px -50% 0px', threshold: 0 });
-
-    navSections.forEach((section) => navObserver.observe(section));
   }
 
   /* ---------- Publication filters ---------- */
@@ -164,20 +150,18 @@
       // A filtered-out row may never have been observed by the reveal observer.
       pub.classList.add('is-visible');
       const match = filter === 'all' || pub.dataset.kind === filter;
-
       if (match) {
         pub.hidden = false;
         shown += 1;
-
-        if (changed && animate && typeof pub.animate === 'function') {
+        if (changed && animate && typeof pub.animate === 'function' && !reduceMotion.matches) {
           pub.animate(
             [
-              { opacity: 0, transform: 'translateY(16px)' },
+              { opacity: 0, transform: 'translateY(14px)' },
               { opacity: 1, transform: 'translateY(0)' }
             ],
             {
-              duration: 460,
-              delay: Math.min((shown - 1) * 42, 300),
+              duration: 440,
+              delay: Math.min((shown - 1) * 40, 280),
               easing: 'cubic-bezier(.2,.7,.2,1)',
               fill: 'backwards'
             }
@@ -189,7 +173,6 @@
     });
 
     if (pubCount) pubCount.textContent = String(shown).padStart(2, '0');
-
     filterButtons.forEach((btn) => {
       const isActive = btn.dataset.filter === filter;
       btn.classList.toggle('is-active', isActive);
@@ -199,6 +182,18 @@
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter, true));
+  });
+
+  /* ---------- Essay table of contents ---------- */
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+  tocLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
+      const target = document.querySelector('.essay-lang[data-lang="' + lang + '"] .essay-section[data-sec="' + link.dataset.target + '"]');
+      if (!target) return;
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      tocLinks.forEach((l) => l.classList.toggle('is-active', l === link));
+    });
   });
 
   /* ---------- Copy email ---------- */
@@ -214,7 +209,6 @@
         return true;
       }
     } catch (e) {}
-
     try {
       const helper = document.createElement('textarea');
       helper.value = text;
@@ -236,7 +230,6 @@
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.copyEmail;
       const ok = await copyText(email);
-
       if (ok) {
         copyBtn.classList.add('is-copied');
         if (toast) {

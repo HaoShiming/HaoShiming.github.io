@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.05 · 遗漏变量下多元非参数核估计渐近偏误的一致估计框架｜论文导读</title>
+  <meta name="description" content="P.05 论文导读：本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。">
+  <meta name="author" content="郝士铭 Kevin Hao">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#F3EEE4">
+  <link rel="canonical" href="https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html">
+  <link rel="sitemap" type="application/xml" href="https://haoshiming.github.io/sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="郝士铭 Kevin Hao">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html">
+  <meta property="og:title" content="P.05 · 遗漏变量下多元非参数核估计渐近偏误的一致估计框架｜论文导读">
+  <meta property="og:description" content="P.05 论文导读：本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。">
+  <meta property="og:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <meta property="og:image:width" content="864">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="郝士铭（Kevin Hao）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P.05 · 遗漏变量下多元非参数核估计渐近偏误的一致估计框架｜论文导读">
+  <meta name="twitter:description" content="P.05 论文导读：本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。">
+  <meta name="twitter:image" content="https://haoshiming.github.io/assets/img/kevin-hao.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261230c">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=20261230c">
+  <script>
+    (function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem('kh-lang');
+        if (!lang) {
+          var m = location.search.match(/[?&]lang=(zh|en)/);
+          if (m) lang = m[1];
+        }
+      } catch (e) {}
+      if (lang === 'en' || lang === 'zh') {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haoshiming.github.io/#website","url":"https://haoshiming.github.io/","name":"郝士铭 Kevin Hao — Law, measured.","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://haoshiming.github.io/#person"}},{"@type":"Person","@id":"https://haoshiming.github.io/#person","name":"郝士铭","alternateName":["Shiming Hao","Kevin Hao","Hao Shiming"],"url":"https://haoshiming.github.io/","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg","jobTitle":"助理教授 / Assistant Professor","email":"mailto:haoshiming@ynu.edu.cn","affiliation":{"@type":"CollegeOrUniversity","name":"云南大学法学院 / School of Law, Yunnan University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"湖南大学法学院 / Hunan University School of Law"}],"knowsAbout":["定量法学","因果推断","计算社会科学","犯罪学","法律经济学","非参数估计","损害赔偿量定"],"sameAs":["https://scholar.google.com/citations?user=v9blJT8AAAAJ&hl=zh-CN","https://orcid.org/0009-0008-3974-4740","https://github.com/HaoShiming"],"address":{"@type":"PostalAddress","streetAddress":"云南省昆明市呈贡区大学城东外环南路，云南大学呈贡校区法学院 2115 室","postalCode":"650500","addressLocality":"昆明市","addressRegion":"云南省","addressCountry":"CN"}},{"@type":"WebPage","@id":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html#webpage","url":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html","name":"P.05 · 遗漏变量下多元非参数核估计渐近偏误的一致估计框架｜论文导读","description":"P.05 论文导读：本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。","isPartOf":{"@id":"https://haoshiming.github.io/#website"},"about":{"@id":"https://haoshiming.github.io/#person"},"inLanguage":"zh-CN"},{"@type":"ScholarlyArticle","@id":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html#article","headline":"遗漏变量下多元非参数核估计渐近偏误的一致估计框架","name":"遗漏变量下多元非参数核估计渐近偏误的一致估计框架","author":[{"@type":"Person","name":"Hao, Shiming"},{"@type":"Person","name":"Luo, Han"}],"datePublished":"2023","isPartOf":{"@type":"Periodical","name":"Chinese Journal of Engineering Mathematics 40(2)"},"url":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html","description":"本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。","inLanguage":"zh-CN","mainEntityOfPage":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html","image":"https://haoshiming.github.io/assets/img/kevin-hao.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页 / Home","item":"https://haoshiming.github.io/"},{"@type":"ListItem","position":2,"name":"论文 / Publications","item":"https://haoshiming.github.io/publications.html"},{"@type":"ListItem","position":3,"name":"P.05 · A Unified Consistent Estimation Framework for the Asymptotic Biases of the Non-parametric Kernel Regressions with Omitted Variables","item":"https://haoshiming.github.io/papers/p05-omitted-variable-kernel.html"}]}]}</script>
+</head>
+<body class="page-inner page-paper" data-page="paper" data-title-zh="P.05 · 遗漏变量下多元非参数核估计渐近偏误的一致估计框架｜论文导读" data-title-en="P.05 · A Unified Consistent Estimation Framework for the Asymptotic Biases of the Non-parametric Kernel Regressions with Omitted Variables | Paper Companion" data-desc-zh="P.05 论文导读：本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。" data-desc-en="P.05 paper companion: The paper builds a unified framework to identify and compare asymptotic biases of multivariate nonparametric kernel estimators under omitted variables, showing that Gasser–Müller and local-linear estimators share the same bias and outperform Nadaraya–Watson, as confirmed by Monte Carlo simulation.">
+  <a class="skip-link" href="#main">
+    <span data-lang="zh">跳到主要内容</span><span data-lang="en">Skip to content</span>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-dot"></span>
+    <span class="rail-text">Hao Shiming · Quantitative Jurisprudence</span>
+    <span class="rail-line"></span>
+    <span class="rail-year">2026</span>
+  </aside>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="郝士铭 Kevin Hao — 首页 / Home">
+        <span class="seal seal--brand" aria-hidden="true">郝</span>
+        <span class="brand-text">
+          <span class="brand-cn">郝士铭</span>
+          <span class="brand-en">KEVIN HAO</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航 / Primary navigation">
+        <a href="../about.html"><span class="nav-no">01</span><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span class="nav-no">02</span><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="nav-no">03</span><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span class="nav-no">04</span><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span class="nav-no">05</span><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单 / Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航 / Mobile navigation">
+      <a href="../about.html"><span class="m-no">01</span><span class="m-label"><span data-lang="zh">关于</span><span data-lang="en">About</span></span><span class="m-arrow">↗</span></a><a href="../research.html"><span class="m-no">02</span><span class="m-label"><span data-lang="zh">研究</span><span data-lang="en">Research</span></span><span class="m-arrow">↗</span></a><a href="../publications.html" class="is-active" aria-current="page"><span class="m-no">03</span><span class="m-label"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></span><span class="m-arrow">↗</span></a><a href="../service.html"><span class="m-no">04</span><span class="m-label"><span data-lang="zh">服务</span><span data-lang="en">Service</span></span><span class="m-arrow">↗</span></a><a href="../contact.html"><span class="m-no">05</span><span class="m-label"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></span><span class="m-arrow">↗</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:haoshiming@ynu.edu.cn">haoshiming@ynu.edu.cn</a>
+      <span>云南大学法学院 · 昆明 / Yunnan University · Kunming</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <article class="essay-page">
+      <header class="essay-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">P.05</span>
+          </nav>
+          <div class="essay-hero-grid">
+            <div class="essay-hero-main">
+              <div class="essay-kicker reveal">
+                <span class="essay-no">P.05</span>
+                <span class="essay-kicker-rule" aria-hidden="true"></span>
+                <span>PAPER COMPANION · 论文导读</span>
+                <span class="essay-kicker-tag"><span data-lang="zh">中文论文</span><span data-lang="en">Chinese article</span></span>
+              </div>
+              <h1 class="essay-title reveal"><span data-lang="zh">遗漏变量下多元非参数核估计渐近偏误的一致估计框架</span><span data-lang="en">A Unified Consistent Estimation Framework for the Asymptotic Biases of the Non-parametric Kernel Regressions with Omitted Variables</span></h1>
+              <p class="essay-authors reveal"><span data-lang="zh">郝士铭<sup class="mk">*</sup>，罗汉</span><span data-lang="en">Hao, Shiming<sup class="mk">*</sup>, Luo, Han</span></p>
+              <p class="essay-venue reveal"><span data-lang="zh">《工程数学学报》40(2): 231–250</span><span data-lang="en">Chinese Journal of Engineering Mathematics 40(2): 231–250</span></p>
+              <div class="essay-actions reveal">
+                <a class="btn btn--primary" href="../assets/papers/p05-hao-2023-omitted-variable-kernel.pdf" target="_blank" rel="noopener"><span data-lang="zh">打开 PDF 原文</span><span data-lang="en">Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+                
+                <a class="btn btn--ghost" href="../publications.html"><span data-lang="zh">← 全部论文</span><span data-lang="en">← All papers</span></a>
+              </div>
+              
+            </div>
+            <aside class="essay-factcard reveal" aria-label="论文信息 / Paper facts">
+              <div class="factcard-top"><span>Paper Facts</span><span class="factcard-no">P.05</span></div>
+              <dl class="fact-list">
+                <div><dt>Year</dt><dd>2023</dd></div>
+                <div><dt>Journal</dt><dd>Chinese Journal of Engineering Mathematics 40(2)</dd></div>
+                <div><dt>Index</dt><dd><span data-lang="zh">CSCD</span><span data-lang="en">CSCD</span></dd></div>
+                <div><dt>Language</dt><dd><span data-lang="zh">中文</span><span data-lang="en">Chinese</span></dd></div>
+                <div><dt>Topic</dt><dd><span data-lang="zh">非参数估计</span><span data-lang="en">Nonparametric estimation</span></dd></div>
+                <div><dt>PDF</dt><dd>20 pages</dd></div>
+              </dl>
+              <div class="factcard-foot"><span class="seal" aria-hidden="true">郝</span><span>Law, measured.</span></div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <div class="container essay-layout">
+        <aside class="essay-toc" aria-label="目录 / Contents">
+          <p class="toc-head">Contents <span>目录</span></p>
+          <nav class="toc-nav">
+            <button type="button" class="toc-link is-active" data-target="problem"><span class="toc-no">01</span><span data-lang="zh">问题</span><span data-lang="en">The Question</span></button><button type="button" class="toc-link" data-target="methods"><span class="toc-no">02</span><span data-lang="zh">研究方法</span><span data-lang="en">Research Design</span></button><button type="button" class="toc-link" data-target="model"><span class="toc-no">03</span><span data-lang="zh">模型和计算</span><span data-lang="en">Model & Computation</span></button><button type="button" class="toc-link" data-target="results"><span class="toc-no">04</span><span data-lang="zh">结论</span><span data-lang="en">Findings</span></button><button type="button" class="toc-link" data-target="significance"><span class="toc-no">05</span><span data-lang="zh">意义和创新</span><span data-lang="en">Significance & Innovation</span></button>
+          </nav>
+          <div class="toc-foot">
+            <a class="toc-pdf" href="../assets/papers/p05-hao-2023-omitted-variable-kernel.pdf" target="_blank" rel="noopener"><span>PDF</span><span aria-hidden="true">↗</span></a>
+            <a class="toc-back" href="../publications.html"><span aria-hidden="true">←</span> <span data-lang="zh">论文清单</span><span data-lang="en">All papers</span></a>
+          </div>
+        </aside>
+
+        <div class="essay-main">
+          <div class="essay-summary reveal">
+            <span class="essay-summary-label"><span data-lang="zh">一句话概括</span><span data-lang="en">In one sentence</span></span>
+            <p data-lang="zh">本文构建统一框架识别并比较遗漏变量下多元非参数核估计的渐近偏误，证明Gasser–Müller与局部线性估计的偏误相同且小于Nadaraya–Watson估计，并以蒙特卡罗模拟验证。</p>
+            <p data-lang="en">The paper builds a unified framework to identify and compare asymptotic biases of multivariate nonparametric kernel estimators under omitted variables, showing that Gasser–Müller and local-linear estimators share the same bias and outperform Nadaraya–Watson, as confirmed by Monte Carlo simulation.</p>
+          </div>
+
+          
+          <div class="essay-lang" data-lang="zh">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">问题</h2>
+              </div>
+              <p>经济学、社会学与医学等实证研究常因数据获取困难、实验条件受限或研究经验不足而在回归中遗漏关键解释变量。此时误差项与入模变量相关，非参数估计有偏且不一致，常规统计推断失效。现有文献给出了遗漏变量下一元线性回归的偏误，却缺少对多元参数与非参数回归中不同核估计量精确渐近偏误的统一识别、估计与比较框架。</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">研究方法</h2>
+              </div>
+              <p>设真实模型由入模变量、遗漏变量与外生随机冲击共同决定，仅将入模部分纳入回归时，遗漏变量便与误差项混合。作者在条件独立、单调性与核函数可导等假设下，先证明模型可加可分与反事实分布识别，再对Nadaraya–Watson、Gasser–Müller、局部线性及最小二乘估计量作泰勒展开，分离遗漏变量项与核光滑偏误，并用一千次蒙特卡罗模拟比较。</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">模型和计算</h2>
+              </div>
+              <p>假设要求存在连续可导的有界函数、条件分布单调、给定对方时遗漏变量与外生冲击条件独立，且核函数对称可导。定理一证明真实模型可写成入模函数与遗漏变量及冲击函数之和；定理二用条件分位函数识别回归函数、联合分布与遗漏偏误。定理三给出核估计与最小二乘估计的极限，定理四、五分别给出Gasser–Müller与局部线性的显式偏误。</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>表 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">遗漏变量下四类估计量的渐近偏误与假设对照</h4>
+                <p class="table-swipe-hint">左右滑动查看完整表格 →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="遗漏变量下四类估计量的渐近偏误与假设对照">
+                  <table class="essay-table">
+                    <thead><tr><th>估计量</th><th>渐近偏误或极限</th><th>关键假设或条件</th><th>相对偏误</th></tr></thead>
+                    <tbody><tr><td>Nadaraya–Watson (NW)</td><td>g_NW(x)→p g(x)+Ω(x̃)+Φ(x̃)，含额外正偏误χ₁+χ₂</td><td>C1–C4；核对称连续可导；nh₁…h_q→∞</td><td>最大</td></tr><tr><td>Gasser–Müller (GM)</td><td>U_GM(t)→p U(t)+ε(x̃)+½K₂ε_ss(x̃)+O(Σ失配h_s²)+o_p(1)</td><td>C1–C4；U的ϑ阶导数Lipschitz连续；nh₁…h_q→∞</td><td>与LL相同，小于NW</td></tr><tr><td>局部线性 (LL)</td><td>g_LL(x)=g(x)+u(x̃)+½K₂u_ss(x̃)+O(Σ失配h_s²)+o_p(1)</td><td>C1–C3、C5；h_k→0，n∏h_k→∞</td><td>与GM同阶</td></tr><tr><td>多元线性OLS</td><td>β̂→p β+C·E[xΦ(x̃)]</td><td>C1–C4；C=Plim(x′x/n)⁻¹</td><td>参数偏误由同一框架导出</td></tr><tr><td>无遗漏基准</td><td>Ω=Φ=0，g_NW(x)→p g(x)</td><td>遗漏变量为空，模型正确设定</td><td>一致</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">注：x为入模变量，x̃为遗漏变量，u(x̃)=g₂(x̃,ε)为模型残差；K₂=∫K(μ)μ²dμ，ε_ss与u_ss为遗漏维度二阶导数和；χ₁、χ₂&gt;0；h_s²项仅对遗漏维度求和。资料来源：第233–247页定理1–5与推论1。</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">结论</h2>
+              </div>
+              <p>当窗宽趋近于零且样本量与各维窗宽乘积趋于无穷时，GM核估计与局部线性估计的主偏误相同，即遗漏变量残差加曲率与窗宽平方，且几乎必然同阶小于NW；后者还多出两个正偏误项。无遗漏时偏误归零，估计一致。模拟中遗漏两个变量后，样本量为50至150时，局部线性熵偏误由0.105降至0.047，GM由0.107降至0.059，远低于NW的0.367以上。</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>图 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 420" width="100%" role="img" aria-label="Entropy bias of kernel estimators under omitted variables" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="356.0" x2="814.0" y2="356.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="359.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.0</text><line x1="76.0" y1="289.8" x2="814.0" y2="289.8" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="293.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.1</text><line x1="76.0" y1="223.6" x2="814.0" y2="223.6" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="227.1" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.2</text><line x1="76.0" y1="157.3" x2="814.0" y2="157.3" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="160.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.3</text><line x1="76.0" y1="91.1" x2="814.0" y2="91.1" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="94.6" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.4</text><line x1="170.0" y1="356.0" x2="170.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="170.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 50</text><line x1="430.0" y1="356.0" x2="430.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="430.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 100</text><line x1="690.0" y1="356.0" x2="690.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="690.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 150</text><text x="445.0" y="406.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">样本量 N</text><text x="22.0" y="207.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 22 207.0)">基于熵的偏误 Sρ</text><path d="M170.0 89.3 L430.0 76.1 L690.0 112.8" fill="none" stroke="#716A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="170.0,83.7 176.0,89.3 170.0,94.9 164.0,89.3" fill="#716A5E"/><polygon points="430.0,70.5 436.0,76.1 430.0,81.7 424.0,76.1" fill="#716A5E"/><polygon points="690.0,107.2 696.0,112.8 690.0,118.4 684.0,112.8" fill="#716A5E"/><path d="M170.0 285.1 L430.0 303.7 L690.0 316.8" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="165.5" y="280.6" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="425.5" y="299.2" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="685.5" y="312.3" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><path d="M170.0 286.4 L430.0 306.9 L690.0 325.1" fill="none" stroke="#C9482F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170.0" cy="286.4" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><circle cx="430.0" cy="306.9" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><circle cx="690.0" cy="325.1" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><text x="166.0" y="272.5" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.105</text><text x="692.0" y="310.1" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.047</text><text x="686.0" y="292.8" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.059</text><text x="694.0" y="95.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.367</text><line x1="84.0" y1="30.0" x2="110.0" y2="30.0" stroke="#716A5E" stroke-width="2.2" stroke-linecap="butt" stroke-dasharray="5 4"/><circle cx="97.0" cy="30.0" r="3.8" fill="#716A5E" stroke="none" stroke-width="0"/><text x="118.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">Nadaraya–Watson</text><line x1="262.0" y1="30.0" x2="288.0" y2="30.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><circle cx="275.0" cy="30.0" r="3.8" fill="#153B33" stroke="none" stroke-width="0"/><text x="296.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">Gasser–Müller</text><line x1="440.0" y1="30.0" x2="466.0" y2="30.0" stroke="#C9482F" stroke-width="2.5" stroke-linecap="butt"/><circle cx="453.0" cy="30.0" r="3.8" fill="#C9482F" stroke="none" stroke-width="0"/><text x="474.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">局部线性</text><text x="76.0" y="402.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="500">DGP：y = cos(x⁴) + z⁴ + q³ + ε；遗漏 z 与 q；1,000 次重复</text></svg></div>
+                <figcaption><span class="fig-caption-text">遗漏变量下三类核估计的熵偏误：局部线性与 Gasser–Müller 几乎重合，且远低于 Nadaraya–Watson。</span><span class="fig-source">根据论文表 2 与图 1（第 248 页）重绘；1,000 次重复。</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">意义和创新</h2>
+              </div>
+              <p>文章把遗漏变量偏误从一元线性情形推广到多元非参数核回归，建立可同时处理识别、估计与比较的统一渐近展开框架。其贡献在于证明GM与局部线性核估计在遗漏变量下具有相同的一阶偏误并优于NW，揭示局部线性的稳健性，为经济学、社会学和医学实证中选择核估计量、诊断遗漏变量偏误提供了理论依据与可操作基准。</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>引用本文</span></span></div>
+              <p class="essay-cite-text">郝士铭, 罗汉. (2023). 遗漏变量下多元非参数核估计渐近偏误的一致估计框架. 工程数学学报, 40(2), 231–250.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p05-hao-2023-omitted-variable-kernel.pdf" target="_blank" rel="noopener"><span>打开 PDF 原文</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+          
+          <div class="essay-lang" data-lang="en">
+            
+            <section class="essay-section" data-sec="problem">
+              <div class="essay-section-head">
+                <span class="essay-section-no">01</span>
+                <h2 class="essay-section-title">The Question</h2>
+              </div>
+              <p>Empirical research in economics, sociology, medicine and biology often omits key explanatory variables because of data constraints, limited experiments or specification errors. Once the omitted variables correlate with included regressors, conventional estimators become biased and inconsistent and standard inference fails. Prior work derived omitted-variable bias for univariate linear regression, but no unified framework identifies, estimates and compares the exact asymptotic bias of multivariate parametric and nonparametric kernel estimators.</p>
+            </section>
+            <section class="essay-section" data-sec="methods">
+              <div class="essay-section-head">
+                <span class="essay-section-no">02</span>
+                <h2 class="essay-section-title">Research Design</h2>
+              </div>
+              <p>Let the true model be yi=g(xi,x̃i,εi), observed as yi=g(xi,ui) when only the q1-dimensional xi is included and x̃i is omitted. Under conditional-independence, monotonicity, separability and kernel-smoothness assumptions, the authors first establish additive separability and identification, then Taylor-expand the Nadaraya–Watson, Gasser–Müller, local-linear and least-squares estimators to separate omitted-variable bias from smoothing bias. A Monte Carlo study with 1,000 replications compares their finite-sample performance.</p>
+            </section>
+            <section class="essay-section" data-sec="model">
+              <div class="essay-section-head">
+                <span class="essay-section-no">03</span>
+                <h2 class="essay-section-title">Model &amp; Computation</h2>
+              </div>
+              <p>Conditions C1–C4 require a smooth Borel function U, monotone conditional distributions, conditional independence of the omitted variables and the exogenous shock given each other, and a symmetric differentiable kernel. Theorem 1 yields the separable form y=g1(x)+g2(x̃,ε); Theorem 2 identifies g1, the joint distribution and omitted bias through conditional quantiles. Theorem 3 gives the NW limit g(x)+Ω(x̃)+Φ(x̃) and the OLS limit β+C·E[xΦ(x̃)], while Theorems 4–5 give explicit GM and LL biases.</p>
+              <div class="essay-table-block">
+                <div class="essay-float-label"><span>Table 1</span><span>Evidence</span></div>
+                <h4 class="essay-table-title">Asymptotic Bias and Assumptions of Four Estimators under Omitted Variables</h4>
+                <p class="table-swipe-hint">Swipe to see the full table →</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Asymptotic Bias and Assumptions of Four Estimators under Omitted Variables">
+                  <table class="essay-table">
+                    <thead><tr><th>Estimator</th><th>Asymptotic bias or limit</th><th>Key assumptions or conditions</th><th>Relative bias</th></tr></thead>
+                    <tbody><tr><td>Nadaraya–Watson (NW)</td><td>g_NW(x)→p g(x)+Ω(x̃)+Φ(x̃), including extra positive terms χ1+χ2</td><td>C1–C4; symmetric, continuously differentiable kernel; nh1…hq→∞</td><td>Largest</td></tr><tr><td>Gasser–Müller (GM)</td><td>U_GM(t)→p U(t)+ε(x̃)+½K2ε_ss(x̃)+O(Σ h_s² for omitted dimensions)+o_p(1)</td><td>C1–C4; U's ϑ-th derivative is Lipschitz; nh1…hq→∞</td><td>Same as LL, smaller than NW</td></tr><tr><td>Local linear (LL)</td><td>g_LL(x)=g(x)+u(x̃)+½K2u_ss(x̃)+O(Σ h_s² for omitted dimensions)+o_p(1)</td><td>C1–C3 and C5; hk→0, n∏hk→∞</td><td>Same order as GM</td></tr><tr><td>Multivariate linear OLS</td><td>βhat→p β+C·E[xΦ(x̃)]</td><td>C1–C4; C=Plim(x′x/n)⁻¹</td><td>Parametric bias follows from the same framework</td></tr><tr><td>No-omission benchmark</td><td>Ω=Φ=0, g_NW(x)→p g(x)</td><td>No omitted variables; model correctly specified</td><td>Consistent</td></tr></tbody>
+                  </table>
+                </div>
+                <p class="essay-table-note">Notes: x denotes included regressors, x̃ omitted variables, and u(x̃)=g2(x̃,ε) the model residual; K2=∫K(μ)μ²dμ, ε_ss and u_ss are sums of second derivatives over omitted dimensions; χ1, χ2&gt;0; the h_s² terms sum over omitted dimensions only. Source: Theorems 1–5 and Corollary 1, pp. 233–247.</p>
+              </div>
+            </section>
+            <section class="essay-section" data-sec="results">
+              <div class="essay-section-head">
+                <span class="essay-section-no">04</span>
+                <h2 class="essay-section-title">Findings</h2>
+              </div>
+              <p>When bandwidths vanish and n times their product diverges, GM and local-linear estimators share the leading bias ε(x̃)+½K2ε_ss(x̃) and are almost surely no larger than NW; NW carries two extra positive terms χ1 and χ2. With no omission, Ω=Φ=0, restoring consistency. Omitting z and q in the simulation, entropy bias for LL at N=50, 100 and 150 is 0.105, 0.074 and 0.047; GM gives 0.107, 0.079 and 0.059; NW remains far higher at 0.403, 0.423 and 0.367.</p>
+              <figure class="essay-figure">
+                <div class="essay-float-label"><span>Figure 1</span><span>Figure</span></div>
+                <div class="essay-figure-art"><svg viewBox="0 0 860 420" width="100%" role="img" aria-label="Entropy bias of kernel estimators under omitted variables" xmlns="http://www.w3.org/2000/svg" focusable="false"><line x1="76.0" y1="356.0" x2="814.0" y2="356.0" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="359.5" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.0</text><line x1="76.0" y1="289.8" x2="814.0" y2="289.8" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="293.3" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.1</text><line x1="76.0" y1="223.6" x2="814.0" y2="223.6" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="227.1" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.2</text><line x1="76.0" y1="157.3" x2="814.0" y2="157.3" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="160.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.3</text><line x1="76.0" y1="91.1" x2="814.0" y2="91.1" stroke="#D8D0C2" stroke-width="1" stroke-linecap="butt" stroke-dasharray="2 4"/><text x="66.0" y="94.6" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" text-anchor="end">0.4</text><line x1="170.0" y1="356.0" x2="170.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="170.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 50</text><line x1="430.0" y1="356.0" x2="430.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="430.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 100</text><line x1="690.0" y1="356.0" x2="690.0" y2="361.0" stroke="#171512" stroke-width="1" stroke-linecap="butt"/><text x="690.0" y="380.0" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" text-anchor="middle">N = 150</text><text x="445.0" y="406.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Sample size N</text><text x="22.0" y="207.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="500" text-anchor="middle" transform="rotate(-90 22 207.0)">Entropy-based bias Sρ</text><path d="M170.0 89.3 L430.0 76.1 L690.0 112.8" fill="none" stroke="#716A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="170.0,83.7 176.0,89.3 170.0,94.9 164.0,89.3" fill="#716A5E"/><polygon points="430.0,70.5 436.0,76.1 430.0,81.7 424.0,76.1" fill="#716A5E"/><polygon points="690.0,107.2 696.0,112.8 690.0,118.4 684.0,112.8" fill="#716A5E"/><path d="M170.0 285.1 L430.0 303.7 L690.0 316.8" fill="none" stroke="#153B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="165.5" y="280.6" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="425.5" y="299.2" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><rect x="685.5" y="312.3" width="9.0" height="9.0" rx="0" fill="#153B33" stroke="none" stroke-width="0" /><path d="M170.0 286.4 L430.0 306.9 L690.0 325.1" fill="none" stroke="#C9482F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170.0" cy="286.4" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><circle cx="430.0" cy="306.9" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><circle cx="690.0" cy="325.1" r="5.2" fill="#F6F0E4" stroke="#C9482F" stroke-width="2.2"/><text x="166.0" y="272.5" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.105</text><text x="692.0" y="310.1" fill="#C9482F" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.047</text><text x="686.0" y="292.8" fill="#153B33" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.059</text><text x="694.0" y="95.8" fill="#716A5E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">0.367</text><line x1="84.0" y1="30.0" x2="110.0" y2="30.0" stroke="#716A5E" stroke-width="2.2" stroke-linecap="butt" stroke-dasharray="5 4"/><circle cx="97.0" cy="30.0" r="3.8" fill="#716A5E" stroke="none" stroke-width="0"/><text x="118.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">Nadaraya–Watson</text><line x1="262.0" y1="30.0" x2="288.0" y2="30.0" stroke="#153B33" stroke-width="2.4" stroke-linecap="butt"/><circle cx="275.0" cy="30.0" r="3.8" fill="#153B33" stroke="none" stroke-width="0"/><text x="296.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">Gasser–Müller</text><line x1="440.0" y1="30.0" x2="466.0" y2="30.0" stroke="#C9482F" stroke-width="2.5" stroke-linecap="butt"/><circle cx="453.0" cy="30.0" r="3.8" fill="#C9482F" stroke="none" stroke-width="0"/><text x="474.0" y="34.0" fill="#3A352E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10.4" font-weight="600">Local linear</text><text x="76.0" y="402.0" fill="#716A5E" font-family="Manrope, PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="500">DGP: y = cos(x⁴) + z⁴ + q³ + ε; z and q omitted; 1,000 replications</text></svg></div>
+                <figcaption><span class="fig-caption-text">Entropy bias of three kernel estimators under omitted variables: local linear and Gasser–Müller nearly coincide and lie far below Nadaraya–Watson.</span><span class="fig-source">Redrawn from Table 2 and Figure 1 (p. 248); 1,000 replications.</span></figcaption>
+              </figure>
+            </section>
+            <section class="essay-section" data-sec="significance">
+              <div class="essay-section-head">
+                <span class="essay-section-no">05</span>
+                <h2 class="essay-section-title">Significance &amp; Innovation</h2>
+              </div>
+              <p>The paper extends omitted-variable bias analysis from univariate linear regression to multivariate nonparametric kernel regression, creating a unified asymptotic framework for identification, estimation and comparison. Its main contribution is showing that GM and local-linear estimators share the same leading bias and dominate NW under omitted variables, clarifying the robustness of local linearity. This provides applied researchers in economics, sociology and medicine with a theoretical criterion for estimator choice and bias diagnosis.</p>
+            </section>
+            <aside class="essay-cite">
+              <div class="essay-cite-head"><span class="essay-float-label essay-float-label--inline"><span>Cite this paper</span></span></div>
+              <p class="essay-cite-text">郝士铭, &amp; 罗汉. (2023). A Unified Consistent Estimation Framework for the Asymptotic Biases of the Non-parametric Kernel Regressions with Omitted Variables. Chinese Journal of Engineering Mathematics, 40(2), 231–250.</p>
+              <div class="essay-cite-actions"><a class="btn btn--primary" href="../assets/papers/p05-hao-2023-omitted-variable-kernel.pdf" target="_blank" rel="noopener"><span>Open PDF</span><span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+            </aside>
+          </div>
+
+          <nav class="essay-next" aria-label="相邻论文 / More papers">
+            <a class="next-card next-card--prev" href="p04-disability-compensation.html"><span class="next-label"><span data-lang="zh">← 上一篇</span><span data-lang="en">← Previous</span></span><span class="next-no">P.04</span><span class="next-title" data-lang="zh">论我国人身损害残疾赔偿金量定标准的重构——基于裁判文书实证分析的比较与反思</span><span class="next-title" data-lang="en">On the Reconstruction of the Quantification Standards for Disability Compensation in Personal Injury Cases in China: A Comparison and Reflection Based on an Empirical Analysis of Judicial Documents</span></a><a class="next-card next-card--next" href="p06-marriage-thresholds.html"><span class="next-label"><span data-lang="zh">下一篇 →</span><span data-lang="en">Next →</span></span><span class="next-no">P.06</span><span class="next-title" data-lang="zh">身份与财产的双重门槛：婚姻制度对出入婚的影响机制探析</span><span class="next-title" data-lang="en">Marital Relationship and Marital Property Threshold: the Influential Mechanism of Marriage Institution on Marriage and Divorce in China</span></a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../index.html">
+            <span class="seal seal--brand" aria-hidden="true">郝</span>
+            <span class="brand-text"><span class="brand-cn">郝士铭</span><span class="brand-en">KEVIN HAO</span></span>
+          </a>
+          <p class="footer-claim"><span data-lang="zh">以数理，问法理。</span><span data-lang="en">Law, measured.</span></p>
+          <p class="footer-intro"><span data-lang="zh">云南大学法学院助理教授，云南省“兴滇英才”高层次青年人才。</span><span data-lang="en">Assistant Professor, School of Law, Yunnan University · Yunnan “Xingdian Talent” Young High-level Talent.</span></p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">目录</span><span data-lang="en">Explore</span></h2>
+          <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a><a href="../research.html"><span data-lang="zh">研究</span><span data-lang="en">Research</span></a><a href="../publications.html"><span data-lang="zh">论文</span><span data-lang="en">Publications</span></a><a href="../service.html"><span data-lang="zh">服务</span><span data-lang="en">Service</span></a><a href="../contact.html"><span data-lang="zh">联系</span><span data-lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-head"><span data-lang="zh">学术主页</span><span data-lang="en">Profiles</span></h2>
+          <a href="https://scholar.google.com/citations?user=v9blJT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0008-3974-4740" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://github.com/HaoShiming" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:haoshiming@ynu.edu.cn">Email <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer-col footer-office">
+          <h2 class="footer-head"><span data-lang="zh">办公室</span><span data-lang="en">Office</span></h2>
+          <p><span data-lang="zh">云南大学呈贡校区法学院 2115 室<br>邮编 650500</span><span data-lang="en">Room 2115, School of Law, Yunnan University (Chenggong Campus)<br>Postcode 650500</span></p>
+          <p class="footer-office-note"><span data-lang="zh">昆明 · 中国</span><span data-lang="en">Kunming · China</span></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 郝士铭 Kevin Hao</span>
+        <span>Set in Fraunces, Manrope, IBM Plex Mono &amp; Songti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=20261230c"></script>
+</body>
+</html>
